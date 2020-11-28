@@ -1,0 +1,292 @@
+# SQL Beispiele
+## postgresql docs
+
+https://www.postgresql.org/docs/10/dml-insert.html
+
+## Beispiele select
+
+`SELECT * FROM radlvorrangnetz`
+`SELECT * FROM gesamtnetz`
+
+## einfache Abfrage
+`select netztyp_id, count(*) from geamtnetz group by netztyp_id order by netztyp_id`
+
+## Update aus der Masterliste
+
+-------
+UPDATE radlvorrangnetz
+SET netztyp = imp.netztyp, name = imp.name, ist = imp.ist, soll = imp.soll, kategorie = imp.kategorie, farbe = imp.farbe, description = imp.beschreibung, links = imp.links, strecke = imp.strecke
+FROM radlvorrangnetz_masterliste imp
+WHERE radlvorrangnetz.munichways_id = imp.munichways_id
+OR
+(radlvorrangnetz.cartodb_id = imp.cartodbid and imp.netztyp in ('0_AltstadtRR', '1_RadlVorrang'))
+-------
+
+-------
+UPDATE gesamtnetz
+SET netztyp = imp.netztyp, name = imp.name, ist = imp.ist, soll = imp.soll, kategorie = imp.kategorie, farbe = imp.farbe, description = imp.beschreibung, links = imp.links, strecke = imp.strecke
+FROM radlvorrangnetz_masterliste imp
+WHERE gesamtnetz.munichways_id = imp.munichways_id
+OR
+(gesamtnetz.cartodb_id = imp.cartodbid and imp.netztyp in ('2_Hauptroute', '3_Gesamt'))
+;
+----------------------------------
+/* leere Inhalte mit NULL updaten, damit sie in der Karte nicht im Pop-Up ohne Inhalt erscheinen */
+/* beispiel check */
+SELECT cartodb_id, munichways_id, name, ist, soll, kategorie, farbe, description, strecke, links  
+FROM radlvorrangnetz 
+where ist=''
+--
+update radlvorrangnetz set ist = NULL where ist = ''
+-- update radlvorrangnetz set soll = NULL where soll = ''
+-- update radlvorrangnetz set kategorie = NULL where kategorie = ''
+-- update radlvorrangnetz set description = NULL where description =''
+-- update radlvorrangnetz set strecke = NULL where strecke = ''
+-- update radlvorrangnetz set links = NULL where links = ''
+-- update gesamtnetz set ist = NULL where ist  = ''
+-- update gesamtnetz set soll = NULL where soll = ''
+-- update gesamtnetz set kategorie = NULL where kategorie = ''
+-- update gesamtnetz set description = NULL where description = ''
+-- update gesamtnetz set strecke = NULL where strecke = ''
+-- update gesamtnetz set links = NULL where links = ''
+
+---------------------------------------------------
+/* Felder manuell direct in Carto Dataset bearbeiten */
+/* Ein select, der die Felder wie in unsere Masterliste anzeigt */
+SELECT cartodb_id, munichways_id, name, ist_situation_problem, soll_massnahmen, massnahmen_kategorie, farbe, beschreibung, the_geom 
+FROM a_radlring_altstadt_1 
+order by munichways_id
+------------------------------------------
+/* Kommas mit nichts ersetzen */
+select cartodb_id, munichways_id, name, ist_situation_problem, soll_massnahmen, massnahmen_kategorie, farbe, beschreibung, the_geom 
+ from gesamtnetz_copy_1
+ where ist_situation_problem like '%,%'
+-----
+UPDATE gesamtnetz_copy_1 
+SET ist_situation_problem = REPLACE(ist_situation_problem , ',', '') 
+WHERE ist_situation_problem LIKE ('%,%')
+---------
+select cartodb_id, munichways_id, name, ist_situation_problem, soll_massnahmen, massnahmen_kategorie, farbe, beschreibung, the_geom 
+ from a_radlring_altstadt_1
+ where 1=1
+-- and ist_situation_problem like '%,%'
+-- and soll_massnahmen like '%,%'
+ and beschreibung like '%,%'
+--------------------------------------
+/* Beisiel Felder manuell per update aktualisieren: */
+UPDATE a_radlring_altstadt_1 set name = 'Blumenstraße-ab-Papa-Schmid-Sendlinger-Tor-Platz'
+  , ist_situation_problem = 'Sackgasse für Radler Ecke Unterer Anger. teilweise kein Radweg. 2x1 Parkstreifen. 2x2 Fahrspuren für Kfz-Verkehr'
+  , soll_massnahmen ='geschützter breiter Radweg getrennt von Kfz- und Fußgängerverkehr. Wichtiger Lückenschluss in zentraler Lage des Radlnetzes'
+  , massnahmen_kategorie = 'Lücke schließen'
+   where munichways_id = 'RV00.00.000-00.400'
+------------------------------------
+/* Update nur Quartal */
+UPDATE radlvorrangnetz
+SET quartal = imp.quartal
+FROM radlvorrangnetz_masterliste_1 imp
+WHERE radlvorrangnetz.munichways_id = imp.munichways_id
+OR
+(radlvorrangnetz.cartodb_id = imp.cartodbid and imp.netztyp in ('0_AltstadtRR', '1_RadlVorrang'))
+
+------------------------------------
+/* change ID to nextval --> to do: test nexval for ID in insert statement */ 
+------------
+/* Update Beispiel */
+update a_radlvorrangnetz set cartodb_id=184 where cartodb_id=347
+---------------------------------
+/* Delete Beispiel */
+delete FROM  gesamtnetz_copy_1 where name like '%eopold%'
+---------------------------------
+/* idee, klappt so nicht: select max(g.cartodb_id)+1 from  gesamtnetz_copy_1 g */
+-------------------------------------
+-------------------------------------
+/* geamtnetz nach radlvorrangnetz: */
+------
+/* 1. nächste freie ID finden für insert */
+SELECT max(cartodb_id) FROM radlvorrangnetz
+   --> 267 --> insert 267+1=
+268
+---
+/* 2. select für die zu verschiebene Strecke prüfen (name aus der Map kopiert) */
+SELECT * FROM  gesamtnetz where name = 'Englischer Garten (Busstraße am Chinesischen Turm)'
+-->  eindeutiges Ergebnis mit  name = 'Martiusstraße': ID 220
+------
+/* 3. insert statement in radlvorrangnetz mit max id +1 und select aus gesamtnetz */
+insert into radlvorrangnetz
+ (cartodb_id, the_geom,  munichways_id, name, ist, soll, kategorie, farbe, description, links, strecke, quartal, bild, ba, gs  ) 
+  select 267, the_geom,  munichways_id, name, ist, soll, kategorie, farbe, description, links, strecke, quartal, bild, ba, gs 
+  FROM  gesamtnetz
+  where name = 'Englischer Garten (Busstraße am Chinesischen Turm)'
+---
+/* 4. check */
+ SELECT * FROM radlvorrangnetz order by cartodb_id desc
+------
+/* 5. delete aus aus gesamtnetz */
+delete FROM  gesamtnetz where name = 'Englischer Garten (Busstraße am Chinesischen Turm)'
+------------------------
+------------
+/* 5.04.2020 RV66 Nordbahn-Tangente und RV77 Südwest-Tangente ins radlvorrangnetz */
+/* RV66 Nordbahn-Tangente gesamtnetz nach radlvorrangnetz */
+526--> 268, 535-->269,usw.  
+gesamtnetz: cartodb_id in (526,535,602,601,600,599,598,452,705,704,703,702,701,700,699,712,159, 53,714,715)
+radlvorrangnetz:           268,269,270,271,272,273,274,275,276,278,279,280,281,282,283,284,285,286,287,288 -- 277 vergessen
+-----------------------
+/* 1. test mehrere gleichzeitig mit ; getrennt */
+insert into radlvorrangnetz (cartodb_id, the_geom,  munichways_id, name, ist, soll, kategorie, farbe, description, links, strecke, quartal, bild, ba, gs  ) 
+select     			               268,  the_geom,  munichways_id, name, ist, soll, kategorie, farbe, description, links, strecke, quartal, bild, ba, gs 
+FROM gesamtnetz where cartodb_id = 526;
+
+insert into radlvorrangnetz (cartodb_id, the_geom,  munichways_id, name, ist, soll, kategorie, farbe, description, links, strecke, quartal, bild, ba, gs  ) 
+select 			                    269, the_geom,  munichways_id, name, ist, soll, kategorie, farbe, description, links, strecke, quartal, bild, ba, gs 
+FROM  gesamtnetz where cartodb_id = 535;
+--> klappt
+--------------------------
+/* 2. Rest alle gleichzeitig */
+insert into radlvorrangnetz (cartodb_id, the_geom,  munichways_id, name, ist, soll, kategorie, farbe, description, links, strecke, quartal, bild, ba, gs  ) 
+select     			               270,  the_geom,  munichways_id, name, ist, soll, kategorie, farbe, description, links, strecke, quartal, bild, ba, gs 
+FROM gesamtnetz where cartodb_id = 602;
+
+insert into radlvorrangnetz (cartodb_id, the_geom,  munichways_id, name, ist, soll, kategorie, farbe, description, links, strecke, quartal, bild, ba, gs  ) 
+select 			                    271, the_geom,  munichways_id, name, ist, soll, kategorie, farbe, description, links, strecke, quartal, bild, ba, gs 
+FROM  gesamtnetz where cartodb_id = 601;
+insert into radlvorrangnetz (cartodb_id, the_geom,  munichways_id, name, ist, soll, kategorie, farbe, description, links, strecke, quartal, bild, ba, gs  ) 
+select     			               272,  the_geom,  munichways_id, name, ist, soll, kategorie, farbe, description, links, strecke, quartal, bild, ba, gs 
+FROM gesamtnetz where cartodb_id = 600;
+
+....
+--------
+delete FROM  gesamtnetz where cartodb_id in (526,535,602,601,600,599,598,452,705,704,703,702,701,700,699,712,159, 53,714,715)
+------------------------
+/* RV66: Massen-Insert per Excel vorbereiten: */
+https://docs.google.com/spreadsheets/d/1mqTm66qBnmlmoRdh3Cd1NWRRX1ja4photIEcAPqoToY/edit?usp=sharing
+ ----- 
+ SELECT * FROM radlvorrangnetz order by cartodb_id desc
+ -----
+ delete FROM  gesamtnetz where cartodb_id in (91,89,70,69,57,56,55,21,19,18,9,8,718,719,717,716,565,730,729,728,727,726,725,724,723,722,721,720,733,736,734)
+---
+/* Würmradweg */
+delete FROM  gesamtnetz where cartodb_id in (33,613,36,34,685,686,687)
+---------------------------
+/* 19.04.2020: 9 leere Sätze im gesamtnetz gelöscht: */
+delete FROM  gesamtnetz where cartodb_id in (378, 262, 79, 78, 73, 71, 64, 59, 31)
+------------------------------------------------
+/* 19.04. Ostring, 30 Strecken von geamtnetz nach radlvorrangnetz */
+in (814, 816, 817, 748,750, 751,449, 451, 444, 443, 442,419, 418, 416, 415, 413, 914, 915, 924, 925,292, 288, 311, 405, 407, 409, 487, 488, 490, 498)
+SELECT max(cartodb_id) FROM radlvorrangnetz
+--> 328
+/* Massen-Insert per Excel vorbereiten: */
+https://docs.google.com/spreadsheets/d/1mqTm66qBnmlmoRdh3Cd1NWRRX1ja4photIEcAPqoToY/edit?usp=sharing
+
+delete FROM  gesamtnetz where cartodb_id in (814, 816, 817, 748,750, 751,449, 451, 444, 443, 442,419, 418, 416, 415, 413, 914, 915, 924, 925,292, 288, 311, 405, 407, 409, 487, 488, 490, 498)
+nachzuügler:
+delete FROM  gesamtnetz where cartodb_id in (489,749,786)
+--------------------------------------
+  /* radlvorrangnatz nach geamtnetz: */
+------
+/* 1. Max ID ermitteln */
+SELECT max(cartodb_id) FROM  gesamtnetz
+-> 658
+/* 2. check eideutigkeit des selects */
+select * FROM  radlvorrangnetz where name = 'Sophienstraße'
+--> genau 1 Ergebnis
+------
+/* 3. insert im gesamtnetz */
+insert into  gesamtnetz (cartodb_id
+            , the_geom,  munichways_id, name, ist, soll, kategorie, farbe, description, links, strecke, quartal, bild ) 
+  select 659, the_geom,  munichways_id, name, ist, soll, kategorie, farbe, description, links, strecke, quartal, bild
+  FROM radlvorrangnetz
+  where name = 'Sophienstraße'
+ ---------
+ /* 4. check gesamtnetz */
+ SELECT * FROM  gesamtnetz order by cartodb_id desc
+ -------
+ /* 5. löschen im radlvorrangnetz */
+ delete FROM  radlvorrangnetz where name = 'Sophienstraße'
+
+ ---------
+ insert into radlvorrangnetz  
+(      cartodb_id, the_geom, name, description,  netztyp, munichways_id, ist,                   soll,            kategorie,            farbe, links) 
+SELECT cartodb_id, the_geom, name, beschreibung, netztyp, munichways_id, ist_situation_problem, soll_massnahmen, massnahmen_kategorie, farbe, links 
+FROM  a_radlring_altstadt_1
+--
+ insert into gesamtnetz  
+(      cartodb_id, the_geom, name, description,  netztyp, munichways_id, ist,                   soll,            kategorie,            farbe, links) 
+SELECT cartodb_id, the_geom, name, beschreibung, netztyp, munichways_id, ist_situation_problem, soll_massnahmen, massnahmen_kategorie, farbe, links 
+FROM  gesamtnetz_copy_1
+--
+/* geamtnetz manuell in eine alte Kopie sichern */
+insert into gesamtnetz_20200319_manuell  
+(      cartodb_id, the_geom, name, description,  netztyp, munichways_id, ist, soll, kategorie, farbe, links, strecke, quartal, bild, ba) 
+SELECT cartodb_id, the_geom, name, description, netztyp, munichways_id, ist, soll, kategorie, farbe, links, strecke, quartal, bild, ba 
+FROM  gesamtnetz
+--------------------------------
+/* muenchen_projekte: Radentscheid 10 Maßnahmen je Quartal ab 12.2019 */
+insert into   muenchen_projekte (cartodb_id
+            , the_geom,  munichways_id, name, ist, soll, kategorie, farbe, description, links, strecke, quartal ) 
+  select 26, the_geom,  munichways_id, name, ist, soll, kategorie, farbe, description, links, strecke, '02_2020'
+  FROM gesamtnetz
+  where cartodb_id = 635
+  /* radlvorrangnetz: 141-->11, 7-->12, 115-->13, 117-->14, 167-->15, 166-->16, 202-->17, 153-->18, 210-->19, 69-->23 (Heßstr), 148-->24 (Rosenheimer) */
+  /* gesamtnetz	354-->20 (Widenmayer), 521-->21, 555-->22, 25-->633, 26-->635 */
+  -------------------------------------------
+/* Match muenchen_projekte */
+select * from muenchen_projekte
+WHERE munichways_id in (select munichways_id from radlvorrangnetz)
+-----------  
+/* Match muenchen_projekte */
+update muenchen_projekte
+SET the_geom=imp.the_geom, name = imp.name, ist = imp.ist, soll = imp.soll, kategorie = imp.kategorie, farbe = imp.farbe, description = imp.description, links = imp.links, strecke = imp.strecke
+FROM radlvorrangnetz imp
+WHERE muenchen_projekte.munichways_id = imp.munichways_id
+---------------
+update muenchen_projekte set quartal='Backlog' where name = 'Maximilianstraße (Max-Joseph-Platz bis Isar)'
+-------------------------
+/* finde Feher */
+update gesamtnetz set farbe='finde den Fehler' where cartodb_id=1395
+--------------------------
+/* Unfälle - ein Dataset für alle Jahre */
+SELECT the_geom, objectid, uland, uregbez, ukreis, ugemeinde, ujahr, umonat, uwochentag, ustunde, ukategorie, uart, utyp1, ulichtverh, istrad, istpkw, istfuss, istkrad, istgkfz, istsonstig, strzustand, linrefx, linrefy 
+FROM unfallorte2019_linref r19 where r19.istrad = '1'
+UNION all
+SELECT the_geom, objectid, uland, uregbez, ukreis, ugemeinde, ujahr, umonat, uwochentag, ustunde, ukategorie, uart, utyp1, ulichtverh, istrad, istpkw, istfuss, istkrad, istgkfz, istsonstig, strzustand, linrefx, linrefy 
+FROM unfallorte2018_linref r18 where r18.istrad = '1'
+UNION all
+SELECT the_geom, objectid, uland, uregbez, ukreis, ugemeinde, ujahr, to_char(umonat, '99'), uwochentag, ustunde, ukategorie, uart, utyp1, licht as ulichtverh, istrad, istpkw, istfuss, NULL as istkrad, NULL as istgkfz, istsonstig, strzustand, linrefx, linrefy
+FROM unfallorte2017_linref r17 where r17.istrad = '1'
+--> oben links "..." create dataset from query
+
+------------------------------------------------------
+/* 21.09.2020 status initial von masterliste updaten */
+UPDATE gesamtnetz
+SET status = imp.status
+, status_id = imp.status_id 
+FROM radlvorrangnetz_masterliste imp
+-------------------------------------------------
+/* 25.10.2020 Link für feld ba */
+update gesamtnetz set ba ='<a href="https://www.munichways.com/bezirksausschuesse/" target="_blank"> BA01 Altstadt-Lehel</a>' where ba='BA01'
+  
+  
+
+-----------------------------------------------
+
+/* Mit http://overpass-turbo.eu/ die beschilderten Radrouten aus OSM exportieren (30.09.2020)
+This shows the cycleroute network.
+*/
+[out:json];
+(
+  relation[route=bicycle]({{bbox}});
+  // get cycle route relations
+);
+
+out body;
+>;
+out skel qt;
+--------------------------
+Danach als geojson exportieren und in Carto hochladen
+--> Ergebnis: https://usocialmaps.carto.com/builder/b665c64c-4e94-4cbb-8482-47c73892bfd0/embed
+------------------------------------
+/* Das gleich mit Bus und Tramlinien: */
+relation[route=bus]({{bbox}});
+relation[route=tram]({{bbox}});
+--> gespeichert in \MunichWays_Dateien_geteilt\Karten-Geodaten\temp
+---------------------------
