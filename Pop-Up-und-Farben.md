@@ -4,10 +4,10 @@
 Corporate Design Entwurf von Wolfgang und Stephan Bartling
 
 * blau: #6699cc
-* (dunkel)grau: #828998 (alt zu hell: #9c9d9f)
+* grau: #9c9d9f
 * gelb: #fbba00
 * orange: #ff6600
-* grau: #9c9d9f
+
 ----------------
 
 ## Carto Farben:
