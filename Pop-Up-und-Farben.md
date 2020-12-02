@@ -4,9 +4,10 @@
 Corporate Design Entwurf von Wolfgang und Stephan Bartling
 
 * blau: #6699cc
-* grau: #9c9d9f
+* (dunkel)grau: #828998 (alt zu hell: #9c9d9f)
 * gelb: #fbba00
 * orange: #ff6600
+* grau: #9c9d9f
 ----------------
 
 ## Carto Farben:
@@ -14,7 +15,8 @@ Corporate Design Entwurf von Wolfgang und Stephan Bartling
 * grün: #298a63 , CMYK 80/23/70/5 , RGB 41/138/99 (relativ dunkel, damit auch in Parks noch gut sichtbar
 * gelb: #fbba00 (helles Orange zur besseren Erkennbarkeit)
 * rot: #f44336
-* grau: #9c9d9f
+* (dunkel)grau: #828998 (MunichWays grau ist zu hell: #9c9d9f)
+
 
 * offen in Carto: blau: #6699cc
 * rosa #e8a4cf (Offizielle Hauptrouten LHM) oder pink: #f34bdc
