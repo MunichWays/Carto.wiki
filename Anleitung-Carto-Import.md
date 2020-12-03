@@ -49,9 +49,21 @@ Das ist wichtig, weil die Verweise auf die Masterliste nicht mehr stimmen, sobal
 * In Carto Dataset wieder “gesamtnetz” öffnen und unten den Schalter von “METADATA” auf “SQL” umstellen
 * SQL-Update-Statement unten reinkopieren und auf <Apply> klicken
 
+
+_Update aus der Masterliste dataset gesamtnetz_
+
+_ANFANG SQL-Statement_ 
+
 -------
-/* Update aus der Masterliste dataset gesamtnetz */
-/* ANFANG SQL-Statement */
+UPDATE radlvorrangnetz
+SET netztyp = imp.netztyp, name = imp.name, ist = imp.ist, soll = imp.soll, kategorie = imp.kategorie, farbe = imp.farbe, description = imp.beschreibung, links = imp.links, strecke = imp.strecke
+FROM radlvorrangnetz_masterliste imp
+WHERE radlvorrangnetz.munichways_id = imp.munichways_id
+OR
+(radlvorrangnetz.cartodb_id = imp.cartodbid and imp.netztyp in ('0_AltstadtRR', '1_RadlVorrang'))
+-------
+
+-------
 with mappings as (
   select cartodb_id
   , case when kategorie = 'geschützter Radweg' then '<a href="https://github.com/MunichWays/bike-infrastructure/wiki/geschützter-Radweg:-Variante-Doppelborde" target="_blank">  geschützter Radweg </a>'
@@ -77,7 +89,6 @@ when kategorie =  'fahrradfreundliche Bremsschwellen' then '<a href="https://git
 when kategorie =  '' then '<a href="https://www.munichways.com/infrastruktur-elemente/" target="_blank"> Offen - Alle Elemente</a>'
     else kategorie
   end kategorie_link 
---
 , case 
 when ba='BA01' then '<a href="https://www.munichways.com/bezirksausschuesse/" target="_blank"> 
 BA01 Altstadt-Lehel</a>'
@@ -130,8 +141,7 @@ BA24 Feldmoching-Hasenbergl</a>'
 when ba='BA25' then '<a href="https://www.munichways.com/bezirksausschuesse/" target="_blank"> 
 BA25 Laim</a>'
 else ba end ba_link
---
-, case when rsv_strecke is NULL then false when rsv_strecke = '' then false else true end rsv_boolean -- für Carto Filter by column value
+, case when rsv_strecke is NULL then false when rsv_strecke = '' then false else true end rsv_boolean
 , case when ist = '' then NULL else ist end ist_clean
 , case when soll = '' then NULL else soll end soll_clean
 , case when beschreibung = '' then NULL else beschreibung end description_clean
@@ -165,8 +175,9 @@ munichways_id = imp.munichways_id
 FROM radlvorrangnetz_masterliste imp
   join mappings mappings on mappings.cartodb_id=imp.cartodb_id
 WHERE gesamtnetz.cartodb_id = imp.cartodbid and imp.netztyp in ('1_RadlVorrang', '2_Rad-Vorrang-Netz-Gesamt', '3_Kfz-Hauptstraßen', '4_Gesamtnetz')
-/* ENDE SQL-Statement */
 -------
+
+_ENDE SQL-Statement_
 
 optional check check_carto_id mit Feld last_updated
 Prüfung, ob eine neue Linie in Carto nicht in der Masterliste eingetragen wurde oder eine Zeile wurde in Masterliste versehentlich gelöscht oder überschrieben. 
