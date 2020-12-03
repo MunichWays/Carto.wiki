@@ -49,6 +49,7 @@ Das ist wichtig, weil die Verweise auf die Masterliste nicht mehr stimmen, sobal
 * In Carto Dataset wieder “gesamtnetz” öffnen und unten den Schalter von “METADATA” auf “SQL” umstellen
 * SQL-Update-Statement unten reinkopieren und auf <Apply> klicken
 
+-------
 /* Update aus der Masterliste dataset gesamtnetz */
 /* ANFANG SQL-Statement */
 with mappings as (
@@ -165,6 +166,7 @@ FROM radlvorrangnetz_masterliste imp
   join mappings mappings on mappings.cartodb_id=imp.cartodb_id
 WHERE gesamtnetz.cartodb_id = imp.cartodbid and imp.netztyp in ('1_RadlVorrang', '2_Rad-Vorrang-Netz-Gesamt', '3_Kfz-Hauptstraßen', '4_Gesamtnetz')
 /* ENDE SQL-Statement */
+-------
 
 optional check check_carto_id mit Feld last_updated
 Prüfung, ob eine neue Linie in Carto nicht in der Masterliste eingetragen wurde oder eine Zeile wurde in Masterliste versehentlich gelöscht oder überschrieben. 
