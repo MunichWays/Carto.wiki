@@ -185,7 +185,12 @@ Erwartung: alle mit aktuellen Datum von heute. wenn NULL fehlen neue Zeilen in d
   * Lokal exportierte Dateien auswählen (Dateigröße prüfen, sollte ähnlich groß sein)
   * GEO-JSON-Dateien übertragen (bestehende überschreiben)
 
-Diese Dateien werden werden von der MunichWays App automatisch geladen und angezeigt.
+Diese Dateien werden werden von der MunichWays App und von GOAT automatisch geladen und angezeigt.
+* App:
+  * [Google/Android](https://play.google.com/store/apps/details?id=com.munichways.app)
+  * [iPhone/iOS](https://apps.apple.com/us/app/munichways/id1534934984?ign-itsct=apps_box&ign-itscg=30200)
+* GOAT: Zur Karte: https://muenchen.open-accessibility.org/
+  * Klicke unten auf Layer und wähle „Street Level Quality“ – „Radwegequalität (MunichWays)“
 
 ### 11. QGIS updaten (erfordert lokale QGIS-Installation mit ogr2ogr!)
 * Dataset gesamtnetz öffnen und unten mit dem Schalter von “METADATA” auf “SQL” wechseln
