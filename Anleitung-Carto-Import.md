@@ -179,7 +179,7 @@ Erwartung: alle mit aktuellen Datum von heute. wenn NULL fehlen neue Zeilen in d
 ### 10. GEO-JSON-Dateien für die App und für GOAT exportieren und auf Webserver ablegen
 * Dataset gesamtnetz öffnen und unten mit dem Schalter von “METADATA” auf “SQL” wechseln
 * select * from gesamtnetz
-* exportieren als GEO-JSON-Datei und lokal speichern als “gesamtnetz_V02.geojson” (V02 ab Version 0.0.7 22.11.2020)
+* exportieren als GEO-JSON-Datei und lokal speichern als “gesamtnetz_V02.geojson” (V02 ab 22.11.2020 mit App Version 0.0.7)
 * Per FTP-Client (FileZilla) am Webspace in hosteurope anmelden. 
   * Verzeichnis auswählen:  /munways/2/App
   * Lokal exportierte Dateien auswählen (Dateigröße prüfen, sollte ähnlich groß sein)
