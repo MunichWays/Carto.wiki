@@ -10,7 +10,7 @@ Menü “Datei” → “Herunterladen als” → “Microsoft Excel (.xslx)” 
 Beispiel:  RadlVorrangNetz_Masterliste_20200913.xlsx
 
 
-#### 3. Optional: Suchen und Ersetzen (Strg+H)
+### 3. Optional: Suchen und Ersetzen (Strg+H)
 
 Kommas und Zeilenumbrüche machen bei Carto in CSV-Exporten Probleme. CSV-Exporte nutzen wir nur zur Übertragung der Daten von Carto in andere Tools. Deshalb entfernen wir ab und zu diese Zeichen.
 ACHTUNG: Nur Spalten mit Fließtext (z.B. “Name”, “Ist”, “Soll”) auswählen, KEINE Spalten mit Links etc.!
@@ -18,23 +18,23 @@ Alle Kommas durch Punkte ersetzen
 Alle Zeilenumbrüche entfernen
 
 
-#### 4. Datenblatt “Maßnahmen”
+### 4. Datenblatt “Maßnahmen”
 
 Doppelte CartodbID checken: Im Datenblatt “Maßnahmen” nach Spalte “CARTODBID” A-Z sortieren. Anschließend Filter prüfen in Spalte “Check Cartodbid”: es darf nur “leer” und “OK” vorkommen!
 Fehlenden Netztyp checken: Filter prüfen, keine Tippfehler, leere Zeilen prüfen 
 
-#### 5. Datenblatt carto_import
+### 5. Datenblatt carto_import
 
 An den Anfang (vor alle anderen Blätter, ganz nach links) verschieben
 Formeln aktualisieren: Erste Zeile kopieren und in alle anderen Zeilen kopieren, z.B. bis Zeile 4.000. 
 Das ist wichtig, weil die Verweise auf die Masterliste nicht mehr stimmen, sobald in der Masterliste Zeilen gelöscht oder verschoben werden.
 
-#### 6. In Carto wechseln und Sicherung des Dataset erstellen
+### 6. In Carto wechseln und Sicherung des Dataset erstellen
 
 [https://usocialmaps.carto.com/dashboard/datasets](https://usocialmaps.carto.com/dashboard/datasets)
 4. Mit “duplicate datasets” (drei Punkte oben neben “gesamtnetz”) Kopie in Carto erstellen (Carto-ID bleibt erhalten) und umbenennen “rename” mit Datum z.B. “gesamtnetz_20201108” und schließen!
 
-#### 7. Masterliste importieren
+### 7. Masterliste importieren
 * ggf. "RadlVorrangNetz_Masterliste" vom letzten import löschen (falls noch vorhanden)
 * In Carto "New Dataset" -> "Google Drive" -> "Connect"
 * **Den richtigen Datensatz auswählen: "RadlVorrangNetz_Masterliste"** (ist schwer zu finden, runterscrollen)
@@ -54,16 +54,7 @@ _Update aus der Masterliste dataset gesamtnetz_
 
 _ANFANG SQL-Statement_ 
 
--------
-UPDATE radlvorrangnetz
-SET netztyp = imp.netztyp, name = imp.name, ist = imp.ist, soll = imp.soll, kategorie = imp.kategorie, farbe = imp.farbe, description = imp.beschreibung, links = imp.links, strecke = imp.strecke
-FROM radlvorrangnetz_masterliste imp
-WHERE radlvorrangnetz.munichways_id = imp.munichways_id
-OR
-(radlvorrangnetz.cartodb_id = imp.cartodbid and imp.netztyp in ('0_AltstadtRR', '1_RadlVorrang'))
--------
-
--------
+`
 with mappings as (
   select cartodb_id
   , case when kategorie = 'geschützter Radweg' then '<a href="https://github.com/MunichWays/bike-infrastructure/wiki/geschützter-Radweg:-Variante-Doppelborde" target="_blank">  geschützter Radweg </a>'
@@ -175,50 +166,46 @@ munichways_id = imp.munichways_id
 FROM radlvorrangnetz_masterliste imp
   join mappings mappings on mappings.cartodb_id=imp.cartodb_id
 WHERE gesamtnetz.cartodb_id = imp.cartodbid and imp.netztyp in ('1_RadlVorrang', '2_Rad-Vorrang-Netz-Gesamt', '3_Kfz-Hauptstraßen', '4_Gesamtnetz')
--------
+`
 
 _ENDE SQL-Statement_
 
-optional check check_carto_id mit Feld last_updated
+### 9. optional check check_carto_id mit Feld last_updated
 Prüfung, ob eine neue Linie in Carto nicht in der Masterliste eingetragen wurde oder eine Zeile wurde in Masterliste versehentlich gelöscht oder überschrieben. 
 select distinct(last_updated) from gesamtnetz
 Erwartung: alle mit aktuellen Datum von heute. wenn NULL fehlen neue Zeilen in der Masterliste. Wenn altes Datum für wenige fehlen 
 
 
-GEO-JSON-Dateien für die App und für GOAT exportieren und auf Webserver ablegen
-Dataset gesamtnetz öffnen und unten mit dem Schalter von “METADATA” auf “SQL” wechseln
-select * from gesamtnetz
-exportieren als GEO-JSON-Datei und lokal speichern als “gesamtnetz_V02.geojson”
-V02 ab Version 0.0.7 (22.11.2020)
-
-
-Per FTP-Client (FileZilla) am Webspace in hosteurope anmelden
-Verzeichnis auswählen:  /munways/2/App
-Lokal exportierte Dateien auswählen (Dateigröße prüfen, sollte ähnlich groß sein)
-GEO-JSON-Dateien übertragen (bestehende überschreiben)
+### 10. GEO-JSON-Dateien für die App und für GOAT exportieren und auf Webserver ablegen
+* Dataset gesamtnetz öffnen und unten mit dem Schalter von “METADATA” auf “SQL” wechseln
+* select * from gesamtnetz
+* exportieren als GEO-JSON-Datei und lokal speichern als “gesamtnetz_V02.geojson” (V02 ab Version 0.0.7 22.11.2020)
+* Per FTP-Client (FileZilla) am Webspace in hosteurope anmelden. 
+  * Verzeichnis auswählen:  /munways/2/App
+  * Lokal exportierte Dateien auswählen (Dateigröße prüfen, sollte ähnlich groß sein)
+  * GEO-JSON-Dateien übertragen (bestehende überschreiben)
 
 Diese Dateien werden werden von der MunichWays App automatisch geladen und angezeigt.
 
-QGIS updaten (erfordert lokale QGIS-Installation mit ogr2ogr!)
-Dataset gesamtnetz öffnen und unten mit dem Schalter von “METADATA” auf “SQL” wechseln
-select * from gesamtnetz
-exportieren als KML-Datei “gesamtnetz.kml”
-Nur beim ersten Mal:
-Kopier-Skript-Template (\MunichWays_Dateien_geteilt\Karten-Geodaten\QGIS\qgis_import_template.cmd) herunterladen und anpassen (Dateipfad von ogr2ogr.exe sowie Passwort für Datenbank einfügen)
-KML-Datei im selben Ordner wie Kopier-Skript ablegen
-ACHTUNG: Skript mit echtem Passwort NICHT in Google Drive ablegen!
-Kopier-Skript ausführen (Doppelklick, Voraussetzung QGIS ist installiert)
-Prüfen, ob Import in QGIS geklappt hat (Radwegplanung München (radwegplanung-muenchen.de))
-Sicherung: “gesamtnetz.kml” hochladen in Google Drive (\MunichWays_Dateien_geteilt\Karten-Geodaten\CartoMaps\Export_save\gesamtnetz.kml)
-HINWEIS: Einfach die vorhandene Datei überschreiben. Google Drive hat eine automatische Versionsverwaltung, sodass die alte Version immer noch verfügbar bleibt. Das aktuelle Datum muss NICHT dem Dateinamen hinzugefügt werden.
+### 11. QGIS updaten (erfordert lokale QGIS-Installation mit ogr2ogr!)
+* Dataset gesamtnetz öffnen und unten mit dem Schalter von “METADATA” auf “SQL” wechseln
+  * select * from gesamtnetz
+* exportieren als KML-Datei “gesamtnetz.kml”
+* Nur beim ersten Mal: Kopier-Skript-Template (\MunichWays_Dateien_geteilt\Karten-Geodaten\QGIS\qgis_import_template.cmd) herunterladen und anpassen (Dateipfad von ogr2ogr.exe sowie Passwort für Datenbank einfügen)
+* KML-Datei im selben Ordner wie Kopier-Skript ablegen
+  * ACHTUNG: Skript mit echtem Passwort NICHT in Google Drive ablegen!
+* Kopier-Skript ausführen (Doppelklick, Voraussetzung QGIS ist installiert)
+* Prüfen, ob Import in QGIS geklappt hat (Radwegplanung München (radwegplanung-muenchen.de))
+* Sicherung: “gesamtnetz.kml” hochladen in Google Drive (\MunichWays_Dateien_geteilt\Karten-Geodaten\CartoMaps\Export_save\gesamtnetz.kml)
+  * HINWEIS: Einfach die vorhandene Datei überschreiben. Google Drive hat eine automatische Versionsverwaltung, sodass die alte Version immer noch verfügbar bleibt. Das aktuelle Datum muss NICHT dem Dateinamen hinzugefügt werden.
 
-In Carto Dataset radlvorrangnetz_masterliste wieder löschen
+### 12. In Carto Dataset radlvorrangnetz_masterliste wieder löschen
 Wenn alles fertig ist, die Import-Tabelle "radlvorrangnetz_masterliste" wieder löschen
 (oder vor dem nächsten Import).
 Falls mit “duplicate datasets” die Kopien “gesamtnetz_copy” erstellt wurden, auch diese wieder löschen.
 
 
-In Slack veröffentlichen
+### 13. In Slack veröffentlichen
 Im Channel 1-1_karten das erfolgte Update melden. … und feiern!
 ---------------------------------------------------------------------------------------------
 
