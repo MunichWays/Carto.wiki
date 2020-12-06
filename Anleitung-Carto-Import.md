@@ -173,7 +173,7 @@ _ENDE SQL-Statement_
 
 ### 9. optional check check_carto_id mit Feld last_updated
 Prüfung, ob eine neue Linie in Carto nicht in der Masterliste eingetragen wurde oder eine Zeile wurde in Masterliste versehentlich gelöscht oder überschrieben. 
-select distinct(last_updated) from gesamtnetz
+`select distinct(last_updated) from gesamtnetz`
 Erwartung: alle mit aktuellen Datum von heute. wenn NULL fehlen neue Zeilen in der Masterliste. Wenn altes Datum für wenige fehlen 
 
 
