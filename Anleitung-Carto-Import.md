@@ -163,7 +163,7 @@ munichways_id = imp.munichways_id
 , rsv_strecke = imp.rsv_strecke
 , rsv_boolean = mappings.rsv_boolean
 , last_updated = NOW()
-, alternative = imp.alternative
+, **alternative = imp.alternative**
 FROM radlvorrangnetz_masterliste imp
   join mappings mappings on mappings.cartodb_id=imp.cartodb_id
 WHERE gesamtnetz.cartodb_id = imp.cartodbid and imp.netztyp in ('1_RadlVorrang', '2_Rad-Vorrang-Netz-Gesamt', '3_Kfz-Hauptstraßen', '4_Gesamtnetz')
@@ -173,7 +173,9 @@ _ENDE SQL-Statement_
 
 ### 9. optional check check_carto_id mit Feld last_updated
 Prüfung, ob eine neue Linie in Carto nicht in der Masterliste eingetragen wurde oder eine Zeile wurde in Masterliste versehentlich gelöscht oder überschrieben. 
+
 `select distinct(last_updated) from gesamtnetz`
+
 Erwartung: alle mit aktuellen Datum von heute. wenn NULL fehlen neue Zeilen in der Masterliste. Wenn altes Datum für wenige fehlen 
 
 
