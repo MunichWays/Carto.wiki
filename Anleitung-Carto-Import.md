@@ -163,6 +163,7 @@ munichways_id = imp.munichways_id
 , rsv_strecke = imp.rsv_strecke
 , rsv_boolean = mappings.rsv_boolean
 , last_updated = NOW()
+, alternative = imp.alternative
 FROM radlvorrangnetz_masterliste imp
   join mappings mappings on mappings.cartodb_id=imp.cartodb_id
 WHERE gesamtnetz.cartodb_id = imp.cartodbid and imp.netztyp in ('1_RadlVorrang', '2_Rad-Vorrang-Netz-Gesamt', '3_Kfz-Hauptstraßen', '4_Gesamtnetz')
