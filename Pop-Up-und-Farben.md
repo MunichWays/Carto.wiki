@@ -32,8 +32,8 @@ Corporate Design Entwurf von Wolfgang und Stephan Bartling
 
 ### Straßenfarbe für Visualisierung von Radwegen:
 Radweg grün Holger:
-* RGB (111,175,88)
-* CMYK (58,5,77,3)
+* #61993b = rgb(97, 153, 59); = RAL 6018
+* alternativ: RGB (111,175,88), CMYK (58,5,77,3)
 
 ## Pop-Up Carto:
 Genaue Bezeichnung und Reihenfolge:
