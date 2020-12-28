@@ -132,6 +132,9 @@ BA24 Feldmoching-Hasenbergl</a>'
 when ba='BA25' then '<a href="https://www.munichways.com/bezirksausschuesse/" target="_blank"> 
 BA25 Laim</a>'
 else ba end ba_link
+, case when mapillary_link = '' then bild else 
+  '<a href="'||mapillary_link||'" target="_blank"> <img src="'||bild||'" width=175></a>' 
+  end bild_link
 , case when rsv_strecke is NULL then false when rsv_strecke = '' then false else true end rsv_boolean
 , case when ist = '' then NULL else ist end ist_clean
 , case when soll = '' then NULL else soll end soll_clean
@@ -153,7 +156,7 @@ munichways_id = imp.munichways_id
 , links = mappings.links_clean
 , strecke = mappings.strecke_clean
 , quartal = imp.quartal
-, bild = imp.bild
+, bild = imp.bild_link
 , ba = mappings.ba_link
 , gs = imp.gs
 , kategorie_id = imp.kategorie_id
