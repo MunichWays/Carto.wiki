@@ -20,7 +20,8 @@ Corporate Design Entwurf von Wolfgang und Stephan Bartling
 
 * offen in Carto: blau: #6699cc
 * rosa #e8a4cf (Offizielle Hauptrouten LHM) oder pink: #f34bdc
-* violet (Unfallorte): #9a4ec0
+* violet (RadlVorrang-Netz ohne Farben, Unfallorte): #9a4ec0
+* hellblau (beschildertes Radnetz LHM): #2aa2f9
 ----------------
 ### Status Farben: 
 * offen: rosa #e8a4cf
