@@ -298,7 +298,7 @@ FROM gesamtnetz_import_20210103 imp
 WHERE radlvorrangnetz_masterliste.cartodb_id = imp.cartodb_id
 ----------------------------
 /* neue Strecken von alt nach neu vor update übernehmen (dataset in alt als geojson exportieren und in neu hohladen) */
-insert into radlvorrangnetz (cartodb_id, the_geom, Strassenansicht_klick_mich, Name, Strecke, IST_Situation, Happy_Bike_Level, SOLL_Massnahmen, Massnahmen_Kategorie, Beschreibung,	MunichWays_ID, Status_Umsetzung, Bezirk_Link, Links, Netztyp, Farbe, RSV_Strecke, Alternative, Bild, Mapillary_Link, Bezirk_Region, Bezirk_Nummer, Bezirk_Name, Kategorie_ID, Status_ID, Netztyp_ID, rsv_boolean, last_updated )
+insert into radlvorrangnetz (cartodb_id, the_geom, Strassenansicht_klick_mich, Name, Strecke, IST_Situation, Happy_Bike_Level, SOLL_Massnahmen, Massnahmen_Kategorie_Link, Beschreibung, MunichWays_ID, Status_Umsetzung, Bezirk_Link, Links, Netztyp, Farbe, RSV_Strecke, Alternative, Bild, Mapillary_Link, Bezirk_Region, Bezirk_Nummer, Bezirk_Name, Kategorie_ID, Status_ID, Netztyp_ID, rsv_boolean, last_updated, Massnahmen_Kategorie )
 select 			             cartodb_id, the_geom, null,  Name, null, null, null, null, null, null, null, null, null, null, null, null, null, null,null, null, null, null, null, null, null, null, null, null
 FROM  gesamtnetz_import_20210103 where cartodb_id not in (select cartodb_id from radlvorrangnetz)
 --------------------------
