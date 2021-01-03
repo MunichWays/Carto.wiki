@@ -290,3 +290,9 @@ relation[route=bus]({{bbox}});
 relation[route=tram]({{bbox}});
 --> gespeichert in \MunichWays_Dateien_geteilt\Karten-Geodaten\temp
 ---------------------------
+*/ 2021-01-03 Test Migration the_geom von alt gesamtnetz nach neu radlvorrangnetz */
+UPDATE radlvorrangnetz_masterliste
+SET the_geom = imp.the_geom
+FROM gesamtnetz_import_20210103 imp
+WHERE radlvorrangnetz_masterliste.cartodb_id = imp.cartodb_id
+--------------------------------------------
