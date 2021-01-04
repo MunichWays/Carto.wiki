@@ -100,7 +100,7 @@ Diese Dateien werden werden von der MunichWays App und von GOAT automatisch gela
 Wenn alles fertig ist, die Import-Tabelle "radlvorrangnetz_masterliste" wieder löschen
 (oder vor dem nächsten Import).
 
-### 8. Update gesamtnetz in Caro usocialmaps (alt)
+### 8. Update gesamtnetz in Carto usocialmaps (alt)
 Bis alle Karten auf die neue Version 03 migriert sind, wird das alte dataset gesamtnetz noch aktualisiert
 - radlvorrangnetz_V03.geojson im alten Account usocialmaps hochladen
 - update ausfürhren:
