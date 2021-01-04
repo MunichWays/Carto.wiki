@@ -129,7 +129,7 @@ munichways_id = imp.munichways_id
 , last_updated = NOW()
 , alternative = imp.alternative
 FROM radlvorrangnetz_V03 imp
-WHERE gesamtnetz.cartodb_id = imp.cartodb_id`
+WHERE gesamtnetz.cartodb_id = imp.cartodbid_in_liste`
 
 
 ### 8. In Slack veröffentlichen
