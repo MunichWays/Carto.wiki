@@ -1,9 +1,10 @@
-### 1. In Carto wechseln und Sicherung des Dataset erstellen
+### 1. Sicherung des Dataset radlvorrangnetz erstellen
 
 [https://munichways.carto.com/dataset/radlvorrangnetz](https://munichways.carto.com/dataset/radlvorrangnetz)
 exportieren als GEO-JSON-Datei und lokal speichern als “radlvorrangnetz_JJJJMMTT.geojson”
 
-### 2. Masterliste importieren
+### 2. Masterliste importieren 
+Dieser Schritt ist manuell notwendig bis der automatische sync-Prozess mit der neuen Lizenz aktiviert ist
 * ggf. "RadlVorrangNetz_Masterliste" vom letzten import löschen (falls noch vorhanden)
 * In Carto "New Dataset" -> "Google Drive" -> "Connect"
 * **Den richtigen Datensatz auswählen: "RadlVorrangNetz_Masterliste"**
@@ -14,6 +15,7 @@ exportieren als GEO-JSON-Datei und lokal speichern als “radlvorrangnetz_JJJJMM
 * NICHT “create map” ausführen!
 
 ### 3. SQL-Skript ausführen
+Dieser Schritt ist manuell notwendig bis das Update-Script per cron-Job von einem Server aus gestartet werden kann ( https://carto.com/help/working-with-data/sync-sql/ )
 * In Carto Dataset wieder “radlvorrangnetz” öffnen und unten den Schalter von “METADATA” auf “SQL” umstellen
 * SQL-Update-Statement unten reinkopieren und auf <Apply> klicken
 
@@ -87,6 +89,8 @@ Diese Dateien werden werden von der MunichWays App und von GOAT automatisch gela
   * Klicke unten auf Layer und wähle „Street Level Quality“ – „Radwegequalität (MunichWays)“
 
 ### 6. QGIS updaten (erfordert lokale QGIS-Installation mit ogr2ogr!)
+Dieser Schritt ist manuell notwendig bis das Script per cron-Job von einem Server aus gestartet werden kann oder QGIS per API angebunden ist.
+
 * Dataset gesamtnetz öffnen und unten mit dem Schalter von “METADATA” auf “SQL” wechseln
   * select * from radlvorrangnetz
 * exportieren als KML-Datei “radlvorrangnetz.kml”
@@ -97,10 +101,14 @@ Diese Dateien werden werden von der MunichWays App und von GOAT automatisch gela
 * Prüfen, ob Import in QGIS geklappt hat (Radwegplanung München (radwegplanung-muenchen.de)
 
 ### 7. In Carto Dataset radlvorrangnetz_masterliste wieder löschen
+Dieser Schritt ist manuell notwendig bis der automatische sync-Prozess mit der neuen Lizenz aktiviert ist
+
 Wenn alles fertig ist, die Import-Tabelle "radlvorrangnetz_masterliste" wieder löschen
 (oder vor dem nächsten Import).
 
 ### 8. Update gesamtnetz in Carto usocialmaps (alt)
+Dieser Schritt ist manuell notwendig bis alle verwendeten Karten auf unserer Homepage auf die neue Umgebung umgezogen sind (Unfallkarte, ohne Farben, ...)
+
 Bis alle Karten auf die neue Version 03 migriert sind, wird das alte dataset gesamtnetz noch aktualisiert
 - radlvorrangnetz_V03.geojson im alten Account usocialmaps hochladen
 - update ausfürhren:
