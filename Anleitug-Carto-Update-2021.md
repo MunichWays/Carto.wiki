@@ -45,6 +45,7 @@ update radlvorrangnetz set strecke=mappings.strecke_clean
 , Bild=mappings.Bild_clean
 , Mapillary_Link=mappings.Mapillary_Link_clean
 , RSV_Strecke=mappings.rsv_strecke_clean
+, cartodbid_in_liste=imp.cartodbid_in_liste
 , Strassenansicht_klick_mich = imp.Strassenansicht_klick_mich, Name=imp.name
 , Happy_Bike_Level=imp.Happy_Bike_Level, Massnahmen_Kategorie_Link=imp.Massnahmen_Kategorie_Link, MunichWays_ID=imp.MunichWays_ID, Status_Umsetzung=imp.Status_Umsetzung
 , Bezirk_Link=imp.Bezirk_Link, Netztyp=imp.Netztyp, Farbe=imp.farbe
@@ -53,7 +54,7 @@ update radlvorrangnetz set strecke=mappings.strecke_clean
 , Massnahmen_Kategorie=imp.Massnahmen_Kategorie
 FROM radlvorrangnetz_masterliste imp
   join mappings mappings on mappings.cartodb_id=imp.cartodb_id
-where radlvorrangnetz.cartodb_id=imp.cartodbid
+where radlvorrangnetz.cartodb_id=imp.cartodbid_in_liste
 `
 
 _ENDE SQL-Statement_
