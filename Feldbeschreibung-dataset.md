@@ -6,12 +6,12 @@
 * name = name
 * ist = **IST_Situation**
 * soll = **SOLL_Massnahmen**
-* kategorie = **Massnahmen_Kategorie_Link**
+* kategorie = **Massnahmen_Kategorie_Link** (zusätzlich gibt es Massnahmen_Kategorie mit dem Text)
 * farbe = farbe
 * description = **Beschreibung**
 * links = Links
 * strecke = strecke
-* bild = bild
+* bild = **Strassenansicht_klick_mich** (Feld "Bild" gibt es auch noch und enthält nun oft nur die Adresse/Internetlink zum Bild)
 * ba = **Bezirk_Link**
 * gs = **Bezirk_Region**
 * kategorie_id = kategorie_id
@@ -23,3 +23,11 @@
 * last_updated = NOW()
 * alternative = alternative
 
+### gelöscht
+* quartal
+
+### neu
+* Mapillary_Link
+* cartodbid_in_liste (original Wert aus der Masterliste für Import Checks)
+* Strassenansicht_klick_mich (html aus Bild und Mapplary_Link)
+* Massnahmen_Kategorie
