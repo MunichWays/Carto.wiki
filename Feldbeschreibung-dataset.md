@@ -1,4 +1,4 @@
-### gesamtnetz V02 --> radlvorrangnetz
+### gesamtnetz V02 --> radlvorrangnetz V03
 
 * munichways_id = munichways_id
 * netztyp = netztyp
