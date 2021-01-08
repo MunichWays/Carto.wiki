@@ -27,9 +27,8 @@ FROM gesamtnetz_V02 imp
 WHERE radlvorrangnetz.cartodb_id = imp.cartodb_id`
 
 
---------------------------
 
-## Update aus der Masterliste
+## Update Beispiele
 
 -------
 UPDATE radlvorrangnetz
