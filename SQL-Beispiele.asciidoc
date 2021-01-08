@@ -12,18 +12,21 @@ https://www.postgresql.org/docs/10/dml-insert.html
 `select netztyp_id, count(*) from geamtnetz group by netztyp_id order by netztyp_id`
 
 
-### 2021-01-10 Migration the_geom von alt gesamtnetz nach neu radlvorrangnetz 
-#### Migration 1: einmalig neue Strecken von alt nach neu vor update übernehmen (dataset in alt als geojson exportieren und in neu hochladen)
+## 2021-01-10 Migration the_geom von alt gesamtnetz nach neu radlvorrangnetz 
+### Migration 1: einmalig neue Strecken von alt nach neu vor update übernehmen (dataset in alt als geojson exportieren und in neu hochladen)
+
 `insert into radlvorrangnetz (cartodb_id, the_geom, Strassenansicht_klick_mich, Name, Strecke, IST_Situation, Happy_Bike_Level, SOLL_Massnahmen, Massnahmen_Kategorie_Link, Beschreibung, MunichWays_ID, Status_Umsetzung, Bezirk_Link, Links, Netztyp, Farbe, RSV_Strecke, Alternative, Bild, Mapillary_Link, Bezirk_Region, Bezirk_Nummer, Bezirk_Name, Kategorie_ID, Status_ID, Netztyp_ID, rsv_boolean, last_updated, Massnahmen_Kategorie )
 select 			             cartodb_id, the_geom, null,  Name, null, null, null, null, null, null, null, null, null, null, null, null, null, null,null, null, null, null, null, null, null, null, null, null, null
 FROM  gesamtnetz_V02 where cartodb_id not in (select cartodb_id from radlvorrangnetz)`
 
+### Migration 2: einmalig update der Linien 
 
-#### Migration 2: einmalig update der Linien 
 `UPDATE radlvorrangnetz
 SET the_geom = imp.the_geom
 FROM gesamtnetz_V02 imp
 WHERE radlvorrangnetz.cartodb_id = imp.cartodb_id`
+
+
 --------------------------
 
 ## Update aus der Masterliste
