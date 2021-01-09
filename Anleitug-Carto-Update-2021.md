@@ -20,66 +20,49 @@ Dieser Schritt ist manuell notwendig bis das Update-Script per cron-Job von eine
 * SQL-Update-Statement unten reinkopieren und auf <Apply> klicken
 
 
-_Update aus der Masterliste in das dataset radlvorrangnetz_
-
-_ANFANG SQL-Statement_ 
-
-`
-with mappings as (
-  select cartodb_id
-, case when strecke = '' then NULL else strecke end strecke_clean
-, case when IST_Situation = '' then NULL else IST_Situation end ist_clean
-, case when SOLL_Massnahmen = '' then NULL else SOLL_Massnahmen end soll_clean
-, case when Beschreibung = '' then NULL else beschreibung end Beschreibung_clean
-, case when links = '' then NULL else links end links_clean
-, case when rsv_strecke = '' then NULL else rsv_strecke end rsv_strecke_clean
-, case when alternative = '' then NULL else Alternative end Alternative_clean
-, case when Bild = '' then NULL else Bild end Bild_clean
-, case when Mapillary_Link = '' then NULL else Mapillary_Link end Mapillary_Link_clean
-from radlvorrangnetz_masterliste
-)
-update radlvorrangnetz set strecke=mappings.strecke_clean
-, IST_Situation=mappings.ist_clean
-, SOLL_Massnahmen=mappings.soll_clean
-, Beschreibung=mappings.Beschreibung_clean
-, Links=mappings.links_clean
-, Alternative=mappings.Alternative_clean
-, Bild=mappings.Bild_clean
-, Mapillary_Link=mappings.Mapillary_Link_clean
-, RSV_Strecke=mappings.rsv_strecke_clean
-, cartodbid_in_liste=imp.cartodbid_in_liste
-, Strassenansicht_klick_mich = imp.Strassenansicht_klick_mich, Name=imp.name
-, Happy_Bike_Level=imp.Happy_Bike_Level, Massnahmen_Kategorie_Link=imp.Massnahmen_Kategorie_Link, MunichWays_ID=imp.MunichWays_ID, Status_Umsetzung=imp.Status_Umsetzung
-, Bezirk_Link=imp.Bezirk_Link, Netztyp=imp.Netztyp, Farbe=imp.farbe
-, Bezirk_Region=imp.Bezirk_Region, Bezirk_Nummer=imp.Bezirk_Nummer, Bezirk_Name=imp.Bezirk_Name, Kategorie_ID=imp.Kategorie_ID, Status_ID=imp.Status_ID, Netztyp_ID=imp.Netztyp_ID, rsv_boolean=imp.rsv_boolean
-, last_updated= NOW()
-, Massnahmen_Kategorie=imp.Massnahmen_Kategorie
-FROM radlvorrangnetz_masterliste imp
-  join mappings mappings on mappings.cartodb_id=imp.cartodb_id
-where radlvorrangnetz.cartodb_id=imp.cartodbid_in_liste
-`
-
-_ENDE SQL-Statement_
-
-### 4. optional check check_carto_id mit Feld last_updated
+### 2. optional checks
 Prüfung, ob eine neue Linie in Carto nicht in der Masterliste eingetragen wurde oder eine Zeile wurde in Masterliste versehentlich gelöscht oder überschrieben. 
 
-`select distinct(last_updated) from radlvorrangnetz`
+'select rv.* from radlvorrangnetz rv, radlvorrangnetz_masterliste rvm
+where rv.cartodb_id not in (select rvm.cartodbid_in_liste from radlvorrangnetz_masterliste rvm)'
 
-Erwartung: alle mit aktuellen Datum von heute. wenn NULL fehlen neue Zeilen in der Masterliste. Wenn altes Datum für wenige fehlen 
+Erwartung: keine Datensätze gefunden 
 
 
 ### 5. GEO-JSON-Dateien für die App und für GOAT exportieren und auf Webserver ablegen
 * Dataset radlvorrangnetz öffnen und unten mit dem Schalter von “METADATA” auf “SQL” wechseln
 
-* `SELECT rv.cartodb_id, rv.the_geom
-, rvm.strassenansicht_klick_mich, rvm.name, rvm.strecke, rvm.ist_situation, rvm.happy_bike_level, rvm.soll_massnahmen, rvm.massnahmen_kategorie_link, rvm.beschreibung, rvm.munichways_id, rvm.status_umsetzung, rvm.bezirk_link, rvm.links, rvm.netztyp, rvm.plan_netztyp_id, rvm.farbe, rvm.rsv_strecke, rvm.alternative, rvm.bild, rvm.mapillary_link, rvm.bezirk_region, rvm.bezirk_nummer, rvm.bezirk_name, rvm.kategorie_id, rvm.status_id, rvm.netztyp_id, rvm.rsv_boolean, rvm.massnahmen_kategorie
+kategorie_id,status_id,netztyp_id,rsv_boolean,last_updated,massnahmen_kategorie
+
+* `SELECT rv.cartodb_id, rv.the_geom, rvm.strassenansicht_klick_mich
+, rvm.name, rvm.strecke, rvm.ist_situation, rvm.happy_bike_level, rvm.soll_massnahmen, rvm.massnahmen_kategorie_link, rvm.beschreibung, rvm.munichways_id
+, rvm.status_umsetzung, rvm.bezirk_link, rvm.links
+, rvm.netztyp, rvm.plan_netztyp_id, rvm.farbe, rvm.rsv_strecke, rvm.alternative
+, rvm.bild, rvm.mapillary_link
+, rvm.bezirk_region, rvm.bezirk_nummer, rvm.bezirk_name
+, rvm.massnahmen_kategorie
+, rvm.kategorie_id, rvm.status_id, rvm.netztyp_id, rvm.rsv_boolean
+, now() laslast_updated
+FROM radlvorrangnetz rv, radlvorrangnetz_masterliste rvm
+where rv.cartodb_id=rvm.cartodbid_in_liste`
+
+* exportieren als GEO-JSON-Datei und lokal speichern als “radlvorrangnetz_V03.geojson” (V03 ab ??.??.2021 mit App Version ??) 
+
+V02
+
+
+* `SELECT rv.the_geom, rv.cartodb_id, rvm.munichways_id
+, rvm.name, rvm.ist_situation, rvm.soll_massnahmen, rvm.massnahmen_kategorie, rvm.farbe, rvm.happy_bike_level, rvm.beschreibung
+, rvm.netztyp, rvm.plan_netztyp_id, rvm.rsv_strecke, rvm.alternative, rvm.strecke
+, rvm.bild, rvm.mapillary_link, rvm.links
+, rvm.bezirk_region, rvm.bezirk_nummer, rvm.bezirk_name, rvm.status_umsetzung
+, rvm.kategorie_id, rvm.status_id, rvm.netztyp_id, rvm.rsv_boolean, rvm.strassenansicht_klick_mich, rvm.massnahmen_kategorie_link, rvm.bezirk_link
 , now() laslast_updated
 FROM radlvorrangnetz rv, radlvorrangnetz_masterliste rvm
 where rv.cartodb_id=rvm.cartodbid_in_liste`
 
 * exportieren als GEO-JSON-Datei und lokal speichern als “gesamtnetz_V02.geojson” (V02 ab 22.11.2020 mit App Version 0.0.7)
-* exportieren als GEO-JSON-Datei und lokal speichern als “radlvorrangnetz_V03.geojson” (V03 ab ??.??.2021 mit App Version ??) 
+
 * Per FTP-Client (FileZilla) am Webspace in hosteurope anmelden. 
   * Verzeichnis auswählen:  /munways/2/App
   * Lokal exportierte Dateien auswählen (Dateigröße prüfen, sollte ähnlich groß sein)
