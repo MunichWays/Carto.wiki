@@ -79,7 +79,16 @@ Diese Dateien werden werden von der MunichWays App und von GOAT automatisch gela
 Dieser Schritt ist manuell notwendig bis das Script per cron-Job von einem Server aus gestartet werden kann oder QGIS per API angebunden ist.
 
 * Dataset gesamtnetz öffnen und unten mit dem Schalter von “METADATA” auf “SQL” wechseln
-  * select * from radlvorrangnetz
+  * `SELECT rv.the_geom, rv.cartodb_id, rvm.munichways_id
+, rvm.name, rvm.ist_situation, rvm.soll_massnahmen, rvm.massnahmen_kategorie, rvm.farbe, rvm.happy_bike_level, rvm.beschreibung
+, rvm.netztyp, rvm.plan_netztyp_id, rvm.rsv_strecke, rvm.alternative, rvm.strecke
+, rvm.bild, rvm.mapillary_link, rvm.links
+, rvm.bezirk_region, rvm.bezirk_nummer, rvm.bezirk_name, rvm.status_umsetzung
+, rvm.kategorie_id, rvm.status_id, rvm.netztyp_id, rvm.rsv_boolean, rvm.strassenansicht_klick_mich, rvm.massnahmen_kategorie_link, rvm.bezirk_link
+, now() laslast_updated
+FROM radlvorrangnetz rv, radlvorrangnetz_masterliste rvm
+where rv.cartodb_id=rvm.cartodbid_in_liste`
+
 * exportieren als KML-Datei “radlvorrangnetz.kml”
 * Nur beim ersten Mal: Kopier-Skript-Template (\MunichWays_Dateien_geteilt\Karten-Geodaten\QGIS\qgis_import_template.cmd) herunterladen und anpassen (Dateipfad von ogr2ogr.exe sowie Passwort für Datenbank einfügen)
 * KML-Datei im selben Ordner wie Kopier-Skript ablegen
