@@ -1,7 +1,7 @@
 ### gesamtnetz V02 --> radlvorrangnetz V03
 
 * munichways_id = munichways_id
-* netztyp = netztyp
+* netztyp = netztyp (Werte geändert!: 1_RadlVorang -> 1_RadlVorrang-Strecke, 2_Rad-Vorrang-Netz-Gesamt -> 2_RadlVorrang-Netz, 4_Gesamtnetz -> 4_Alle-Strecken)
 * netztyp_ID = netztyp_ID
 * name = name
 * ist = **IST_Situation**
