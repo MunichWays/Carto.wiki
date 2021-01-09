@@ -3,23 +3,6 @@
 [https://munichways.carto.com/dataset/radlvorrangnetz](https://munichways.carto.com/dataset/radlvorrangnetz)
 exportieren als GEO-JSON-Datei und lokal speichern als “radlvorrangnetz_JJJJMMTT.geojson”
 
-### 2. Masterliste importieren 
-Dieser Schritt ist manuell notwendig bis der automatische sync-Prozess mit der neuen Lizenz aktiviert ist
-* ggf. "RadlVorrangNetz_Masterliste" vom letzten import löschen (falls noch vorhanden)
-* In Carto "New Dataset" -> "Google Drive" -> "Connect"
-* **Den richtigen Datensatz auswählen: "RadlVorrangNetz_Masterliste"**
-* Auf "Connect Dataset" klicken
-  (Haken bei "Let CARTO automatically guess data types and content on import." ist standardmäßig gesetzt)
-* Überprüfen, ob der Import geklappt hat:
-  Hat die angezeigte Tabelle ("radlvorrangnetz_masterliste") die richtigen Spaltennamen und plausible Inhalte?
-* NICHT “create map” ausführen!
-
-### 3. SQL-Skript ausführen
-Dieser Schritt ist manuell notwendig bis das Update-Script per cron-Job von einem Server aus gestartet werden kann ( https://carto.com/help/working-with-data/sync-sql/ )
-* In Carto Dataset wieder “radlvorrangnetz” öffnen und unten den Schalter von “METADATA” auf “SQL” umstellen
-* SQL-Update-Statement unten reinkopieren und auf <Apply> klicken
-
-
 ### 2. optional checks
 Prüfung, ob eine neue Linie in Carto nicht in der Masterliste eingetragen wurde oder eine Zeile wurde in Masterliste versehentlich gelöscht oder überschrieben. 
 
@@ -29,7 +12,7 @@ where rv.cartodb_id not in (select rvm.cartodbid_in_liste from radlvorrangnetz_m
 Erwartung: keine Datensätze gefunden 
 
 
-### 5. GEO-JSON-Dateien für die App und für GOAT exportieren und auf Webserver ablegen
+### 3. GEO-JSON-Dateien für die App und für GOAT exportieren und auf Webserver ablegen
 * Dataset radlvorrangnetz öffnen und unten mit dem Schalter von “METADATA” auf “SQL” wechseln
 
 kategorie_id,status_id,netztyp_id,rsv_boolean,last_updated,massnahmen_kategorie
@@ -75,7 +58,7 @@ Diese Dateien werden werden von der MunichWays App und von GOAT automatisch gela
 * GOAT: Zur Karte: https://muenchen.open-accessibility.org/
   * Klicke unten auf Layer und wähle „Street Level Quality“ – „Radwegequalität (MunichWays)“
 
-### 6. QGIS updaten (erfordert lokale QGIS-Installation mit ogr2ogr!)
+### 4. QGIS updaten (erfordert lokale QGIS-Installation mit ogr2ogr!)
 Dieser Schritt ist manuell notwendig bis das Script per cron-Job von einem Server aus gestartet werden kann oder QGIS per API angebunden ist.
 
 * Dataset gesamtnetz öffnen und unten mit dem Schalter von “METADATA” auf “SQL” wechseln
@@ -96,18 +79,13 @@ where rv.cartodb_id=rvm.cartodbid_in_liste`
 * Kopier-Skript ausführen (Doppelklick, Voraussetzung QGIS ist installiert)
 * Prüfen, ob Import in QGIS geklappt hat (Radwegplanung München (radwegplanung-muenchen.de)
 
-### 7. In Carto Dataset radlvorrangnetz_masterliste wieder löschen
-Dieser Schritt ist manuell notwendig bis der automatische sync-Prozess mit der neuen Lizenz aktiviert ist
 
-Wenn alles fertig ist, die Import-Tabelle "radlvorrangnetz_masterliste" wieder löschen
-(oder vor dem nächsten Import).
-
-### 8. Update gesamtnetz in Carto usocialmaps (alt)
-Dieser Schritt ist manuell notwendig bis alle verwendeten Karten auf unserer Homepage auf die neue Umgebung umgezogen sind (Unfallkarte, ohne Farben, ...)
+### 5. Update gesamtnetz in Carto usocialmaps (alt)
+Dieser Schritt ist manuell notwendig bis alle verwendeten Karten auf unserer Homepage auf die neue Umgebung umgezogen sind (Unfallkarte, ...)
 
 Bis alle Karten auf die neue Version 03 migriert sind, wird das alte dataset gesamtnetz noch aktualisiert
 - radlvorrangnetz_V03.geojson im alten Account usocialmaps hochladen
-- update ausfürhren:
+- update ausführren:
 
 `UPDATE gesamtnetz SET
 munichways_id = imp.munichways_id
