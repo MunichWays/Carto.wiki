@@ -27,6 +27,7 @@
 * quartal
 
 ### neu
+* plan_netztyp_id (abweichend zukünftig geplant, z.B. nach Brückenbau; Werte 1,2,3,4)
 * Mapillary_Link
 * cartodbid_in_liste (original Wert aus der Masterliste für Import Checks)
 * Strassenansicht_klick_mich (html aus Bild und Mapplary_Link)
