@@ -308,3 +308,41 @@ relation[route=tram]({{bbox}});
 --> gespeichert in \MunichWays_Dateien_geteilt\Karten-Geodaten\temp
 -------------------------------------------------------------------
 -------------------------------------------------------------------
+_Update aus der Masterliste in das dataset radlvorrangnetz_
+
+_ANFANG SQL-Statement_ 
+
+`
+with mappings as (
+  select cartodb_id
+, case when strecke = '' then NULL else strecke end strecke_clean
+, case when IST_Situation = '' then NULL else IST_Situation end ist_clean
+, case when SOLL_Massnahmen = '' then NULL else SOLL_Massnahmen end soll_clean
+, case when Beschreibung = '' then NULL else beschreibung end Beschreibung_clean
+, case when links = '' then NULL else links end links_clean
+, case when rsv_strecke = '' then NULL else rsv_strecke end rsv_strecke_clean
+, case when alternative = '' then NULL else Alternative end Alternative_clean
+, case when Bild = '' then NULL else Bild end Bild_clean
+, case when Mapillary_Link = '' then NULL else Mapillary_Link end Mapillary_Link_clean
+from radlvorrangnetz_masterliste
+)
+update radlvorrangnetz set strecke=mappings.strecke_clean
+, IST_Situation=mappings.ist_clean
+, SOLL_Massnahmen=mappings.soll_clean
+, Beschreibung=mappings.Beschreibung_clean
+, Links=mappings.links_clean
+, Alternative=mappings.Alternative_clean
+, Bild=mappings.Bild_clean
+, Mapillary_Link=mappings.Mapillary_Link_clean
+, RSV_Strecke=mappings.rsv_strecke_clean
+, cartodbid_in_liste=imp.cartodbid_in_liste
+, Strassenansicht_klick_mich = imp.Strassenansicht_klick_mich, Name=imp.name
+, Happy_Bike_Level=imp.Happy_Bike_Level, Massnahmen_Kategorie_Link=imp.Massnahmen_Kategorie_Link, MunichWays_ID=imp.MunichWays_ID, Status_Umsetzung=imp.Status_Umsetzung
+, Bezirk_Link=imp.Bezirk_Link, Netztyp=imp.Netztyp, Farbe=imp.farbe
+, Bezirk_Region=imp.Bezirk_Region, Bezirk_Nummer=imp.Bezirk_Nummer, Bezirk_Name=imp.Bezirk_Name, Kategorie_ID=imp.Kategorie_ID, Status_ID=imp.Status_ID, Netztyp_ID=imp.Netztyp_ID, rsv_boolean=imp.rsv_boolean
+, last_updated= NOW()
+, Massnahmen_Kategorie=imp.Massnahmen_Kategorie
+FROM radlvorrangnetz_masterliste imp
+  join mappings mappings on mappings.cartodb_id=imp.cartodb_id
+where radlvorrangnetz.cartodb_id=imp.cartodbid_in_liste
+`
