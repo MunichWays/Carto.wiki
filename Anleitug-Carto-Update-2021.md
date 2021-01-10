@@ -33,7 +33,8 @@ V02
 , rvm.happy_bike_level, rvm.rsv_strecke, rvm.rsv_boolean
 , now() last_updated, rvm.alternative, rvm.mapillary_link
 FROM radlvorrangnetz rv, radlvorrangnetz_masterliste rvm
-where rv.cartodb_id=rvm.cartodbid_in_liste`
+where rv.cartodb_id=rvm.cartodbid_in_liste
+order by rv.cartodb_id`
 
 * exportieren als GEO-JSON-Datei und lokal speichern als “gesamtnetz_V02.geojson” (V02 ab 22.11.2020 mit App Version 0.0.7)
 
