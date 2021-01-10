@@ -75,6 +75,30 @@ Dieser Schritt ist manuell notwendig bis alle verwendeten Karten auf unserer Hom
 
 Bis alle Karten auf die neue Version 03 migriert sind, wird das alte dataset gesamtnetz noch aktualisiert
 - radlvorrangnetz_V03.geojson im alten Account usocialmaps hochladen
+
+1. insert neue Strecken
+
+`insert into gesamtnetz (
+the_geom,cartodb_id,name,description,netztyp,munichways_id
+, ist,soll,kategorie,farbe,links,strecke
+, quartal
+, bild, ba, gs, netztyp_id, kategorie_id
+, status, status_id
+, happy_bike_level,rsv_strecke,rsv_boolean
+, last_updated, alternative, mapillary_link 
+) 
+select 
+rv.the_geom, rv.cartodb_id, rv.name, rv.beschreibung, rv.netztyp, rv.munichways_id
+, rv.ist_situation, rv.soll_massnahmen, rv.massnahmen_kategorie_link, rv.farbe, rv.links, rv.strecke
+, null
+, rv.strassenansicht_klick_mich, rv.bezirk_link, rv.bezirk_region, rv.netztyp_id, rv.kategorie_id
+, rv.status_umsetzung, rv.status_id
+, rv.happy_bike_level, rv.rsv_strecke, rv.rsv_boolean
+, now(), rv.alternative, rv.mapillary_link 
+FROM radlvorrangnetz_V03 rv
+where rv.cartodb_id not in (select cartodb_id from gesamtnetz)`
+
+
 - update ausführren:
 
 `UPDATE gesamtnetz SET
