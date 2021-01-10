@@ -99,33 +99,36 @@ FROM radlvorrangnetz_V03 rv
 where rv.cartodb_id not in (select cartodb_id from gesamtnetz)`
 
 
-- update ausführren:
+- 2. update ausführen:
 
 `UPDATE gesamtnetz SET
-munichways_id = imp.munichways_id
-, netztyp = imp.netztyp
-, netztyp_ID = imp.netztyp_ID
-, name = imp.name
-, ist = imp.IST_Situation
-, soll = imp.SOLL_Massnahmen
-, kategorie = imp.Massnahmen_Kategorie_Link
-, farbe = imp.farbe
-, description = imp.Beschreibung
-, links = imp.Links
-, strecke = imp.strecke
-, bild = imp.Strassenansicht_klick_mich
-, ba = imp.Bezirk_Link
-, gs = imp.Bezirk_Region
-, kategorie_id = imp.kategorie_id
-, status = imp.Status_Umsetzung
-, status_id = imp.status_id
-, happy_bike_level = imp.happy_bike_level  
-, rsv_strecke = imp.rsv_strecke
-, rsv_boolean = imp.rsv_boolean
+the_geom = rv.the_geom
+, name = rv.name
+, description = rv.Beschreibung
+, netztyp = rv.netztyp
+, munichways_id = rv.munichways_id
+, ist = rv.IST_Situation
+, soll = rv.SOLL_Massnahmen
+, kategorie = rv.Massnahmen_Kategorie_Link
+, farbe = rv.farbe
+, links = rv.Links
+, strecke = rv.strecke
+, quartal = null
+, bild = rv.Strassenansicht_klick_mich
+, ba = rv.Bezirk_Link
+, gs = rv.Bezirk_Region
+, netztyp_ID = rv.netztyp_ID
+, kategorie_id = rv.kategorie_id
+, status = rv.Status_Umsetzung
+, status_id = rv.status_id
+, happy_bike_level = rv.happy_bike_level  
+, rsv_strecke = rv.rsv_strecke
+, rsv_boolean = rv.rsv_boolean
 , last_updated = NOW()
-, alternative = imp.alternative
-FROM radlvorrangnetz_V03 imp
-WHERE gesamtnetz.cartodb_id = imp.cartodbid_in_liste`
+, alternative = rv.alternative
+, mapillary_link = rv.mapillary_link
+FROM radlvorrangnetz_V03 rv
+WHERE gesamtnetz.cartodb_id = rv.cartodb_id`
 
 
 ### 7. In Slack veröffentlichen
