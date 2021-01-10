@@ -21,18 +21,17 @@ FROM radlvorrangnetz rv, radlvorrangnetz_masterliste rvm
 where rv.cartodb_id=rvm.cartodbid_in_liste
 order by rv.cartodb_id`
 
-* exportieren als GEO-JSON-Datei und lokal speichern als “radlvorrangnetz_V03.geojson” (V03 ab 11.01.2021 mit App Version ??) 
+* exportieren als GEO-JSON-Datei und lokal speichern als “radlvorrangnetz_V03.geojson” (V03 ab 11.01.2021 bereit, verwendet mit App Version tbd ) 
 
 V02
 
-
-* `SELECT rv.the_geom, rv.cartodb_id, rvm.munichways_id
-, rvm.name, rvm.ist_situation, rvm.soll_massnahmen, rvm.massnahmen_kategorie, rvm.farbe, rvm.happy_bike_level, rvm.beschreibung
-, rvm.netztyp, rvm.plan_netztyp_id, rvm.rsv_strecke, rvm.alternative, rvm.strecke
-, rvm.bild, rvm.mapillary_link, rvm.links
-, rvm.bezirk_region, rvm.bezirk_nummer, rvm.bezirk_name, rvm.status_umsetzung
-, rvm.kategorie_id, rvm.status_id, rvm.netztyp_id, rvm.rsv_boolean, rvm.strassenansicht_klick_mich, rvm.massnahmen_kategorie_link, rvm.bezirk_link
-, now() laslast_updated
+* `SELECT rv.the_geom, rv.cartodb_id, rvm.name, rvm.beschreibung description, rvm.netztyp, rvm.munichways_id
+, rvm.ist_situation ist, rvm.soll_massnahmen soll, rvm.massnahmen_kategorie_link kategorie, rvm.farbe, rvm.links, rvm.strecke
+, '' quartal
+, rvm.strassenansicht_klick_mich bild, rvm.bezirk_link ba, rvm.bezirk_region gs, rvm.netztyp_id, rvm.kategorie_id
+, rvm.status_umsetzung status, rvm.status_id
+, rvm.happy_bike_level, rvm.rsv_strecke, rvm.rsv_boolean
+, now() last_updated, rvm.alternative, rvm.mapillary_link
 FROM radlvorrangnetz rv, radlvorrangnetz_masterliste rvm
 where rv.cartodb_id=rvm.cartodbid_in_liste`
 
