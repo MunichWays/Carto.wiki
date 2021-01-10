@@ -20,7 +20,7 @@ Erwartung: keine Datensätze gefunden
 FROM radlvorrangnetz rv, radlvorrangnetz_masterliste rvm 
 where rv.cartodb_id=rvm.cartodbid_in_liste`
 
-* exportieren als GEO-JSON-Datei und lokal speichern als “radlvorrangnetz_V03.geojson” (V03 ab ??.??.2021 mit App Version ??) 
+* exportieren als GEO-JSON-Datei und lokal speichern als “radlvorrangnetz_V03.geojson” (V03 ab 11.01.2021 mit App Version ??) 
 
 V02
 
