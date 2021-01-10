@@ -25,7 +25,12 @@ order by rv.cartodb_id desc`
 
 V02
 
-* `SELECT rv.the_geom, rv.cartodb_id, rvm.name, rvm.beschreibung description, rvm.netztyp, rvm.munichways_id
+* `SELECT rv.the_geom, rv.cartodb_id, rvm.name, rvm.beschreibung description
+, case when rvm.netztyp='1_RadlVorrang-Strecke' then '1_RadlVorrang'
+       when rvm.netztyp='2_RadlVorrang-Netz' then '2_Rad-Vorrang-Netz-Gesamt'
+       when rvm.netztyp='4_Alle-Strecke' then '4_Gesamtnetzt'
+       else '4_Gesamtnetz' end netztyp
+, rvm.munichways_id
 , rvm.ist_situation ist, rvm.soll_massnahmen soll, rvm.massnahmen_kategorie_link kategorie, rvm.farbe, rvm.links, rvm.strecke
 , '' quartal
 , rvm.strassenansicht_klick_mich bild, rvm.bezirk_link ba, rvm.bezirk_region gs, rvm.netztyp_id, rvm.kategorie_id
