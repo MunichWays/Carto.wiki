@@ -32,6 +32,8 @@
 * Strassenansicht_klick_mich (html aus Bild und Mapplary_Link, in V02 Feld Bild)
 * Massnahmen_Kategorie, rvm.kategorie_id
 * rvm.bezirk_region, rvm.bezirk_nummer, rvm.bezirk_name
+* rvm.Prio_Gesamt, rvm.Neuralgischer_Punkt (Maßnahmen Priorität für die Umsetzung)
+* rvm.viel_Kfz (Ja/Nein V02 Netztyp Kfz-Hauptstraße oder höher)
 
 ### radlvorrangnetz_V03.geojson
 
