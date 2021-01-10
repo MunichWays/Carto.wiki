@@ -79,8 +79,14 @@ where rv.cartodb_id=rvm.cartodbid_in_liste`
 * Kopier-Skript ausführen (Doppelklick, Voraussetzung QGIS ist installiert)
 * Prüfen, ob Import in QGIS geklappt hat (Radwegplanung München (radwegplanung-muenchen.de)
 
+### 5. Update farbe in radlvorrangnetz für korrekte Aneige beim editiern
 
-### 5. Update gesamtnetz in Carto usocialmaps (alt)
+`update radlvorrangnetz set farbe=rvm.farbe
+FROM radlvorrangnetz_masterliste rvm
+where radlvorrangnetz.cartodb_id=rvm.cartodbid_in_liste`
+
+
+### 6. Update gesamtnetz in Carto usocialmaps (alt)
 Dieser Schritt ist manuell notwendig bis alle verwendeten Karten auf unserer Homepage auf die neue Umgebung umgezogen sind (Unfallkarte, ...)
 
 Bis alle Karten auf die neue Version 03 migriert sind, wird das alte dataset gesamtnetz noch aktualisiert
@@ -114,7 +120,7 @@ FROM radlvorrangnetz_V03 imp
 WHERE gesamtnetz.cartodb_id = imp.cartodbid_in_liste`
 
 
-### 8. In Slack veröffentlichen
+### 7. In Slack veröffentlichen
 Im Channel 1-1_karten das erfolgte Update melden. … und feiern!
 ---------------------------------------------------------------------------------------------
 
