@@ -16,9 +16,9 @@ where rv.cartodb_id not in (select rvm.cartodbid_in_liste from radlvorrangnetz_m
 
 Erwartung: keine Datensätze gefunden 
 
-### 3. Update farbe in radlvorrangnetz für korrekte Anzeige beim editiern (falls die Farbe in der Masterliste mal geändert wurde)
+### 3. Update farbe und netyp_id in radlvorrangnetz für korrekte Anzeige beim editiern (falls die Farbe in der Masterliste mal geändert wurde)
 
-`update radlvorrangnetz set farbe=rvm.farbe
+`update radlvorrangnetz set farbe=rvm.farbe, netztyp_id=rvm.netztyp_id
 FROM radlvorrangnetz_masterliste rvm
 where radlvorrangnetz.cartodb_id=rvm.cartodbid_in_liste`
 
