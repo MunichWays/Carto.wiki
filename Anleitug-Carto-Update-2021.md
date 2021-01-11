@@ -22,9 +22,9 @@ where radlvorrangnetz.cartodb_id=rvm.cartodbid_in_liste`
 ### 4. GEO-JSON-Dateien für die App und für GOAT exportieren und auf Webserver ablegen
 * Dataset radlvorrangnetz öffnen und unten mit dem Schalter von “METADATA” auf “SQL” wechseln. Es sollte unten select * from radlvorrangnetz" (alle datensätze sind ausgewählt)
 
-* 1. radlvorrangnetz 1:1: rechts oben auf export klicken und format geojson auswählen. Local speichern als “**radlvorrangnetz_V03.geojson**”
+* a. radlvorrangnetz 1:1: rechts oben auf export klicken und format geojson auswählen. Local speichern als “**radlvorrangnetz_V03.geojson**”
 
-* 2. relevante Felder aus radlvorrangnetz_masterliste plus Geom aus radlvorrangnetz
+* b. relevante Felder aus radlvorrangnetz_masterliste plus Geom aus radlvorrangnetz
 
 `SELECT rv.cartodb_id, rv.the_geom, rvm.strassenansicht_klick_mich , rvm.name, rvm.strecke, rvm.ist_situation, rvm.happy_bike_level, rvm.soll_massnahmen, rvm.massnahmen_kategorie_link, rvm.beschreibung, rvm.munichways_id , rvm.status_umsetzung, rvm.bezirk_link, rvm.links , rvm.netztyp, rvm.plan_netztyp_id, rvm.farbe, rvm.rsv_strecke, rvm.alternative, rvm.viel_Kfz , rvm.bild, rvm.mapillary_link , rvm.bezirk_region, rvm.bezirk_nummer, rvm.bezirk_name , rvm.massnahmen_kategorie, rvm.Prio_Gesamt, rvm.Neuralgischer_Punkt , rvm.kategorie_id, rvm.status_id, rvm.netztyp_id, rvm.rsv_boolean, now() last_updated 
 FROM radlvorrangnetz rv, radlvorrangnetz_masterliste rvm 
