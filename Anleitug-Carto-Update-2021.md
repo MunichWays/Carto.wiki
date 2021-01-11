@@ -11,7 +11,7 @@ where rv.cartodb_id not in (select rvm.cartodbid_in_liste from radlvorrangnetz_m
 
 2. Eintrag ohne Linie (passiert am 11.01.2021)
 
-SELECT * FROM radlvorrangnetz where the_geom is null
+`SELECT * FROM radlvorrangnetz where the_geom is null`
 
 
 Erwartung: keine Datensätze gefunden 
