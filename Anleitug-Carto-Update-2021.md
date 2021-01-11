@@ -12,16 +12,26 @@ where rv.cartodb_id not in (select rvm.cartodbid_in_liste from radlvorrangnetz_m
 
 Erwartung: keine Datensätze gefunden 
 
+### 3. Update farbe in radlvorrangnetz für korrekte Anzeige beim editiern (falls die Farbe in der Masterliste mal geändert wurde)
 
-### 3. GEO-JSON-Dateien für die App und für GOAT exportieren und auf Webserver ablegen
-* Dataset radlvorrangnetz öffnen und unten mit dem Schalter von “METADATA” auf “SQL” wechseln
+`update radlvorrangnetz set farbe=rvm.farbe
+FROM radlvorrangnetz_masterliste rvm
+where radlvorrangnetz.cartodb_id=rvm.cartodbid_in_liste`
 
-* `SELECT rv.cartodb_id, rv.the_geom, rvm.strassenansicht_klick_mich , rvm.name, rvm.strecke, rvm.ist_situation, rvm.happy_bike_level, rvm.soll_massnahmen, rvm.massnahmen_kategorie_link, rvm.beschreibung, rvm.munichways_id , rvm.status_umsetzung, rvm.bezirk_link, rvm.links , rvm.netztyp, rvm.plan_netztyp_id, rvm.farbe, rvm.rsv_strecke, rvm.alternative, rvm.viel_Kfz , rvm.bild, rvm.mapillary_link , rvm.bezirk_region, rvm.bezirk_nummer, rvm.bezirk_name , rvm.massnahmen_kategorie, rvm.Prio_Gesamt, rvm.Neuralgischer_Punkt , rvm.kategorie_id, rvm.status_id, rvm.netztyp_id, rvm.rsv_boolean, now() last_updated 
+
+### 4. GEO-JSON-Dateien für die App und für GOAT exportieren und auf Webserver ablegen
+* Dataset radlvorrangnetz öffnen und unten mit dem Schalter von “METADATA” auf “SQL” wechseln. Es sollte unten select * from radlvorrangnetz" (alle datensätze sind ausgewählt)
+
+* 1. radlvorrangnetz 1:1: rechts oben auf export klicken und format geojson auswählen. Local speichern als “**radlvorrangnetz_V03.geojson**”
+
+* 2. relevante Felder aus radlvorrangnetz_masterliste plus Geom aus radlvorrangnetz
+
+`SELECT rv.cartodb_id, rv.the_geom, rvm.strassenansicht_klick_mich , rvm.name, rvm.strecke, rvm.ist_situation, rvm.happy_bike_level, rvm.soll_massnahmen, rvm.massnahmen_kategorie_link, rvm.beschreibung, rvm.munichways_id , rvm.status_umsetzung, rvm.bezirk_link, rvm.links , rvm.netztyp, rvm.plan_netztyp_id, rvm.farbe, rvm.rsv_strecke, rvm.alternative, rvm.viel_Kfz , rvm.bild, rvm.mapillary_link , rvm.bezirk_region, rvm.bezirk_nummer, rvm.bezirk_name , rvm.massnahmen_kategorie, rvm.Prio_Gesamt, rvm.Neuralgischer_Punkt , rvm.kategorie_id, rvm.status_id, rvm.netztyp_id, rvm.rsv_boolean, now() last_updated 
 FROM radlvorrangnetz rv, radlvorrangnetz_masterliste rvm 
 where rv.cartodb_id=rvm.cartodbid_in_liste
 order by rv.cartodb_id desc`
 
-* exportieren als GEO-JSON-Datei und lokal speichern als “radlvorrangnetz_V03.geojson” (V03 ab 11.01.2021 bereit, verwendet mit App Version tbd ) 
+* exportieren als GEO-JSON-Datei und lokal speichern als "**radlvorrangnetz_masterliste_V03.geojson**" (V03 ab 11.01.2021 bereit, verwendet mit App Version tbd ) 
 
 V02
 
@@ -55,7 +65,7 @@ Diese Dateien werden werden von der MunichWays App und von GOAT automatisch gela
 * GOAT: Zur Karte: https://muenchen.open-accessibility.org/
   * Klicke unten auf Layer und wähle „Street Level Quality“ – „Radwegequalität (MunichWays)“
 
-### 4. QGIS updaten (erfordert lokale QGIS-Installation mit ogr2ogr!)
+### 5. QGIS updaten (erfordert lokale QGIS-Installation mit ogr2ogr!)
 Dieser Schritt ist manuell notwendig bis das Script per cron-Job von einem Server aus gestartet werden kann oder QGIS per API angebunden ist.
 
 * Dataset radlvorrangnetz öffnen und unten mit dem Schalter von “METADATA” auf “SQL” wechseln
@@ -68,11 +78,6 @@ Dieser Schritt ist manuell notwendig bis das Script per cron-Job von einem Serve
 * Kopier-Skript ausführen (Doppelklick, Voraussetzung QGIS ist installiert)
 * Prüfen, ob Import in QGIS geklappt hat (Radwegplanung München (radwegplanung-muenchen.de)
 
-### 5. Update farbe in radlvorrangnetz für korrekte Anzeige beim editiern (falls die Farbe in der Masterliste mal geändert wurde)
-
-`update radlvorrangnetz set farbe=rvm.farbe
-FROM radlvorrangnetz_masterliste rvm
-where radlvorrangnetz.cartodb_id=rvm.cartodbid_in_liste`
 
 
 ### 6. Update gesamtnetz in Carto usocialmaps (alt)
