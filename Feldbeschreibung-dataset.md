@@ -1,4 +1,4 @@
-### gesamtnetz V02 --> radlvorrangnetz V03
+### gesamtnetz V02 --> radlvorrangnetz / radlvorrangnetz_masterliste V03
 
 * munichways_id = munichways_id
 * netztyp = netztyp (Werte geändert!: 1_RadlVorrang -> 1_RadlVorrang-Strecke, 2_Rad-Vorrang-Netz-Gesamt -> 2_RadlVorrang-Netz, 4_Gesamtnetz -> 4_Alle-Strecken, 3_Kfz-Hauptstraßen --> entfällt, stattdessen neues Feld "viel_KfZ" Ja/Nein)
@@ -35,7 +35,15 @@
 * rvm.Prio_Gesamt, rvm.Neuralgischer_Punkt (Maßnahmen Priorität für die Umsetzung)
 * rvm.viel_Kfz (Ja/Nein V02 Netztyp Kfz-Hauptstraße oder höher)
 
-### radlvorrangnetz_V03.geojson
+### radlvorrangnetz_V03.geojson, radlvorrangnetz_masterliste_V03.geojson
+
+*  radlvorrangnetz_V03.geojson 
+
+enthält 1:1 das dataset radlvorrangnetz mit den geodaten plus cartodb_id, name und farbe
+
+* radlvorrangnetz_masterliste_V03.geojson
+
+relevante Felder aus radlvorrangnetz_masterliste plus Geom aus radlvorrangnetz
 
 rv.cartodb_id, rv.the_geom, rvm.strassenansicht_klick_mich , rvm.name, rvm.strecke, rvm.ist_situation, rvm.happy_bike_level, rvm.soll_massnahmen, rvm.massnahmen_kategorie_link, rvm.beschreibung, rvm.munichways_id , rvm.status_umsetzung, rvm.bezirk_link, rvm.links , rvm.netztyp, rvm.plan_netztyp_id, rvm.farbe, rvm.rsv_strecke, rvm.alternative, rvm.viel_Kfz , rvm.bild, rvm.mapillary_link , rvm.bezirk_region, rvm.bezirk_nummer, rvm.bezirk_name , rvm.massnahmen_kategorie, rvm.Prio_Gesamt, rvm.Neuralgischer_Punkt , rvm.kategorie_id, rvm.status_id, rvm.netztyp_id, rvm.rsv_boolean, now() last_updated
 
