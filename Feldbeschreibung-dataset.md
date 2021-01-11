@@ -39,7 +39,7 @@
 
 ####  radlvorrangnetz_V03.geojson 
 
-enthält 1:1 das dataset radlvorrangnetz mit den geodaten plus cartodb_id, name und farbe
+enthält 1:1 das dataset radlvorrangnetz mit den geodaten plus cartodb_id, name, farbe und netztyp_id
 
 #### radlvorrangnetz_masterliste_V03.geojson
 
