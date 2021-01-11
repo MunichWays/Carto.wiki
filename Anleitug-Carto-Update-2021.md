@@ -4,10 +4,14 @@
 exportieren als GEO-JSON-Datei und lokal speichern als “radlvorrangnetz_JJJJMMTT.geojson”
 
 ### 2. optional checks
-Prüfung, ob eine neue Linie in Carto nicht in der Masterliste eingetragen wurde oder eine Zeile wurde in Masterliste versehentlich gelöscht oder überschrieben. 
+1. Prüfung, ob eine neue Linie in Carto nicht in der Masterliste eingetragen wurde oder eine Zeile wurde in Masterliste versehentlich gelöscht oder überschrieben. 
 
 `select rv.* from radlvorrangnetz rv, radlvorrangnetz_masterliste rvm
 where rv.cartodb_id not in (select rvm.cartodbid_in_liste from radlvorrangnetz_masterliste rvm)`
+
+2. Eintrag ohne Linie (passiert am 11.01.2021)
+
+SELECT * FROM radlvorrangnetz where the_geom is null
 
 
 Erwartung: keine Datensätze gefunden 
