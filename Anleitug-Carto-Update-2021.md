@@ -4,6 +4,8 @@
 `select rv.* from radlvorrangnetz rv, radlvorrangnetz_masterliste rvm
 where rv.cartodb_id not in (select rvm.cartodbid_in_liste from radlvorrangnetz_masterliste rvm)`
 
+--> erwartet:  keine Datensätze gefunden 
+
 * doppelte cartodbid_in_liste
 
 `SELECT cartodbid_in_liste, COUNT(*)
@@ -19,8 +21,7 @@ ORDER BY COUNT(*)`
 
 `SELECT * FROM radlvorrangnetz where the_geom is null`
 
-
-Erwartung: keine Datensätze gefunden 
+--> erwartet:  keine Datensätze gefunden 
 
 ### 3. Update farbe und netyp_id in radlvorrangnetz für korrekte Anzeige beim editiern (falls die Farbe in der Masterliste mal geändert wurde)
 
