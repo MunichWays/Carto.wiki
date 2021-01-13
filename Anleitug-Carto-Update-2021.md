@@ -1,15 +1,21 @@
-### 1. Sicherung des Dataset radlvorrangnetz erstellen
-
-[https://munichways.carto.com/dataset/radlvorrangnetz](https://munichways.carto.com/dataset/radlvorrangnetz)
-exportieren als GEO-JSON-Datei und lokal speichern als “radlvorrangnetz_JJJJMMTT.geojson”
-
-### 2. optional checks
-1. Prüfung, ob eine neue Linie in Carto nicht in der Masterliste eingetragen wurde oder eine Zeile wurde in Masterliste versehentlich gelöscht oder überschrieben. 
+### 1. optional checks
+* Linie (the_geom) in Carto rv aber nicht in Masterliste (rvm) oder andersrum (z.B. Zeile wurde in Masterliste versehentlich gelöscht oder überschrieben) 
 
 `select rv.* from radlvorrangnetz rv, radlvorrangnetz_masterliste rvm
 where rv.cartodb_id not in (select rvm.cartodbid_in_liste from radlvorrangnetz_masterliste rvm)`
 
-2. Eintrag ohne Linie (passiert am 11.01.2021)
+* doppelte cartodbid_in_liste
+
+`SELECT cartodbid_in_liste, COUNT(*)
+FROM radlvorrangnetz_masterliste rvm
+GROUP BY cartodbid_in_liste
+HAVING COUNT(*) > 1
+ORDER BY COUNT(*)`
+
+--> erwartet: nur n Fälle mit null, keine cartodbid_in_liste als Ergebnis
+--> Behebung: mehrfache cartodbid_in_liste in der Masterliste löschen und Masterliste syncronisieren (unscheinbarer Link in blau "sync now") 
+
+* Eintrag ohne Linie (passiert am 11.01.2021)
 
 `SELECT * FROM radlvorrangnetz where the_geom is null`
 
