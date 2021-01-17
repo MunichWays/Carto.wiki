@@ -95,9 +95,9 @@ Dieser Schritt ist manuell notwendig, bis das Script per cron-Job von einem Serv
 Dieser Schritt ist manuell notwendig, bis alle verwendeten Karten auf unserer Homepage auf die neue Umgebung umgezogen sind (Unfallkarte, ...)
 
 Bis alle Karten auf die neue Version 03 migriert sind, wird das alte dataset gesamtnetz noch aktualisiert
-- radlvorrangnetz_V03.geojson im alten Account usocialmaps hochladen
+- radlvorrangnetz_masterliste_V03.geojson im alten Account usocialmaps hochladen
 
-### 1. Insert von neuen Strecken
+### Insert von neuen Strecken
 
 `insert into gesamtnetz (
 the_geom,cartodb_id,name,description,netztyp,munichways_id
@@ -116,11 +116,11 @@ rv.the_geom, rv.cartodb_id, rv.name, rv.beschreibung, rv.netztyp, rv.munichways_
 , rv.status_umsetzung, rv.status_id
 , rv.happy_bike_level, rv.rsv_strecke, rv.rsv_boolean
 , now(), rv.alternative, rv.mapillary_link 
-FROM radlvorrangnetz_V03 rv
+FROM radlvorrangnetz_masterliste_V03 rv
 where rv.cartodb_id not in (select cartodb_id from gesamtnetz)`
 
 
-### 2. Update ausführen:
+### Update ausführen
 
 `UPDATE gesamtnetz SET
 the_geom = rv.the_geom
@@ -148,7 +148,7 @@ the_geom = rv.the_geom
 , last_updated = NOW()
 , alternative = rv.alternative
 , mapillary_link = rv.mapillary_link
-FROM radlvorrangnetz_V03 rv
+FROM radlvorrangnetz_masterliste_V03 rv
 WHERE gesamtnetz.cartodb_id = rv.cartodb_id`
 
 
