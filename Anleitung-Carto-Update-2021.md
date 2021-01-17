@@ -1,12 +1,12 @@
 ## 1. Optionale Checks
-* Linie (the_geom) in Carto rv, aber nicht in Masterliste (rvm) oder andersrum (z.B. Zeile wurde in Masterliste versehentlich gelöscht oder überschrieben) 
+### Linie (the_geom) in Carto rv, aber nicht in Masterliste (rvm) oder andersherum (z.B. Zeile wurde in Masterliste versehentlich gelöscht oder überschrieben) 
 
 `select rv.* from radlvorrangnetz rv, radlvorrangnetz_masterliste rvm
 where rv.cartodb_id not in (select rvm.cartodbid_in_liste from radlvorrangnetz_masterliste rvm)`
 
---> erwartet:  keine Datensätze gefunden 
+--> erwartet: keine Datensätze gefunden 
 
-* doppelte cartodbid_in_liste
+### Doppelte cartodbid_in_liste
 
 `SELECT cartodbid_in_liste, COUNT(*)
 FROM radlvorrangnetz_masterliste rvm
@@ -17,7 +17,7 @@ ORDER BY COUNT(*)`
 --> erwartet: nur x Fälle mit null, keine cartodbid_in_liste als Ergebnis
 --> Behebung: mehrfache cartodbid_in_liste in der Masterliste löschen und Masterliste synchronisieren (unscheinbarer Link in blau "sync now") 
 
-* Eintrag ohne Linie (passiert am 11.01.2021)
+### Eintrag ohne Linie (passiert am 11.01.2021)
 
 `SELECT * FROM radlvorrangnetz where the_geom is null`
 
