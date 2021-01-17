@@ -1,5 +1,5 @@
-### 1. optional checks
-* Linie (the_geom) in Carto rv aber nicht in Masterliste (rvm) oder andersrum (z.B. Zeile wurde in Masterliste versehentlich gelöscht oder überschrieben) 
+## 1. Optionale Checks
+* Linie (the_geom) in Carto rv, aber nicht in Masterliste (rvm) oder andersrum (z.B. Zeile wurde in Masterliste versehentlich gelöscht oder überschrieben) 
 
 `select rv.* from radlvorrangnetz rv, radlvorrangnetz_masterliste rvm
 where rv.cartodb_id not in (select rvm.cartodbid_in_liste from radlvorrangnetz_masterliste rvm)`
@@ -14,8 +14,8 @@ GROUP BY cartodbid_in_liste
 HAVING COUNT(*) > 1
 ORDER BY COUNT(*)`
 
---> erwartet: nur n Fälle mit null, keine cartodbid_in_liste als Ergebnis
---> Behebung: mehrfache cartodbid_in_liste in der Masterliste löschen und Masterliste syncronisieren (unscheinbarer Link in blau "sync now") 
+--> erwartet: nur x Fälle mit null, keine cartodbid_in_liste als Ergebnis
+--> Behebung: mehrfache cartodbid_in_liste in der Masterliste löschen und Masterliste synchronisieren (unscheinbarer Link in blau "sync now") 
 
 * Eintrag ohne Linie (passiert am 11.01.2021)
 
@@ -23,15 +23,17 @@ ORDER BY COUNT(*)`
 
 --> erwartet:  keine Datensätze gefunden 
 
-### 2. Update farbe und netyp_id in radlvorrangnetz für korrekte Anzeige beim editiern (falls die Farbe in der Masterliste mal geändert wurde)
+## 2. Update farbe und netztyp_id in radlvorrangnetz für korrekte Anzeige beim Editieren (falls die Farbe in der Masterliste mal geändert wurde)
 
 `update radlvorrangnetz set farbe=rvm.farbe, netztyp_id=rvm.netztyp_id
 FROM radlvorrangnetz_masterliste rvm
 where radlvorrangnetz.cartodb_id=rvm.cartodbid_in_liste`
 
 
-### 3. GEO-JSON-Dateien für die App und für GOAT exportieren und auf Webserver ablegen
+## 3. GEO-JSON-Dateien für die App und für GOAT exportieren und auf Webserver ablegen
 * Dataset radlvorrangnetz öffnen und unten mit dem Schalter von “METADATA” auf “SQL” wechseln.
+
+### Datei 1: V03
 
 `SELECT rv.cartodb_id, rv.the_geom, rvm.strassenansicht_klick_mich , rvm.name, rvm.strecke, rvm.ist_situation, rvm.happy_bike_level, rvm.soll_massnahmen, rvm.massnahmen_kategorie_link, rvm.beschreibung, rvm.munichways_id , rvm.status_umsetzung, rvm.bezirk_link, rvm.links , rvm.netztyp, rvm.plan_netztyp_id, rvm.farbe, rvm.rsv_strecke, rvm.alternative, rvm.viel_Kfz , rvm.bild, rvm.mapillary_link , rvm.bezirk_region, rvm.bezirk_nummer, rvm.bezirk_name , rvm.massnahmen_kategorie, rvm.Prio_Gesamt, rvm.Neuralgischer_Punkt , rvm.kategorie_id, rvm.status_id, rvm.netztyp_id, rvm.rsv_boolean, now() last_updated 
 FROM radlvorrangnetz rv, radlvorrangnetz_masterliste rvm 
@@ -40,7 +42,7 @@ order by rv.cartodb_id desc`
 
 * exportieren als GEO-JSON-Datei und lokal speichern als "**radlvorrangnetz_masterliste_V03.geojson**" (V03 ab 11.01.2021 bereit, verwendet mit App Version tbd ) 
 
-V02
+### Datei 2: V02
 
 * `SELECT rv.the_geom, rv.cartodb_id, rvm.name, rvm.beschreibung description
 , case when rvm.netztyp='1_RadlVorrang-Strecke' then '1_RadlVorrang'
@@ -60,6 +62,8 @@ order by rv.cartodb_id desc`
 
 * exportieren als GEO-JSON-Datei und lokal speichern als “**gesamtnetz_V02.geojson**” (V02 ab 22.11.2020 mit App Version 0.0.7)
 
+### Upload auf Webserver
+
 * Per FTP-Client (FileZilla) am Webspace in hosteurope anmelden. 
   * Verzeichnis auswählen:  /munways/2/App
   * Lokal exportierte Dateien auswählen (Dateigröße prüfen, sollte ähnlich groß sein)
@@ -72,8 +76,8 @@ Diese Dateien werden werden von der MunichWays App und von GOAT automatisch gela
 * GOAT: Zur Karte: https://muenchen.open-accessibility.org/
   * Klicke unten auf Layer und wähle „Street Level Quality“ – „Radwegequalität (MunichWays)“
 
-### 4. QGIS updaten (erfordert lokale QGIS-Installation mit ogr2ogr!)
-Dieser Schritt ist manuell notwendig bis das Script per cron-Job von einem Server aus gestartet werden kann oder QGIS per API angebunden ist.
+## 4. QGIS updaten (erfordert lokale QGIS-Installation mit ogr2ogr!)
+Dieser Schritt ist manuell notwendig, bis das Script per cron-Job von einem Server aus gestartet werden kann oder QGIS per API angebunden ist.
 
 * Dataset radlvorrangnetz öffnen und unten mit dem Schalter von “METADATA” auf “SQL” wechseln
   * 11.01.2021: SQL von Version 2 oben ausführen (später mi V03 probieren)
@@ -87,13 +91,13 @@ Dieser Schritt ist manuell notwendig bis das Script per cron-Job von einem Serve
 
 
 
-### 5. Update gesamtnetz in Carto usocialmaps (alt)
-Dieser Schritt ist manuell notwendig bis alle verwendeten Karten auf unserer Homepage auf die neue Umgebung umgezogen sind (Unfallkarte, ...)
+## 5. Update gesamtnetz in Carto usocialmaps (alt)
+Dieser Schritt ist manuell notwendig, bis alle verwendeten Karten auf unserer Homepage auf die neue Umgebung umgezogen sind (Unfallkarte, ...)
 
 Bis alle Karten auf die neue Version 03 migriert sind, wird das alte dataset gesamtnetz noch aktualisiert
 - radlvorrangnetz_V03.geojson im alten Account usocialmaps hochladen
 
-1. insert neue Strecken
+### 1. Insert von neuen Strecken
 
 `insert into gesamtnetz (
 the_geom,cartodb_id,name,description,netztyp,munichways_id
@@ -116,7 +120,7 @@ FROM radlvorrangnetz_V03 rv
 where rv.cartodb_id not in (select cartodb_id from gesamtnetz)`
 
 
-- 2. update ausführen:
+### 2. Update ausführen:
 
 `UPDATE gesamtnetz SET
 the_geom = rv.the_geom
@@ -148,7 +152,8 @@ FROM radlvorrangnetz_V03 rv
 WHERE gesamtnetz.cartodb_id = rv.cartodb_id`
 
 
-### 6. In Slack veröffentlichen
+## 6. In Slack veröffentlichen
 Im Channel 1-1_karten das erfolgte Update melden. … und feiern!
+
 ---------------------------------------------------------------------------------------------
 
