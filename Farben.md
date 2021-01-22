@@ -1,4 +1,4 @@
-# Farben und Pop-Up-Reihenfolge
+# Farben
 
 ## MunichWays Farben 
 Corporate Design Entwurf von Wolfgang und Stephan Bartling
