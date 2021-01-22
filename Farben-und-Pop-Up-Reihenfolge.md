@@ -19,7 +19,8 @@ Corporate Design Entwurf von Wolfgang und Stephan Bartling
 
 
 * offen in Carto: blau: #6699cc
-* rosa #e8a4cf (Plan RV) oder pink: #f34bdc
+* pink: #f34bdc (Plan RV)
+* rosa #e8a4cf, hell und unauffällig
 * violet (RadlVorrang-Netz ohne Farben, Unfallorte): #9a4ec0
 * hellblau (beschildertes Radnetz LHM): #2aa2f9
 ----------------
@@ -35,22 +36,5 @@ Corporate Design Entwurf von Wolfgang und Stephan Bartling
 Radweg grün Holger:
 * #61993b = rgb(97, 153, 59); = RAL 6018
 * alternativ: RGB (111,175,88), CMYK (58,5,77,3)
-
-## Pop-Up Carto:
-Genaue Bezeichnung und Reihenfolge:
-
-* Straßenansicht klick mich!
-* Name
-* Strecke
-* IST - Situation
-* Happy Bike Level
-* SOLL - Maßnahmen
-* Maßnahmen-Kategorie
-* Beschreibung
-* munichways_id
-* Status-Umsetzung
-* Bezirk
-* Links
-
 
 
