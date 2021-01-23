@@ -40,7 +40,7 @@ FROM radlvorrangnetz rv, radlvorrangnetz_masterliste rvm
 where rv.cartodb_id=rvm.cartodbid_in_liste
 order by rv.cartodb_id desc`
 
-* exportieren als GEO-JSON-Datei und lokal speichern als "**radlvorrangnetz_masterliste_V03.geojson**" (V03 ab 11.01.2021 bereit, verwendet mit App Version tbd ) 
+* exportieren als GEO-JSON-Datei und lokal speichern als "**radlvorrangnetz_masterliste_V03.geojson**" (V03 ab 11.01.2021 bereit, verwendet mit App-Version tbd) 
 
 ### Datei 2: V02
 
@@ -75,6 +75,10 @@ Diese Dateien werden werden von der MunichWays App und von GOAT automatisch gela
   * [iPhone/iOS](https://apps.apple.com/us/app/munichways/id1534934984?ign-itsct=apps_box&ign-itscg=30200)
 * GOAT: Zur Karte: https://muenchen.open-accessibility.org/
   * Klicke unten auf Layer und wähle „Street Level Quality“ – „Radwegequalität (MunichWays)“
+
+### Im Download-Verzeichnis ablegen
+
+Zusätzlich die Datei "**radlvorrangnetz_masterliste_V03.geojson**" in unserem Download-Verzeichnis ablegen (Google Drive unter "Karten-Geodaten" -> "Download").
 
 ## 4. QGIS updaten (erfordert lokale QGIS-Installation mit ogr2ogr!)
 Dieser Schritt ist manuell notwendig, bis das Script per cron-Job von einem Server aus gestartet werden kann oder QGIS per API angebunden ist.
