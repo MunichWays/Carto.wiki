@@ -1,4 +1,4 @@
-## 0. Dataset radlvorrangnetz_masterliste syncorinisieren
+## 0. Dataset radlvorrangnetz_masterliste syncronisieren
 - In Caro anmelden
 - im Reiter oben "Data" radlvorrangnetz_masterliste öffenen
 - synchronisieren klicken: unscheinbarer Link oben über den Spaltennamen in blau "sync now"
