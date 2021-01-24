@@ -98,7 +98,7 @@ Diese Dateien werden werden von der MunichWays App und von GOAT automatisch gela
 
 Zusätzlich die Datei "**radlvorrangnetz_masterliste_V03.geojson**" in unserem Download-Verzeichnis ablegen (Google Drive unter "Karten-Geodaten" -> "Download").
 
-Download Ordner Ablage Google-Drive: https://drive.google.com/drive/folders/1u4Q1dyMuB1n0j2_YgQxiK_xfLVC1VYE9?usp=sharing
+* Download Ordner Ablage Google-Drive: https://drive.google.com/drive/folders/1u4Q1dyMuB1n0j2_YgQxiK_xfLVC1VYE9?usp=sharing
 
 ## 4. QGIS updaten (erfordert lokale QGIS-Installation mit ogr2ogr!)
 Dieser Schritt ist manuell notwendig, bis das Script per cron-Job von einem Server aus gestartet werden kann oder QGIS per API angebunden ist.
