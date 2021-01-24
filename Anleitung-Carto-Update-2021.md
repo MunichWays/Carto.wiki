@@ -46,9 +46,17 @@ FROM radlvorrangnetz rv, radlvorrangnetz_masterliste rvm
 where rv.cartodb_id=rvm.cartodbid_in_liste
 order by rv.cartodb_id desc`
 
-* exportieren als GEO-JSON-Datei und lokal speichern als "**radlvorrangnetz_masterliste_V03.geojson**" (V03 ab 11.01.2021 bereit, verwendet mit App-Version tbd) 
+* exportieren als GEO-JSON-Datei und lokal speichern als "**radlvorrangnetz_masterliste_V03.geojson**" (V03 ab 11.01.2021 bereit, verwendet mit App-Version tbd)
 
-### Datei 2: V02
+### Datei 2: V03 für die App
+Nur die relevanten Felder für die App aus radlvorrangnetz_masterliste plus Geom aus radlvorrangnetz
+
+`SELECT rv.cartodb_id, rv.the_geom, rvm.name, rvm.strecke, rvm.ist_situation, rvm.happy_bike_level, rvm.soll_massnahmen, rvm.massnahmen_kategorie_link, rvm.beschreibung, rvm.munichways_id, rvm.status_umsetzung, rvm.links, rvm.farbe, mapillary_img_id, rvm.bezirk_nummer, rvm.bezirk_name, rvm.netztyp_id, now() last_updated
+FROM radlvorrangnetz rv, radlvorrangnetz_masterliste rvm 
+where rv.cartodb_id=rvm.cartodbid_in_liste
+order by rv.cartodb_id desc` 
+
+### Datei 3: V02
 
 * `SELECT rv.the_geom, rv.cartodb_id, rvm.name, rvm.beschreibung description
 , case when rvm.netztyp='1_RadlVorrang-Strecke' then '1_RadlVorrang'
