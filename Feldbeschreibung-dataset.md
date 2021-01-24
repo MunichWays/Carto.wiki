@@ -8,11 +8,16 @@ relevante Felder aus radlvorrangnetz_masterliste plus Geom aus radlvorrangnetz
 
 rv.cartodb_id, rv.the_geom, rvm.strassenansicht_klick_mich , rvm.name, rvm.strecke, rvm.ist_situation, rvm.happy_bike_level, rvm.soll_massnahmen, rvm.massnahmen_kategorie_link, rvm.beschreibung, rvm.munichways_id , rvm.status_umsetzung, rvm.bezirk_link, rvm.links , rvm.netztyp, rvm.plan_netztyp_id, rvm.farbe, rvm.rsv_strecke, rvm.alternative, rvm.viel_Kfz , rvm.bild, rvm.mapillary_link , Mapillary_Img_ID , rvm.bezirk_region, rvm.bezirk_nummer, rvm.bezirk_name , rvm.massnahmen_kategorie, rvm.Prio_Gesamt, rvm.Neuralgischer_Punkt , rvm.kategorie_id, rvm.status_id, rvm.netztyp_id, rvm.rsv_boolean, now() last_updated
 
+- Ablage Web: https://www.munichways.com//munways/2/App/radlvorrangnetz_masterliste_V03.geojson
+- Download Ordner Ablage Google-Drive: https://drive.google.com/drive/folders/1u4Q1dyMuB1n0j2_YgQxiK_xfLVC1VYE9?usp=sharing  
+
 #### radlvorrangnetz_app_V03.geojson
 
 relevante Felder für die App aus radlvorrangnetz_masterliste plus Geom aus radlvorrangnetz
 
 rv.cartodb_id, rv.the_geom, rvm.name, rvm.strecke, rvm.ist_situation, rvm.happy_bike_level, rvm.soll_massnahmen, rvm.massnahmen_kategorie_link, rvm.beschreibung, rvm.munichways_id, rvm.status_umsetzung, rvm.links, rvm.farbe, mapillary_img_id, rvm.bezirk_nummer, rvm.bezirk_name, rvm.netztyp_id, last_updated
+
+- Ablage Web: https://www.munichways.com//munways/2/App/radlvorrangnetz_app_V03.geojson
 
 ~~, rvm.strassenansicht_klick_mich, rvm.bezirk_link, rvm.netztyp, rvm.plan_netztyp_id, rvm.rsv_strecke, rvm.alternative, rvm.viel_Kfz, rvm.bild~~
 ~~, rvm.mapillary_link, rvm.bezirk_region, rvm.Prio_Gesamt, rvm.Neuralgischer_Punkt, rvm.kategorie_id, rvm.status_id, rvm.rsv_boolean~~
@@ -20,7 +25,8 @@ rv.cartodb_id, rv.the_geom, rvm.name, rvm.strecke, rvm.ist_situation, rvm.happy_
 ####  ~~radlvorrangnetz_V03.geojson~~ 
 
 nicht benötigt, enthält 1:1 das dataset radlvorrangnetz mit den geodaten plus cartodb_id, name, farbe und netztyp_id
-Diese Daten sind direkt bei Carto erhältlich, weil das dataset radlvorrangnetz öffenliche (public) ist.
+
+Diese Daten sind direkt bei Carto erhältlich, weil das dataset radlvorrangnetz öffenlich (public) ist.
 
 - https://munichways.carto.com/datasets
 - https://munichways.carto.com/tables/radlvorrangnetz/public
