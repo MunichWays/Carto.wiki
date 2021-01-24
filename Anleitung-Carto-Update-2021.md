@@ -46,7 +46,7 @@ FROM radlvorrangnetz rv, radlvorrangnetz_masterliste rvm
 where rv.cartodb_id=rvm.cartodbid_in_liste
 order by rv.cartodb_id desc`
 
-* exportieren als GEO-JSON-Datei und lokal speichern als "**radlvorrangnetz_masterliste_V03.geojson**" (V03 ab 11.01.2021 bereit, verwendet mit App-Version tbd)
+* exportieren als GEO-JSON-Datei und lokal speichern als "**radlvorrangnetz_masterliste_V03.geojson**" (V03 ab 11.01.2021 bereit, verwendet mit App-Version 0.0.8 ab 24.01.2021)
 
 ### Datei 2: V03 für die App
 Nur die relevanten Felder für die App aus radlvorrangnetz_masterliste plus Geom aus radlvorrangnetz
@@ -55,6 +55,8 @@ Nur die relevanten Felder für die App aus radlvorrangnetz_masterliste plus Geom
 FROM radlvorrangnetz rv, radlvorrangnetz_masterliste rvm 
 where rv.cartodb_id=rvm.cartodbid_in_liste
 order by rv.cartodb_id desc` 
+
+* exportieren als GEO-JSON-Datei und lokal speichern als "**radlvorrangnetz_app_V03.geojson**" (app_V03 ab 24.01.2021 bereit, verwendet mit App-Version 0.0.9 ab nn.nn.2021)
 
 ### Datei 3: V02
 
