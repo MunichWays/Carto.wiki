@@ -86,6 +86,8 @@ order by rv.cartodb_id desc`
   * GEO-JSON-Dateien übertragen (bestehende überschreiben)
 
 Diese Dateien werden werden von der MunichWays App und von GOAT automatisch geladen und angezeigt.
+* Ablage Web: https://www.munichways.com//munways/2/App/radlvorrangnetz_masterliste_V03.geojson
+* App-Version: Ablage Web: https://www.munichways.com//munways/2/App/radlvorrangnetz_app_V03.geojson
 * App:
   * [Google/Android](https://play.google.com/store/apps/details?id=com.munichways.app)
   * [iPhone/iOS](https://apps.apple.com/us/app/munichways/id1534934984?ign-itsct=apps_box&ign-itscg=30200)
@@ -95,6 +97,8 @@ Diese Dateien werden werden von der MunichWays App und von GOAT automatisch gela
 ### Im Download-Verzeichnis ablegen
 
 Zusätzlich die Datei "**radlvorrangnetz_masterliste_V03.geojson**" in unserem Download-Verzeichnis ablegen (Google Drive unter "Karten-Geodaten" -> "Download").
+
+Download Ordner Ablage Google-Drive: https://drive.google.com/drive/folders/1u4Q1dyMuB1n0j2_YgQxiK_xfLVC1VYE9?usp=sharing
 
 ## 4. QGIS updaten (erfordert lokale QGIS-Installation mit ogr2ogr!)
 Dieser Schritt ist manuell notwendig, bis das Script per cron-Job von einem Server aus gestartet werden kann oder QGIS per API angebunden ist.
