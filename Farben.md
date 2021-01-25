@@ -21,14 +21,15 @@ Corporate Design Entwurf von Wolfgang und Stephan Bartling
 * offen in Carto: blau: #6699cc
 * pink: #f34bdc (Plan RV)
 * rosa #e8a4cf, hell und unauffällig
-* violet (RadlVorrang-Netz ohne Farben, Unfallorte): #9a4ec0
-* hellblau (beschildertes Radnetz LHM): #2aa2f9
+* violett (Unfallorte): #9a4ec0
+* hellblau (RadlVorrang-Netz ohne Farben): #2aa2f9
+* orange (beschildertes Radnetz LHM): #ff6600
 ----------------
 ### Status Farben: 
 * offen: rosa #e8a4cf
 * beantragt / geplant: orange: #ff6600
 * beschlossen: pink: #f34bdc
-* umgesetzt: violet : #9a4ec0
+* umgesetzt: violett : #9a4ec0
 * bereits OK: grün: #298a63
 ----------------
 
