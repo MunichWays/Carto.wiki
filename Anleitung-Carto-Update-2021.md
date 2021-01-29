@@ -39,7 +39,7 @@ where radlvorrangnetz.cartodb_id=rvm.cartodbid_in_liste`
 ## 3. GEO-JSON-Dateien für die App und für GOAT exportieren und auf Webserver ablegen
 * Dataset radlvorrangnetz öffnen und unten mit dem Schalter von “METADATA” auf “SQL” wechseln.
 
-### Datei 1: V03
+### Datei 1: **V03** (Hauptdatei)
 
 `SELECT rv.cartodb_id, rv.the_geom, rvm.strassenansicht_klick_mich , rvm.name, rvm.strecke, rvm.ist_situation, rvm.happy_bike_level, rvm.soll_massnahmen, rvm.massnahmen_kategorie_link, rvm.beschreibung, rvm.munichways_id , rvm.status_umsetzung, rvm.bezirk_link, rvm.links , rvm.netztyp, rvm.plan_netztyp_id, rvm.farbe, rvm.rsv_strecke, rvm.alternative, rvm.viel_Kfz , rvm.bild, rvm.mapillary_link, Mapillary_Img_ID , rvm.bezirk_region, rvm.bezirk_nummer, rvm.bezirk_name , rvm.massnahmen_kategorie, rvm.Prio_Gesamt, rvm.Neuralgischer_Punkt , rvm.kategorie_id, rvm.status_id, rvm.netztyp_id, rvm.rsv_boolean, now() last_updated 
 FROM radlvorrangnetz rv, radlvorrangnetz_masterliste rvm 
@@ -48,7 +48,7 @@ order by rv.cartodb_id desc`
 
 * exportieren als GEO-JSON-Datei und lokal speichern als "**radlvorrangnetz_masterliste_V03.geojson**" (V03 ab 11.01.2021 bereit, verwendet mit App-Version 0.0.8 ab 24.01.2021)
 
-### Datei 2: V03 für die App
+### Datei 2: **App-Datei** (V03 abgespeckt)
 Nur die relevanten Felder für die App aus radlvorrangnetz_masterliste plus Geom aus radlvorrangnetz
 
 `SELECT rv.cartodb_id, rv.the_geom, rvm.name, rvm.strecke, rvm.ist_situation, rvm.happy_bike_level, rvm.soll_massnahmen, rvm.massnahmen_kategorie_link, rvm.beschreibung, rvm.munichways_id, rvm.status_umsetzung, rvm.links, rvm.farbe, mapillary_img_id, rvm.bezirk_nummer, rvm.bezirk_name, rvm.netztyp_id, now() last_updated
