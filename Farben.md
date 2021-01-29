@@ -17,13 +17,13 @@ Corporate Design Entwurf von Wolfgang und Stephan Bartling
 * rot: #f44336
 * grau: #828998, (MunichWays grau ist zu hell: #9c9d9f)
 
-
-* offen in Carto: blau: #6699cc
+* orange (beschildertes Radnetz LHM): #ff6600
 * pink: #f34bdc (Plan RV)
 * rosa #e8a4cf, hell und unauffällig (derzeit nicht verwendet)
 * violett (Unfallorte): #9a4ec0
 * hellblau (RadlVorrang-Netz ohne Farben): #2aa2f9
-* orange (beschildertes Radnetz LHM): #ff6600
+* blau: #6699cc (QGIS VEP)
+
 ----------------
 ### Status Farben: 
 * offen: rosa #e8a4cf
