@@ -53,7 +53,7 @@ Nur die relevanten Felder für die App aus radlvorrangnetz_masterliste plus Geom
 
 `SELECT rv.cartodb_id, rv.the_geom, rvm.name, rvm.strecke, rvm.ist_situation, rvm.happy_bike_level, rvm.soll_massnahmen, rvm.massnahmen_kategorie_link, rvm.beschreibung, rvm.munichways_id, rvm.status_umsetzung, rvm.links, rvm.farbe, mapillary_img_id, rvm.bezirk_nummer, rvm.bezirk_name, rvm.netztyp_id, now() last_updated
 FROM radlvorrangnetz rv, radlvorrangnetz_masterliste rvm 
-where rv.cartodb_id=rvm.cartodbid_in_liste
+where rv.cartodb_id=rvm.cartodbid_in_liste and rvm.farbe <> 'grau'
 order by rv.cartodb_id desc` 
 
 * exportieren als GEO-JSON-Datei und lokal speichern als "**radlvorrangnetz_app_V03.geojson**" (app_V03 ab 24.01.2021 bereit, verwendet mit App-Version 0.0.9 ab nn.nn.2021)
