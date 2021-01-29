@@ -1,6 +1,6 @@
-## 0. Dataset radlvorrangnetz_masterliste syncronisieren
-- In Caro anmelden
-- im Reiter oben "Data" radlvorrangnetz_masterliste öffenen
+## 0. Dataset radlvorrangnetz_masterliste synchronisieren
+- In Carto anmelden
+- im Reiter oben "Data" radlvorrangnetz_masterliste öffnen
 - synchronisieren klicken: unscheinbarer Link oben über den Spaltennamen in blau "sync now"
 ## 1. Optionale Checks
 ### Linie (the_geom) in Carto rv, aber nicht in Masterliste (rvm) oder andersherum (z.B. Zeile wurde in Masterliste versehentlich gelöscht oder überschrieben) 
