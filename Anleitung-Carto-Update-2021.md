@@ -121,7 +121,7 @@ Dieser Schritt ist manuell notwendig, bis alle verwendeten Karten auf unserer Ho
 Bis alle Karten auf die neue Version 03 migriert sind, wird das alte dataset gesamtnetz noch aktualisiert
 
 ### Anmelden in Carto mit usocialmaps und radlvorrangnetz_masterliste_V03.geojson hochladen  
-- in Data ggf. von letzter Woche vorhandenes Dataset "radlvorrangnetz_masterliste_V03.geojson" löschen
+- unter "Data" ggf. von letzter Woche vorhandenes Dataset "radlvorrangnetz_masterliste_V03.geojson" löschen
 - "New Dataset" - "Upload" - "Browse" wählen
 -  Datei, die im Schritt oben unter Download gespeichert wurde auswählen: Google Drive \MunichWays_Dateien_geteilt\Karten-Geodaten\Download
 
