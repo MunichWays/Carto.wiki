@@ -119,9 +119,15 @@ Dieser Schritt ist manuell notwendig, bis das Script per cron-Job von einem Serv
 Dieser Schritt ist manuell notwendig, bis alle verwendeten Karten auf unserer Homepage auf die neue Umgebung umgezogen sind (Unfallkarte, ...)
 
 Bis alle Karten auf die neue Version 03 migriert sind, wird das alte dataset gesamtnetz noch aktualisiert
-- radlvorrangnetz_masterliste_V03.geojson im alten Account usocialmaps hochladen
+
+### Anmelden in Carto mit usocialmaps und radlvorrangnetz_masterliste_V03.geojson hochladen  
+- in Data ggf. von letzter Woche vorhandenes Dataset "radlvorrangnetz_masterliste_V03.geojson" löschen
+- "New Dataset" - "Upload" - "Browse" wählen
+-  Datei, die im Schritt oben unter Download gespeichert wurde auswählen: Google Drive \MunichWays_Dateien_geteilt\Karten-Geodaten\Download
 
 ### Insert von neuen Strecken
+
+- Dataset "gesamtnetz" öffnen und SQL-Ansicht wählen
 
 `insert into gesamtnetz (
 the_geom,cartodb_id,name,description,netztyp,munichways_id
@@ -175,6 +181,7 @@ the_geom = rv.the_geom
 FROM radlvorrangnetz_masterliste_V03 rv
 WHERE gesamtnetz.cartodb_id = rv.cartodb_id`
 
+- Prüfung: wenn Änderungen der letzten Woche bekannt sind, müssten sie jetzt sichtbar sein, z.B. neue Strecken 
 
 ## 6. In Slack veröffentlichen
 Im Channel 1-1_karten das erfolgte Update melden. … und feiern!
