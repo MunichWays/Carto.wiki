@@ -12,11 +12,13 @@ where rv.cartodb_id not in (select rvm.cartodbid_in_liste from radlvorrangnetz_m
 
 ### Doppelte cartodbid_in_liste
 
-`SELECT cartodbid_in_liste, COUNT(*)
+```SQL
+SELECT cartodbid_in_liste, COUNT(*)
 FROM radlvorrangnetz_masterliste rvm
 GROUP BY cartodbid_in_liste
 HAVING COUNT(*) > 1
-ORDER BY COUNT(*)`
+ORDER BY COUNT(*)
+```
 
 --> erwartet: nur x Fälle mit null, keine cartodbid_in_liste als Ergebnis
 --> Behebung: mehrfache cartodbid_in_liste in der Masterliste löschen 
@@ -31,9 +33,11 @@ Masterliste synchronisieren (unscheinbarer Link in blau "sync now")
 
 ## 2. Update farbe und netztyp_id in radlvorrangnetz für korrekte Anzeige beim Editieren (falls die Farbe in der Masterliste mal geändert wurde)
 
-`update radlvorrangnetz set farbe=rvm.farbe, netztyp_id=rvm.netztyp_id
+```SQL
+update radlvorrangnetz set farbe=rvm.farbe, netztyp_id=rvm.netztyp_id
 FROM radlvorrangnetz_masterliste rvm
-where radlvorrangnetz.cartodb_id=rvm.cartodbid_in_liste`
+where radlvorrangnetz.cartodb_id=rvm.cartodbid_in_liste
+```
 
 
 ## 3. GEO-JSON-Dateien für die App und für GOAT exportieren und auf Webserver ablegen
@@ -41,20 +45,24 @@ where radlvorrangnetz.cartodb_id=rvm.cartodbid_in_liste`
 
 ### Datei 1: **V03** (Hauptdatei)
 
-`SELECT rv.cartodb_id, rv.the_geom, rvm.strassenansicht_klick_mich , rvm.name, rvm.strecke, rvm.ist_situation, rvm.happy_bike_level, rvm.soll_massnahmen, rvm.massnahmen_kategorie_link, rvm.beschreibung, rvm.munichways_id , rvm.status_umsetzung, rvm.bezirk_link, rvm.links , rvm.netztyp, rvm.plan_netztyp_id, rvm.farbe, rvm.rsv_strecke, rvm.alternative, rvm.viel_Kfz , rvm.bild, rvm.mapillary_link, Mapillary_Img_ID , rvm.bezirk_region, rvm.bezirk_nummer, rvm.bezirk_name , rvm.massnahmen_kategorie, rvm.Prio_Gesamt, rvm.Neuralgischer_Punkt , rvm.kategorie_id, rvm.status_id, rvm.netztyp_id, rvm.rsv_boolean, now() last_updated 
+```SQL
+SELECT rv.cartodb_id, rv.the_geom, rvm.strassenansicht_klick_mich , rvm.name, rvm.strecke, rvm.ist_situation, rvm.happy_bike_level, rvm.soll_massnahmen, rvm.massnahmen_kategorie_link, rvm.beschreibung, rvm.munichways_id , rvm.status_umsetzung, rvm.bezirk_link, rvm.links , rvm.netztyp, rvm.plan_netztyp_id, rvm.farbe, rvm.rsv_strecke, rvm.alternative, rvm.viel_Kfz , rvm.bild, rvm.mapillary_link, Mapillary_Img_ID , rvm.bezirk_region, rvm.bezirk_nummer, rvm.bezirk_name , rvm.massnahmen_kategorie, rvm.Prio_Gesamt, rvm.Neuralgischer_Punkt , rvm.kategorie_id, rvm.status_id, rvm.netztyp_id, rvm.rsv_boolean, now() last_updated 
 FROM radlvorrangnetz rv, radlvorrangnetz_masterliste rvm 
 where rv.cartodb_id=rvm.cartodbid_in_liste
-order by rv.cartodb_id desc`
+order by rv.cartodb_id desc
+```
 
 * exportieren als GEO-JSON-Datei und lokal speichern als "**radlvorrangnetz_masterliste_V03.geojson**" (V03 ab 11.01.2021 bereit, verwendet mit App-Version 0.0.8 ab 24.01.2021)
 
 ### Datei 2: **App-Datei** (V03 abgespeckt)
 Nur die relevanten Felder für die App aus radlvorrangnetz_masterliste plus Geom aus radlvorrangnetz
 
-`SELECT rv.cartodb_id, rv.the_geom, rvm.name, rvm.strecke, rvm.ist_situation, rvm.happy_bike_level, rvm.soll_massnahmen, rvm.massnahmen_kategorie_link, rvm.beschreibung, rvm.munichways_id, rvm.status_umsetzung, rvm.links, rvm.farbe, mapillary_img_id, rvm.bezirk_nummer, rvm.bezirk_name, rvm.netztyp_id, now() last_updated
+```SQL
+SELECT rv.cartodb_id, rv.the_geom, rvm.name, rvm.strecke, rvm.ist_situation, rvm.happy_bike_level, rvm.soll_massnahmen, rvm.massnahmen_kategorie_link, rvm.beschreibung, rvm.munichways_id, rvm.status_umsetzung, rvm.links, rvm.farbe, mapillary_img_id, rvm.bezirk_nummer, rvm.bezirk_name, rvm.netztyp_id, now() last_updated
 FROM radlvorrangnetz rv, radlvorrangnetz_masterliste rvm 
 where rv.cartodb_id=rvm.cartodbid_in_liste and rvm.farbe <> 'grau'
-order by rv.cartodb_id desc` 
+order by rv.cartodb_id desc
+``` 
 
 * exportieren als GEO-JSON-Datei und lokal speichern als "**radlvorrangnetz_app_V03.geojson**" (app_V03 ab 24.01.2021 bereit, verwendet mit App-Version 0.0.9 ab nn.nn.2021)
 
@@ -100,20 +108,38 @@ Zusätzlich die Datei "**radlvorrangnetz_masterliste_V03.geojson**" in unserem D
 
 * Download Ordner Ablage Google-Drive: https://drive.google.com/drive/folders/1u4Q1dyMuB1n0j2_YgQxiK_xfLVC1VYE9?usp=sharing
 
-## 4. QGIS updaten (erfordert lokale QGIS-Installation mit ogr2ogr!)
+## 4. PostgreSQL DB auf Rechner mit QGIS-Server updaten (erfordert lokale QGIS-Installation mit ogr2ogr und qgis_process!)
 Dieser Schritt ist manuell notwendig, bis das Script per cron-Job von einem Server aus gestartet werden kann oder QGIS per API angebunden ist.
 
-* Dataset radlvorrangnetz öffnen und unten mit dem Schalter von “METADATA” auf “SQL” wechseln
-  * 11.01.2021: SQL von Version 2 oben ausführen (später mi V03 probieren)
+* Datei "**radlvorrangnetz_masterliste_V03.geojson**" im lokalen Verzeichnis ablegen.
+* Dort das folgende Skript laufen lassen:
 
-* exportieren als KML-Datei “radlvorrangnetz.kml”
-* Nur beim ersten Mal: Kopier-Skript-Template (\MunichWays_Dateien_geteilt\Karten-Geodaten\QGIS\qgis_import_template.cmd) herunterladen und anpassen (Dateipfad von ogr2ogr.exe sowie Passwort für Datenbank einfügen)
-* KML-Datei im selben Ordner wie Kopier-Skript ablegen
-  * ACHTUNG: Skript mit echtem Passwort NICHT in Google Drive ablegen!
-* Kopier-Skript ausführen (Doppelklick, Voraussetzung QGIS ist installiert)
+```BASH
+#!/bin/bash
+echo "---------------------------Konvertieren MultiLineString nach LineString"
+qgis_process run qgis:convertgeometrytype --INPUT=radlvorrangnetz_masterliste_V03.geojson --TYPE=2 --OUTPUT=radlvorrangnetz_masterliste_V03.korr.geojson
+echo "---------------------------Übertragung zur Datenbank"
+ogr2ogr -progress -overwrite -nln 'Gesamtnetz_V3.json' -lco FID=cartodb_id -lco GEOMETRY_NAME=geom -lco SCHEMA=public -lco LAUNDER=NO -nlt LINESTRING -f "PostgreSQL" PG:"host=radwegplanung-muenchen.de port=5432 user=qgis dbname=qgis_mw password=xxx" radlvorrangnetz_masterliste_V03.korr.geojson
+echo "---------------------------Abschluss Übertragung zur Datenbank"
+echo "---------------------------Selektiere netztyp 1 (RadlVorrang Strecken)"
+ogr2ogr -where "netztyp='1_RadlVorrang-Strecke'" -f "GeoJSON" RVN_netztyp_1.geojson radlvorrangnetz_masterliste_V03.korr.geojson
+echo "---------------------------Selektiere netztyp 2 (RadlVorrangnetz)"
+ogr2ogr -where "netztyp='2_RadlVorrang-Netz'" -f "GeoJSON" RVN_netztyp_2.geojson radlvorrangnetz_masterliste_V03.korr.geojson
+echo "---------------------------Erzeuge Puffer für netztyp 1 (RadlVorrang Strecken)"
+qgis_process run qgis:buffer --INPUT=RVN_netztyp_1.geojson --DISTANCE=0.0025 --SEGMENTS=5 --END_CAP_STYLE=0 --JOIN_STYLE=0 --MITER_LIMIT=2 --DISSOLVE=0 --OUTPUT=RVN_Puffer_netztyp_1.geojson 
+echo "---------------------------Erzeuge Puffer für netztyp 2 (RadlVorrangNetz)"
+qgis_process run qgis:buffer --INPUT=RVN_netztyp_2.geojson --DISTANCE=0.0025 --SEGMENTS=5 --END_CAP_STYLE=0 --JOIN_STYLE=0 --MITER_LIMIT=2 --DISSOLVE=0 --OUTPUT=RVN_Puffer_netztyp_2.geojson
+echo "---------------------------Übertrage Puffer zur Datenbank"
+ogr2ogr -progress -overwrite -nln RV_Strecken_Abdeckung_200m -lco FID=cartodb_id -lco GEOMETRY_NAME=geom -lco SCHEMA=public -lco LAUNDER=NO -nlt MultiPolygon -f "PostgreSQL" PG:"host=radwegplanung-muenchen.de port=5432 user=qgis dbname=qgis_mw password=xxx" RVN_Puffer_netztyp_1.geojson
+ogr2ogr -progress -overwrite -nln RV_Netz_Abdeckung_200m -lco FID=cartodb_id -lco GEOMETRY_NAME=geom -lco SCHEMA=public -lco LAUNDER=NO -nlt MultiPolygon -f "PostgreSQL" PG:"host=radwegplanung-muenchen.de port=5432 user=qgis dbname=qgis_mw password=xxx" RVN_Puffer_netztyp_2.geojson
+echo "---------------------------Abschluss Konvertierung und Übertragung"
+```
+
+```
+Hinweis: Das korrekte Passwort muss noch eingefügt werden.
+```
+
 * Prüfen, ob Import in QGIS geklappt hat (Radwegplanung München (radwegplanung-muenchen.de)
-
-
 
 ## 5. Update gesamtnetz in Carto usocialmaps (alt)
 Dieser Schritt ist manuell notwendig, bis alle verwendeten Karten auf unserer Homepage auf die neue Umgebung umgezogen sind (Unfallkarte, ...)
