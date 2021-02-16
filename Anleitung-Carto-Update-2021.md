@@ -24,7 +24,9 @@ ORDER BY COUNT(*)
 --> Behebung: mehrfache cartodbid_in_liste in der Masterliste löschen 
 ### Eintrag ohne Linie (passiert am 11.01.2021)
 
-`SELECT * FROM radlvorrangnetz where the_geom is null`
+```SQL
+SELECT * FROM radlvorrangnetz where the_geom is null
+```
 
 --> erwartet:  keine Datensätze gefunden 
 
@@ -68,7 +70,8 @@ order by rv.cartodb_id desc
 
 ### Datei 3: V02
 
-* `SELECT rv.the_geom, rv.cartodb_id, rvm.name, rvm.beschreibung description
+```SQL
+SELECT rv.the_geom, rv.cartodb_id, rvm.name, rvm.beschreibung description
 , case when rvm.netztyp='1_RadlVorrang-Strecke' then '1_RadlVorrang'
        when rvm.netztyp='2_RadlVorrang-Netz' then '2_Rad-Vorrang-Netz-Gesamt'
        when rvm.netztyp='4_Alle-Strecke' then '4_Gesamtnetzt'
@@ -82,7 +85,8 @@ order by rv.cartodb_id desc
 , now() last_updated, rvm.alternative, rvm.mapillary_link
 FROM radlvorrangnetz rv, radlvorrangnetz_masterliste rvm
 where rv.cartodb_id=rvm.cartodbid_in_liste
-order by rv.cartodb_id desc`
+order by rv.cartodb_id desc
+``` 
 
 * exportieren als GEO-JSON-Datei und lokal speichern als “**gesamtnetz_V02.geojson**” (V02 ab 22.11.2020 mit App Version 0.0.7)
 
@@ -155,7 +159,8 @@ Bis alle Karten auf die neue Version 03 migriert sind, wird das alte dataset ges
 
 - Dataset "gesamtnetz" öffnen und SQL-Ansicht wählen
 
-`insert into gesamtnetz (
+```SQL
+insert into gesamtnetz (
 the_geom,cartodb_id,name,description,netztyp,munichways_id
 , ist,soll,kategorie,farbe,links,strecke
 , quartal
@@ -173,12 +178,14 @@ rv.the_geom, rv.cartodb_id, rv.name, rv.beschreibung, rv.netztyp, rv.munichways_
 , rv.happy_bike_level, rv.rsv_strecke, rv.rsv_boolean
 , now(), rv.alternative, rv.mapillary_link 
 FROM radlvorrangnetz_masterliste_V03 rv
-where rv.cartodb_id not in (select cartodb_id from gesamtnetz)`
+where rv.cartodb_id not in (select cartodb_id from gesamtnetz)
+```
 
 
 ### Update ausführen
 
-`UPDATE gesamtnetz SET
+```SQL
+UPDATE gesamtnetz SET
 the_geom = rv.the_geom
 , name = rv.name
 , description = rv.Beschreibung
@@ -205,7 +212,8 @@ the_geom = rv.the_geom
 , alternative = rv.alternative
 , mapillary_link = rv.mapillary_link
 FROM radlvorrangnetz_masterliste_V03 rv
-WHERE gesamtnetz.cartodb_id = rv.cartodb_id`
+WHERE gesamtnetz.cartodb_id = rv.cartodb_id
+``` 
 
 - Prüfung: wenn Änderungen der letzten Woche bekannt sind, müssten sie jetzt sichtbar sein, z.B. neue Strecken 
 
