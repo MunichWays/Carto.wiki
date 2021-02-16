@@ -5,8 +5,10 @@
 ## 1. Optionale Checks
 ### Linie (the_geom) in Carto rv, aber nicht in Masterliste (rvm) oder andersherum (z.B. Zeile wurde in Masterliste versehentlich gelöscht oder überschrieben) 
 
-`select rv.* from radlvorrangnetz rv, radlvorrangnetz_masterliste rvm
-where rv.cartodb_id not in (select rvm.cartodbid_in_liste from radlvorrangnetz_masterliste rvm)`
+```SQL
+select rv.* from radlvorrangnetz rv, radlvorrangnetz_masterliste rvm
+where rv.cartodb_id not in (select rvm.cartodbid_in_liste from radlvorrangnetz_masterliste rvm)
+```
 
 --> erwartet: keine Datensätze gefunden 
 
