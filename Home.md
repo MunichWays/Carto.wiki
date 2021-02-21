@@ -1,6 +1,6 @@
 Welcome to the Carto wiki!
 
-# für "Builder" / Karten editieren
+# Für "Builder" / Karten editieren
 Login https://carto.com/login
 
 Was ist Carto?: https://carto.com
