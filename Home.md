@@ -1,7 +1,9 @@
 Welcome to the Carto wiki!
 
-Login: https://carto.com/login
+Login für "Builder": https://carto.com/login
 
-Carto homepage: https://carto.com
+Was ist Carto?: https://carto.com
+
+Unsere öffentlichen Karten und Datasets: https://munichways.carto.com/maps
 
 Carto documentation ("getting started"): https://carto.com/help/getting-started/how-carto-works/
