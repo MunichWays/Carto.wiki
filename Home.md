@@ -1,10 +1,11 @@
 Welcome to the Carto wiki!
 
 # Für "Builder" / Karten editieren
-Login https://carto.com/login
+* Login https://carto.com/login
 
-Was ist Carto?: https://carto.com
-Carto documentation ("getting started"): https://carto.com/help/getting-started/how-carto-works/
+* Was ist Carto?: https://carto.com
+
+* Carto documentation ("getting started"): https://carto.com/help/getting-started/how-carto-works/
 
 # Für Nutzer
 
