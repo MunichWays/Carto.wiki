@@ -147,22 +147,22 @@ Hinweis: Das korrekte Passwort muss noch eingefügt werden.
 
 * Prüfen, ob Import in QGIS geklappt hat (Radwegplanung München (radwegplanung-muenchen.de)
 
-## 5. Update gesamtnetz in Carto usocialmaps (alt)
-Dieser Schritt ist manuell notwendig, bis alle verwendeten Karten auf unserer Homepage auf die neue Umgebung umgezogen sind (Unfallkarte, ...)
+~~## 5. Update gesamtnetz in Carto usocialmaps (alt)~~ nicht mehr ab 01.03.2021
+~~Dieser Schritt ist manuell notwendig, bis alle verwendeten Karten auf unserer Homepage auf die neue Umgebung umgezogen sind (Unfallkarte, ...)~~
 
-Bis alle Karten auf die neue Version 03 migriert sind, wird das alte dataset gesamtnetz noch aktualisiert
+~~Bis alle Karten auf die neue Version 03 migriert sind, wird das alte dataset gesamtnetz noch aktualisiert~~
 
-### Anmelden in Carto mit usocialmaps und radlvorrangnetz_masterliste_V03.geojson hochladen  
-- unter "Data" ggf. von letzter Woche vorhandenes Dataset "radlvorrangnetz_masterliste_V03.geojson" löschen
-- "New Dataset" - "Upload" - "Browse" wählen
--  Datei auswählen, die im Schritt oben unter Download gespeichert wurde: Google Drive \MunichWays_Dateien_geteilt\Karten-Geodaten\Download
+~~### Anmelden in Carto mit usocialmaps und radlvorrangnetz_masterliste_V03.geojson hochladen~~  
+~~- unter "Data" ggf. von letzter Woche vorhandenes Dataset "radlvorrangnetz_masterliste_V03.geojson" löschen~~
+~~- "New Dataset" - "Upload" - "Browse" wählen~~
+~~-  Datei auswählen, die im Schritt oben unter Download gespeichert wurde: Google Drive \MunichWays_Dateien_geteilt\Karten-Geodaten\Download~~
 
-### Insert von neuen Strecken
+~~### Insert von neuen Strecken~~
 
-- Dataset "gesamtnetz" öffnen und SQL-Ansicht wählen
+~~- Dataset "gesamtnetz" öffnen und SQL-Ansicht wählen~~
 
 ```SQL
-insert into gesamtnetz (
+~~insert into gesamtnetz (~~
 the_geom,cartodb_id,name,description,netztyp,munichways_id
 , ist,soll,kategorie,farbe,links,strecke
 , quartal
@@ -184,7 +184,7 @@ where rv.cartodb_id not in (select cartodb_id from gesamtnetz)
 ```
 
 
-### Update ausführen
+~~### Update ausführen~~
 
 ```SQL
 UPDATE gesamtnetz SET
@@ -217,7 +217,7 @@ FROM radlvorrangnetz_masterliste_V03 rv
 WHERE gesamtnetz.cartodb_id = rv.cartodb_id
 ``` 
 
-- Prüfung: wenn Änderungen der letzten Woche bekannt sind, müssten sie jetzt sichtbar sein, z.B. neue Strecken 
+~~- Prüfung: wenn Änderungen der letzten Woche bekannt sind, müssten sie jetzt sichtbar sein, z.B. neue Strecken~~ 
 
 ## 6. In Slack veröffentlichen
 Im Channel 1-1_karten das erfolgte Update melden. … und feiern!
