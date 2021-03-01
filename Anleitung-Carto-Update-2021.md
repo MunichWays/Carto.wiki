@@ -70,7 +70,7 @@ order by rv.cartodb_id desc
 
 * exportieren als GEO-JSON-Datei und lokal speichern als "**radlvorrangnetz_app_V03.geojson**" (app_V03 ab 24.01.2021 bereit, verwendet mit App-Version 0.0.9 ab nn.nn.2021)
 
-### Datei 3: V02
+~~### Datei 3: V02~~ nicht mehr ab 01.03.2021
 
 ```SQL
 SELECT rv.the_geom, rv.cartodb_id, rvm.name, rvm.beschreibung description
@@ -90,7 +90,7 @@ where rv.cartodb_id=rvm.cartodbid_in_liste
 order by rv.cartodb_id desc
 ``` 
 
-* exportieren als GEO-JSON-Datei und lokal speichern als “**gesamtnetz_V02.geojson**” (V02 ab 22.11.2020 mit App Version 0.0.7)
+~~* exportieren als GEO-JSON-Datei und lokal speichern als “**gesamtnetz_V02.geojson**” (V02 ab 22.11.2020 mit App Version 0.0.7)~~
 
 ### Upload auf Webserver
 
