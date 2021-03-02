@@ -114,18 +114,23 @@ Zusätzlich die Datei "**radlvorrangnetz_masterliste_V03.geojson**" in unserem D
 
 * Download Ordner Ablage Google-Drive: https://drive.google.com/drive/folders/1u4Q1dyMuB1n0j2_YgQxiK_xfLVC1VYE9?usp=sharing
 
-## 4. PostgreSQL DB auf Rechner mit QGIS-Server updaten (erfordert lokale QGIS-Installation mit ogr2ogr und qgis_process!)
-Dieser Schritt ist manuell notwendig, bis das Script per cron-Job von einem Server aus gestartet werden kann oder QGIS per API angebunden ist.
+## 4. PostgreSQL DB auf Rechner mit QGIS-Server updaten (erfordert lokale QGIS-Installation mit ogr2ogr und qgis_process!) und Datei "**radlvorrangnetz_masterliste_V03.geojson**" auf dem FTP-Server für die Stadtverwaltung zur Verfügung stellen. Dieser Schritt ist manuell notwendig, bis das Script per cron-Job von einem Server aus gestartet werden kann oder QGIS per API angebunden ist.
 
-* Datei "**radlvorrangnetz_masterliste_V03.geojson**" im lokalen Verzeichnis ablegen.
+* Datei "**radlvorrangnetz_masterliste_V03.geojson**" im lokalen Verzeichnis ablegen. In den Umgebungsvariablen
+    - $MW_FTP_USER den FTP-Nutzer für die Stadt eintragen
+    - $MW_FTP_PASSWORD das Passwort dieses FTP-Nutzers eintragen
+    - $DB_USER den DB-Nutzer für die Datenbank auf radwegplanung-muenchen.de eintragen
+    - $DB_PASSWORD das Passwort des DB-Nutzers eintragen.
 * Dort das folgende Skript laufen lassen:
 
 ```BASH
 #!/bin/bash
+echo "---------------------------Übertragen auf FTP-Server"
+curl --user $MW_FTP_USER:$MW_FTP_PASSWORD --upload-file radlvorrangnetz_masterliste_V03.geojson ftp://wp1023962.server-he.de
 echo "---------------------------Konvertieren MultiLineString nach LineString"
 qgis_process run qgis:convertgeometrytype --INPUT=radlvorrangnetz_masterliste_V03.geojson --TYPE=2 --OUTPUT=radlvorrangnetz_masterliste_V03.korr.geojson
 echo "---------------------------Übertragung zur Datenbank"
-ogr2ogr -progress -overwrite -nln 'Gesamtnetz_V3.json' -lco FID=cartodb_id -lco GEOMETRY_NAME=geom -lco SCHEMA=public -lco LAUNDER=NO -nlt LINESTRING -f "PostgreSQL" PG:"host=radwegplanung-muenchen.de port=5432 user=qgis dbname=qgis_mw password=xxx" radlvorrangnetz_masterliste_V03.korr.geojson
+ogr2ogr -progress -overwrite -nln "Gesamtnetz_V3" -lco FID=cartodb_id -lco GEOMETRY_NAME=geom -lco SCHEMA=public -lco LAUNDER=NO -nlt LINESTRING -f "PostgreSQL" PG:"host=radwegplanung-muenchen.de port=5432 user=$DB_USER dbname=qgis_mw password=$DB_PASSWORD" radlvorrangnetz_masterliste_V03.korr.geojson
 echo "---------------------------Abschluss Übertragung zur Datenbank"
 echo "---------------------------Selektiere netztyp 1 (RadlVorrang Strecken)"
 ogr2ogr -where "netztyp='1_RadlVorrang-Strecke'" -f "GeoJSON" RVN_netztyp_1.geojson radlvorrangnetz_masterliste_V03.korr.geojson
@@ -136,13 +141,9 @@ qgis_process run qgis:buffer --INPUT=RVN_netztyp_1.geojson --DISTANCE=0.0025 --S
 echo "---------------------------Erzeuge Puffer für netztyp 2 (RadlVorrangNetz)"
 qgis_process run qgis:buffer --INPUT=RVN_netztyp_2.geojson --DISTANCE=0.0025 --SEGMENTS=5 --END_CAP_STYLE=0 --JOIN_STYLE=0 --MITER_LIMIT=2 --DISSOLVE=0 --OUTPUT=RVN_Puffer_netztyp_2.geojson
 echo "---------------------------Übertrage Puffer zur Datenbank"
-ogr2ogr -progress -overwrite -nln RV_Strecken_Abdeckung_200m -lco FID=cartodb_id -lco GEOMETRY_NAME=geom -lco SCHEMA=public -lco LAUNDER=NO -nlt MultiPolygon -f "PostgreSQL" PG:"host=radwegplanung-muenchen.de port=5432 user=qgis dbname=qgis_mw password=xxx" RVN_Puffer_netztyp_1.geojson
-ogr2ogr -progress -overwrite -nln RV_Netz_Abdeckung_200m -lco FID=cartodb_id -lco GEOMETRY_NAME=geom -lco SCHEMA=public -lco LAUNDER=NO -nlt MultiPolygon -f "PostgreSQL" PG:"host=radwegplanung-muenchen.de port=5432 user=qgis dbname=qgis_mw password=xxx" RVN_Puffer_netztyp_2.geojson
+ogr2ogr -progress -overwrite -nln RV_Strecken_Abdeckung_200m -lco FID=cartodb_id -lco GEOMETRY_NAME=geom -lco SCHEMA=public -lco LAUNDER=NO -nlt MultiPolygon -f PostgreSQL PG:"host=radwegplanung-muenchen.de port=5432 user=$DB_USER dbname=qgis_mw password=$DB_PASSWORD" RVN_Puffer_netztyp_1.geojson
+ogr2ogr -progress -overwrite -nln RV_Netz_Abdeckung_200m -lco FID=cartodb_id -lco GEOMETRY_NAME=geom -lco SCHEMA=public -lco LAUNDER=NO -nlt MultiPolygon -f PostgreSQL PG:"host=radwegplanung-muenchen.de port=5432 user=$DB_USER dbname=qgis_mw password=$DB_PASSWORD" RVN_Puffer_netztyp_2.geojson
 echo "---------------------------Abschluss Konvertierung und Übertragung"
-```
-
-```
-Hinweis: Das korrekte Passwort muss noch eingefügt werden.
 ```
 
 * Prüfen, ob Import in QGIS geklappt hat (Radwegplanung München (radwegplanung-muenchen.de)
