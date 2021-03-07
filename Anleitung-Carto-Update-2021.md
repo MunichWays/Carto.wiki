@@ -126,7 +126,7 @@ echo "---------------------------Abschluss Konvertierung und Übertragung"
 
 * Prüfen, ob Import in QGIS geklappt hat (Radwegplanung München (radwegplanung-muenchen.de)
 
-## 6. In Slack veröffentlichen
+## 5. In Slack veröffentlichen
 Im Channel 1-1_karten das erfolgte Update melden. … und feiern!
 
 ---------------------------------------------------------------------------------------------
