@@ -70,28 +70,6 @@ order by rv.cartodb_id desc
 
 * exportieren als GEO-JSON-Datei und lokal speichern als "**radlvorrangnetz_app_V03.geojson**" (app_V03 ab 24.01.2021 bereit, verwendet mit App-Version 0.0.9 ab nn.nn.2021)
 
-~~### Datei 3: V02~~ nicht mehr ab 01.03.2021
-
-```SQL
-~~SELECT rv.the_geom, rv.cartodb_id, rvm.name, rvm.beschreibung description~~
-, case when rvm.netztyp='1_RadlVorrang-Strecke' then '1_RadlVorrang'
-       when rvm.netztyp='2_RadlVorrang-Netz' then '2_Rad-Vorrang-Netz-Gesamt'
-       when rvm.netztyp='4_Alle-Strecke' then '4_Gesamtnetzt'
-       else '4_Gesamtnetz' end netztyp
-, rvm.munichways_id
-, rvm.ist_situation ist, rvm.soll_massnahmen soll, rvm.massnahmen_kategorie_link kategorie, rvm.farbe, rvm.links, rvm.strecke
-, '' quartal
-, rvm.strassenansicht_klick_mich bild, rvm.bezirk_link ba, rvm.bezirk_region gs, rvm.netztyp_id, rvm.kategorie_id
-, rvm.status_umsetzung status, rvm.status_id
-, rvm.happy_bike_level, rvm.rsv_strecke, rvm.rsv_boolean
-, now() last_updated, rvm.alternative, rvm.mapillary_link
-FROM radlvorrangnetz rv, radlvorrangnetz_masterliste rvm
-where rv.cartodb_id=rvm.cartodbid_in_liste
-order by rv.cartodb_id desc
-``` 
-
-~~* exportieren als GEO-JSON-Datei und lokal speichern als “**gesamtnetz_V02.geojson**” (V02 ab 22.11.2020 mit App Version 0.0.7)~~
-
 ### Upload auf Webserver
 
 * Per FTP-Client (FileZilla) am Webspace in hosteurope anmelden. 
@@ -147,78 +125,6 @@ echo "---------------------------Abschluss Konvertierung und Übertragung"
 ```
 
 * Prüfen, ob Import in QGIS geklappt hat (Radwegplanung München (radwegplanung-muenchen.de)
-
-~~## 5. Update gesamtnetz in Carto usocialmaps (alt)~~ nicht mehr ab 01.03.2021
-~~Dieser Schritt ist manuell notwendig, bis alle verwendeten Karten auf unserer Homepage auf die neue Umgebung umgezogen sind (Unfallkarte, ...)~~
-
-~~Bis alle Karten auf die neue Version 03 migriert sind, wird das alte dataset gesamtnetz noch aktualisiert~~
-
-~~### Anmelden in Carto mit usocialmaps und radlvorrangnetz_masterliste_V03.geojson hochladen~~  
-~~- unter "Data" ggf. von letzter Woche vorhandenes Dataset "radlvorrangnetz_masterliste_V03.geojson" löschen~~
-~~- "New Dataset" - "Upload" - "Browse" wählen~~
-~~-  Datei auswählen, die im Schritt oben unter Download gespeichert wurde: Google Drive \MunichWays_Dateien_geteilt\Karten-Geodaten\Download~~
-
-~~### Insert von neuen Strecken~~
-
-~~- Dataset "gesamtnetz" öffnen und SQL-Ansicht wählen~~
-
-```SQL
-~~insert into gesamtnetz (~~
-the_geom,cartodb_id,name,description,netztyp,munichways_id
-, ist,soll,kategorie,farbe,links,strecke
-, quartal
-, bild, ba, gs, netztyp_id, kategorie_id
-, status, status_id
-, happy_bike_level,rsv_strecke,rsv_boolean
-, last_updated, alternative, mapillary_link 
-) 
-select 
-rv.the_geom, rv.cartodb_id, rv.name, rv.beschreibung, rv.netztyp, rv.munichways_id
-, rv.ist_situation, rv.soll_massnahmen, rv.massnahmen_kategorie_link, rv.farbe, rv.links, rv.strecke
-, null
-, rv.strassenansicht_klick_mich, rv.bezirk_link, rv.bezirk_region, rv.netztyp_id, rv.kategorie_id
-, rv.status_umsetzung, rv.status_id
-, rv.happy_bike_level, rv.rsv_strecke, rv.rsv_boolean
-, now(), rv.alternative, rv.mapillary_link 
-FROM radlvorrangnetz_masterliste_V03 rv
-where rv.cartodb_id not in (select cartodb_id from gesamtnetz)
-```
-
-
-~~### Update ausführen~~
-
-```SQL
-UPDATE gesamtnetz SET
-the_geom = rv.the_geom
-, name = rv.name
-, description = rv.Beschreibung
-, netztyp = rv.netztyp
-, munichways_id = rv.munichways_id
-, ist = rv.IST_Situation
-, soll = rv.SOLL_Massnahmen
-, kategorie = rv.Massnahmen_Kategorie_Link
-, farbe = rv.farbe
-, links = rv.Links
-, strecke = rv.strecke
-, quartal = null
-, bild = rv.Strassenansicht_klick_mich
-, ba = rv.Bezirk_Link
-, gs = rv.Bezirk_Region
-, netztyp_ID = rv.netztyp_ID
-, kategorie_id = rv.kategorie_id
-, status = rv.Status_Umsetzung
-, status_id = rv.status_id
-, happy_bike_level = rv.happy_bike_level  
-, rsv_strecke = rv.rsv_strecke
-, rsv_boolean = rv.rsv_boolean
-, last_updated = NOW()
-, alternative = rv.alternative
-, mapillary_link = rv.mapillary_link
-FROM radlvorrangnetz_masterliste_V03 rv
-WHERE gesamtnetz.cartodb_id = rv.cartodb_id
-``` 
-
-~~- Prüfung: wenn Änderungen der letzten Woche bekannt sind, müssten sie jetzt sichtbar sein, z.B. neue Strecken~~ 
 
 ## 6. In Slack veröffentlichen
 Im Channel 1-1_karten das erfolgte Update melden. … und feiern!
