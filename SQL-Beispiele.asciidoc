@@ -346,3 +346,63 @@ FROM radlvorrangnetz_masterliste imp
   join mappings mappings on mappings.cartodb_id=imp.cartodb_id
 where radlvorrangnetz.cartodb_id=imp.cartodbid_in_liste
 `
+-------------------------------------
+~~### Insert von neuen Strecken~~
+
+~~- Dataset "gesamtnetz" öffnen und SQL-Ansicht wählen~~
+
+```SQL
+~~insert into gesamtnetz (~~
+the_geom,cartodb_id,name,description,netztyp,munichways_id
+, ist,soll,kategorie,farbe,links,strecke
+, quartal
+, bild, ba, gs, netztyp_id, kategorie_id
+, status, status_id
+, happy_bike_level,rsv_strecke,rsv_boolean
+, last_updated, alternative, mapillary_link 
+) 
+select 
+rv.the_geom, rv.cartodb_id, rv.name, rv.beschreibung, rv.netztyp, rv.munichways_id
+, rv.ist_situation, rv.soll_massnahmen, rv.massnahmen_kategorie_link, rv.farbe, rv.links, rv.strecke
+, null
+, rv.strassenansicht_klick_mich, rv.bezirk_link, rv.bezirk_region, rv.netztyp_id, rv.kategorie_id
+, rv.status_umsetzung, rv.status_id
+, rv.happy_bike_level, rv.rsv_strecke, rv.rsv_boolean
+, now(), rv.alternative, rv.mapillary_link 
+FROM radlvorrangnetz_masterliste_V03 rv
+where rv.cartodb_id not in (select cartodb_id from gesamtnetz)
+```
+
+
+~~### Update ausführen~~
+
+```SQL
+UPDATE gesamtnetz SET
+the_geom = rv.the_geom
+, name = rv.name
+, description = rv.Beschreibung
+, netztyp = rv.netztyp
+, munichways_id = rv.munichways_id
+, ist = rv.IST_Situation
+, soll = rv.SOLL_Massnahmen
+, kategorie = rv.Massnahmen_Kategorie_Link
+, farbe = rv.farbe
+, links = rv.Links
+, strecke = rv.strecke
+, quartal = null
+, bild = rv.Strassenansicht_klick_mich
+, ba = rv.Bezirk_Link
+, gs = rv.Bezirk_Region
+, netztyp_ID = rv.netztyp_ID
+, kategorie_id = rv.kategorie_id
+, status = rv.Status_Umsetzung
+, status_id = rv.status_id
+, happy_bike_level = rv.happy_bike_level  
+, rsv_strecke = rv.rsv_strecke
+, rsv_boolean = rv.rsv_boolean
+, last_updated = NOW()
+, alternative = rv.alternative
+, mapillary_link = rv.mapillary_link
+FROM radlvorrangnetz_masterliste_V03 rv
+WHERE gesamtnetz.cartodb_id = rv.cartodb_id
+``` 
