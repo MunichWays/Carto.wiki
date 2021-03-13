@@ -29,7 +29,8 @@ Corporate Design Entwurf von Wolfgang und Stephan Bartling
 * offen: pink #f34bdc
 * beantragt / geplant: pink #f34bdc
 * beschlossen: orange: #ff6600
-* umgesetzt: blau: #6699cc
+* umgesetzt allgemein: blau: #6699cc
+* umgesetzt nach REM: grün: #298a63
 * durchschnittlich: gelb: #fbba00
 * bereits OK: grün: #298a63
 ----------------
