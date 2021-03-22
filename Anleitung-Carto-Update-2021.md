@@ -92,8 +92,7 @@ order by rv.cartodb_id desc
   * GEO-JSON-Dateien übertragen (bestehende überschreiben)
 
 Diese Dateien werden werden von der MunichWays App und von GOAT automatisch geladen und angezeigt.
-* Ablage Web: https://www.munichways.com//munways/2/App/radlvorrangnetz_masterliste_V03.geojson
-* App-Version: Ablage Web: https://www.munichways.com//munways/2/App/radlvorrangnetz_app_V03.geojson
+* Ablage Web: https://www.munichways.com//munways/2/App/
 * App:
   * [Google/Android](https://play.google.com/store/apps/details?id=com.munichways.app)
   * [iPhone/iOS](https://apps.apple.com/us/app/munichways/id1534934984?ign-itsct=apps_box&ign-itscg=30200)
