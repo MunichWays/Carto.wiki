@@ -110,7 +110,7 @@ Zusätzlich die Datei "**radlvorrangnetz_masterliste_V04.geojson**" in unserem D
 
 ## 4. PostgreSQL DB auf Rechner mit QGIS-Server updaten (erfordert lokale QGIS-Installation mit ogr2ogr und qgis_process!) und Datei "**radlvorrangnetz_masterliste_V04.geojson**" auf dem FTP-Server für die Stadtverwaltung zur Verfügung stellen. Dieser Schritt ist manuell notwendig, bis das Script per cron-Job von einem Server aus gestartet werden kann oder QGIS per API angebunden ist.
 
-* Datei "**radlvorrangnetz_masterliste_V03.geojson**" im lokalen Verzeichnis ablegen. In den Umgebungsvariablen
+* Datei "**radlvorrangnetz_masterliste_V04.geojson**" im lokalen Verzeichnis ablegen. In den Umgebungsvariablen
     - $MW_FTP_USER den FTP-Nutzer für die Stadt eintragen
     - $MW_FTP_PASSWORD das Passwort dieses FTP-Nutzers eintragen
     - $DB_USER den DB-Nutzer für die Datenbank auf radwegplanung-muenchen.de eintragen
