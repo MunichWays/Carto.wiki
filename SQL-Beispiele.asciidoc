@@ -406,3 +406,8 @@ the_geom = rv.the_geom
 FROM radlvorrangnetz_masterliste_V03 rv
 WHERE gesamtnetz.cartodb_id = rv.cartodb_id
 ``` 
+-------------------------------------------------------
+/* Problem masterliste synconisierung verloren, umbenannt und manuell updaten */
+update radlvorrangnetz_masterliste_defekt set strassenansicht_klick_mich=rvm.strassenansicht_klick_mich , name=rvm.name, strecke=rvm.strecke, MW_RV_Strecke=rvm.MW_RV_Strecke, ist_situation=rvm.ist_situation, happy_bike_level=rvm.happy_bike_level, soll_massnahmen=rvm.soll_massnahmen, massnahmen_kategorie_link=rvm.massnahmen_kategorie_link, beschreibung=rvm.beschreibung, munichways_id=rvm.munichways_id , status_umsetzung=rvm.status_umsetzung, bezirk_link=rvm.bezirk_link, links=rvm.links , netztyp=rvm.netztyp, plan_netztyp_id=rvm.plan_netztyp_id, farbe=rvm.farbe, rsv_strecke=rvm.rsv_strecke, alternative=rvm.alternative, viel_Kfz=rvm.viel_Kfz , bild=rvm.bild, mapillary_link=rvm.mapillary_link, Mapillary_Img_ID=rvm.Mapillary_Img_ID , bezirk_region=rvm.bezirk_region, bezirk_nummer=rvm.bezirk_nummer, bezirk_name=rvm.bezirk_name , massnahmen_kategorie=rvm.massnahmen_kategorie, Prio_Gesamt=rvm.Prio_Gesamt, Neuralgischer_Punkt=rvm.Neuralgischer_Punkt , kategorie_id=rvm.kategorie_id, status_id=rvm.status_id, netztyp_id=rvm.netztyp_id, rsv_boolean=rvm.rsv_boolean
+FROM radlvorrangnetz_masterliste rvm
+WHERE radlvorrangnetz_masterliste_defekt.cartodbid_in_liste = rvm.cartodbid_in_liste
