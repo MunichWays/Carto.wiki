@@ -108,7 +108,7 @@ Zusätzlich die Datei "**radlvorrangnetz_masterliste_V04.geojson**" in unserem D
 
 * Download Ordner Ablage Google-Drive: https://drive.google.com/drive/folders/1u4Q1dyMuB1n0j2_YgQxiK_xfLVC1VYE9?usp=sharing
 
-## 4. PostgreSQL DB auf Rechner mit QGIS-Server updaten (erfordert lokale QGIS-Installation mit ogr2ogr und qgis_process!) und Datei "**radlvorrangnetz_masterliste_V03.geojson**" auf dem FTP-Server für die Stadtverwaltung zur Verfügung stellen. Dieser Schritt ist manuell notwendig, bis das Script per cron-Job von einem Server aus gestartet werden kann oder QGIS per API angebunden ist.
+## 4. PostgreSQL DB auf Rechner mit QGIS-Server updaten (erfordert lokale QGIS-Installation mit ogr2ogr und qgis_process!) und Datei "**radlvorrangnetz_masterliste_V04.geojson**" auf dem FTP-Server für die Stadtverwaltung zur Verfügung stellen. Dieser Schritt ist manuell notwendig, bis das Script per cron-Job von einem Server aus gestartet werden kann oder QGIS per API angebunden ist.
 
 * Datei "**radlvorrangnetz_masterliste_V03.geojson**" im lokalen Verzeichnis ablegen. In den Umgebungsvariablen
     - $MW_FTP_USER den FTP-Nutzer für die Stadt eintragen
@@ -120,16 +120,16 @@ Zusätzlich die Datei "**radlvorrangnetz_masterliste_V04.geojson**" in unserem D
 ```BASH
 #!/bin/bash
 echo "---------------------------Übertragen auf FTP-Server"
-curl --user $MW_FTP_USER:$MW_FTP_PASSWORD --upload-file radlvorrangnetz_masterliste_V03.geojson ftp://wp1023962.server-he.de
+curl --user $MW_FTP_USER:$MW_FTP_PASSWORD --upload-file radlvorrangnetz_masterliste_V04.geojson ftp://wp1023962.server-he.de
 echo "---------------------------Konvertieren MultiLineString nach LineString"
-qgis_process run qgis:convertgeometrytype --INPUT=radlvorrangnetz_masterliste_V03.geojson --TYPE=2 --OUTPUT=radlvorrangnetz_masterliste_V03.korr.geojson
+qgis_process run qgis:convertgeometrytype --INPUT=radlvorrangnetz_masterliste_V04.geojson --TYPE=2 --OUTPUT=radlvorrangnetz_masterliste_V04.korr.geojson
 echo "---------------------------Übertragung zur Datenbank"
-ogr2ogr -progress -overwrite -nln "Gesamtnetz_V3" -lco FID=cartodb_id -lco GEOMETRY_NAME=geom -lco SCHEMA=public -lco LAUNDER=NO -nlt LINESTRING -f "PostgreSQL" PG:"host=radwegplanung-muenchen.de port=5432 user=$DB_USER dbname=qgis_mw password=$DB_PASSWORD" radlvorrangnetz_masterliste_V03.korr.geojson
+ogr2ogr -progress -overwrite -nln "Gesamtnetz_V4" -lco FID=cartodb_id -lco GEOMETRY_NAME=geom -lco SCHEMA=public -lco LAUNDER=NO -nlt LINESTRING -f "PostgreSQL" PG:"host=radwegplanung-muenchen.de port=5432 user=$DB_USER dbname=qgis_mw password=$DB_PASSWORD" radlvorrangnetz_masterliste_V04.korr.geojson
 echo "---------------------------Abschluss Übertragung zur Datenbank"
 echo "---------------------------Selektiere netztyp 1 (RadlVorrang Strecken)"
-ogr2ogr -where "netztyp='1_RadlVorrang-Strecke'" -f "GeoJSON" RVN_netztyp_1.geojson radlvorrangnetz_masterliste_V03.korr.geojson
+ogr2ogr -where "netztyp='1_RadlVorrang-Strecke'" -f "GeoJSON" RVN_netztyp_1.geojson radlvorrangnetz_masterliste_V04.korr.geojson
 echo "---------------------------Selektiere netztyp 2 (RadlVorrangnetz)"
-ogr2ogr -where "netztyp='2_RadlVorrang-Netz'" -f "GeoJSON" RVN_netztyp_2.geojson radlvorrangnetz_masterliste_V03.korr.geojson
+ogr2ogr -where "netztyp='2_RadlVorrang-Netz'" -f "GeoJSON" RVN_netztyp_2.geojson radlvorrangnetz_masterliste_V04.korr.geojson
 echo "---------------------------Erzeuge Puffer für netztyp 1 (RadlVorrang Strecken)"
 qgis_process run qgis:buffer --INPUT=RVN_netztyp_1.geojson --DISTANCE=0.0025 --SEGMENTS=5 --END_CAP_STYLE=0 --JOIN_STYLE=0 --MITER_LIMIT=2 --DISSOLVE=0 --OUTPUT=RVN_Puffer_netztyp_1.geojson 
 echo "---------------------------Erzeuge Puffer für netztyp 2 (RadlVorrangNetz)"
