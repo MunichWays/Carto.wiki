@@ -89,15 +89,18 @@ order by rv.cartodb_id desc
 * Per FTP-Client (FileZilla) am Webspace in hosteurope anmelden. 
   * Verzeichnis auswählen:  /munways/2/App
   * Lokal exportierte Dateien auswählen (Dateigröße prüfen, sollte ähnlich groß sein)
-  * GEO-JSON-Dateien übertragen (bestehende überschreiben)
+  * Alle GEO-JSON-Dateien übertragen (bestehende überschreiben)
 
 Diese Dateien werden werden von der MunichWays App und von GOAT automatisch geladen und angezeigt.
-* Ablage Web: https://www.munichways.com//munways/2/App/
+* Ablage Web: https://www.munichways.com/munways/2/App/
 * App:
   * [Google/Android](https://play.google.com/store/apps/details?id=com.munichways.app)
   * [iPhone/iOS](https://apps.apple.com/us/app/munichways/id1534934984?ign-itsct=apps_box&ign-itscg=30200)
 * GOAT: Zur Karte: https://muenchen.open-accessibility.org/
   * Klicke unten auf Layer und wähle „Street Level Quality“ – „Radwegequalität (MunichWays)“
+
+* zusätzlich neueste masterliste in LHM Ordner hochladen
+* Ablage Web: https://www.munichways.com/munways/lhm (ftp client: /www/munways/lhm)
 
 ### Im Download-Verzeichnis ablegen
 
