@@ -101,7 +101,7 @@ Diese Dateien werden werden von der MunichWays App und von GOAT automatisch gela
 
 ### Im Download-Verzeichnis ablegen
 
-Zusätzlich die Datei "**radlvorrangnetz_masterliste_V03.geojson**" in unserem Download-Verzeichnis ablegen (Google Drive unter "Karten-Geodaten" -> "Download").
+Zusätzlich die Datei "**radlvorrangnetz_masterliste_V04.geojson**" in unserem Download-Verzeichnis ablegen (Google Drive unter "Karten-Geodaten" -> "Download").
 
 * Download Ordner Ablage Google-Drive: https://drive.google.com/drive/folders/1u4Q1dyMuB1n0j2_YgQxiK_xfLVC1VYE9?usp=sharing
 
