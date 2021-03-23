@@ -11,6 +11,33 @@ https://www.postgresql.org/docs/10/dml-insert.html
 ## einfache Abfrage
 `select netztyp_id, count(*) from geamtnetz group by netztyp_id order by netztyp_id`
 
+### 2021-03-22 Problem masterliste Syncronisierung verloren, umbenannt und manuell updaten
+
+
+
+------------------------------------------
+
+insert into radlvorrangnetz_masterliste_defekt ( cartodb_id, the_geom, munichways_id, name, ist_situation, soll_massnahmen, massnahmen_kategorie, farbe, happy_bike_level
+  , beschreibung, mapillary_link, bild, links, bezirk_nummer, bezirk_region, bezirk_name, neben_bas
+  , netztyp, plan_netztyp_id, rsv_strecke, rsv_nr, alternative, strecke, kategorie_gruppe, viel_Kfz
+  , status_umsetzung, status_datum, wer_trackt, realisierung  
+  , Prio_Gesamt, Neuralgischer_Punkt, netztyp_id, strassenansicht_klick_mich, massnahmen_kategorie_link, bezirk_link, MW_RV_Strecke, Mapillary_Img_ID
+  , kategorie_id, status_id, rsv_boolean, Status_Netzplanung, LHM_Hauptroute_2020
+  )
+  select rvm.cartodb_id, rvm.the_geom, rvm.munichways_id, rvm.name, rvm.ist_situation, rvm.soll_massnahmen, rvm.massnahmen_kategorie, rvm.farbe, rvm.happy_bike_level
+  , rvm.beschreibung, rvm.mapillary_link, rvm.bild, rvm.links, rvm.bezirk_nummer, rvm.bezirk_region, rvm.bezirk_name, rvm.neben_bas
+  , rvm.netztyp, rvm.plan_netztyp_id, rvm.rsv_strecke, rvm.rsv_nr, rvm.alternative, rvm.strecke, rvm.kategorie_gruppe, rvm.viel_Kfz
+  , rvm.status_umsetzung, rvm.status_datum, rvm.wer_trackt, rvm.realisierung  
+  , rvm.Prio_Gesamt, rvm.Neuralgischer_Punkt, rvm.netztyp_id, rvm.strassenansicht_klick_mich, rvm.massnahmen_kategorie_link, rvm.bezirk_link, rvm.MW_RV_Strecke, rvm.Mapillary_Img_ID
+  , rvm.kategorie_id, rvm.status_id, rvm.rsv_boolean, rvm.Status_Netzplanung, rvm.LHM_Hauptroute_2020
+FROM radlvorrangnetz_masterliste rvm
+-- WHERE rvm.cartodb_id not in (select cartodb_id from radlvorrangnetz_masterliste_defekt)
+------------------------------
+
+update radlvorrangnetz_masterliste_defekt set strassenansicht_klick_mich=rvm.strassenansicht_klick_mich , name=rvm.name, strecke=rvm.strecke, MW_RV_Strecke=rvm.MW_RV_Strecke, ist_situation=rvm.ist_situation, happy_bike_level=rvm.happy_bike_level, soll_massnahmen=rvm.soll_massnahmen, massnahmen_kategorie_link=rvm.massnahmen_kategorie_link, beschreibung=rvm.beschreibung, munichways_id=rvm.munichways_id , status_umsetzung=rvm.status_umsetzung, bezirk_link=rvm.bezirk_link, links=rvm.links , netztyp=rvm.netztyp, plan_netztyp_id=rvm.plan_netztyp_id, farbe=rvm.farbe, rsv_strecke=rvm.rsv_strecke, alternative=rvm.alternative, viel_Kfz=rvm.viel_Kfz , bild=rvm.bild, mapillary_link=rvm.mapillary_link, Mapillary_Img_ID=rvm.Mapillary_Img_ID , bezirk_region=rvm.bezirk_region, bezirk_nummer=rvm.bezirk_nummer, bezirk_name=rvm.bezirk_name , massnahmen_kategorie=rvm.massnahmen_kategorie, Prio_Gesamt=rvm.Prio_Gesamt, Neuralgischer_Punkt=rvm.Neuralgischer_Punkt , kategorie_id=rvm.kategorie_id, status_id=rvm.status_id, netztyp_id=rvm.netztyp_id, rsv_boolean=rvm.rsv_boolean, Status_Netzplanung=rvm.Status_Netzplanung, LHM_Hauptroute_2020=rvm.LHM_Hauptroute_2020
+FROM radlvorrangnetz_masterliste rvm
+WHERE radlvorrangnetz_masterliste_defekt.cartodbid_in_liste = rvm.cartodbid_in_liste
+
 
 ## 2021-01-10 Migration the_geom von alt gesamtnetz nach neu radlvorrangnetz 
 ### Migration 1: einmalig neue Strecken von alt nach neu vor update übernehmen (dataset in alt als geojson exportieren und in neu hochladen)
@@ -407,7 +434,3 @@ FROM radlvorrangnetz_masterliste_V03 rv
 WHERE gesamtnetz.cartodb_id = rv.cartodb_id
 ``` 
 -------------------------------------------------------
-/* Problem masterliste synconisierung verloren, umbenannt und manuell updaten */
-update radlvorrangnetz_masterliste_defekt set strassenansicht_klick_mich=rvm.strassenansicht_klick_mich , name=rvm.name, strecke=rvm.strecke, MW_RV_Strecke=rvm.MW_RV_Strecke, ist_situation=rvm.ist_situation, happy_bike_level=rvm.happy_bike_level, soll_massnahmen=rvm.soll_massnahmen, massnahmen_kategorie_link=rvm.massnahmen_kategorie_link, beschreibung=rvm.beschreibung, munichways_id=rvm.munichways_id , status_umsetzung=rvm.status_umsetzung, bezirk_link=rvm.bezirk_link, links=rvm.links , netztyp=rvm.netztyp, plan_netztyp_id=rvm.plan_netztyp_id, farbe=rvm.farbe, rsv_strecke=rvm.rsv_strecke, alternative=rvm.alternative, viel_Kfz=rvm.viel_Kfz , bild=rvm.bild, mapillary_link=rvm.mapillary_link, Mapillary_Img_ID=rvm.Mapillary_Img_ID , bezirk_region=rvm.bezirk_region, bezirk_nummer=rvm.bezirk_nummer, bezirk_name=rvm.bezirk_name , massnahmen_kategorie=rvm.massnahmen_kategorie, Prio_Gesamt=rvm.Prio_Gesamt, Neuralgischer_Punkt=rvm.Neuralgischer_Punkt , kategorie_id=rvm.kategorie_id, status_id=rvm.status_id, netztyp_id=rvm.netztyp_id, rsv_boolean=rvm.rsv_boolean
-FROM radlvorrangnetz_masterliste rvm
-WHERE radlvorrangnetz_masterliste_defekt.cartodbid_in_liste = rvm.cartodbid_in_liste
