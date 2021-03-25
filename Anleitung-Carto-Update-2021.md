@@ -44,7 +44,7 @@ update radlvorrangnetz set farbe=rvm.farbe, netztyp_id=rvm.netztyp_id
 FROM radlvorrangnetz_masterliste rvm
 where radlvorrangnetz.cartodb_id=rvm.cartodbid_in_liste
 ```
-2b. bis alle Datalayer umgestellt sind, alles von rvm nach rvm_defekt kopieren
+**2b. bis alle Datalayer umgestellt sind, alles von rvm nach rvm_defekt kopieren**
 
 ```truncate radlvorrangnetz_masterliste_defekt```
 
