@@ -35,7 +35,9 @@ SELECT * FROM radlvorrangnetz where the_geom is null
 ### Nach evtl. Korrekturen erneut syncronisieren
 Masterliste synchronisieren (unscheinbarer Link in blau "sync now") 
 
-## 2. Update farbe und netztyp_id in radlvorrangnetz für korrekte Anzeige beim Editieren (falls die Farbe in der Masterliste mal geändert wurde)
+## 2. Update farbe und netztyp_id in radlvorrangnetz
+
+für korrekte Anzeige beim Editieren (falls die Farbe in der Masterliste mal geändert wurde)
 
 ```SQL
 update radlvorrangnetz set farbe=rvm.farbe, netztyp_id=rvm.netztyp_id
