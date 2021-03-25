@@ -22,7 +22,9 @@ truncate radlvorrangnetz_masterliste_copy_alt
 
 2. alles von der automatisch syncroniserten Tabelle übernehmen
 
-insert into radlvorrangnetz_masterliste_copy_alt (
+truncate radlvorrangnetz_masterliste_defekt;
+
+insert into radlvorrangnetz_masterliste_defekt (
   Sortierung, cartodbid_in_liste, MunichWays_ID, Name, IST_Situation, SOLL_Massnahmen, Massnahmen_Kategorie, Farbe, Happy_Bike_Level, Beschreibung, Bild, Mapillary_Link, Links, Bezirk_Nummer, Bezirk_Region, Bezirk_Name, Neben_BAs, Netztyp, Plan_Netztyp_ID, RSV_Strecke, RSV_Nr, Alternative, Strecke, MW_RV_Strecke, MW_RV_Nr, MW_RV_Zusatz, Kategorie_Gruppe, viel_Kfz, Status_Umsetzung, Status_Datum, Wer_trackt, Realisierung, Zeit_Horizont, Prio_Gesamt, Umfrage_2019, Prio_Sicherheit, Prio_Effizienz, Prio_Machbarkeit, Prio_Netz, Neuralgischer_Punkt, interne_Vermerke, Status_Netzplanung, LHM_Hauptroute_2020, Kategorie_ID, Status_ID, Netztyp_ID, Check_Cartodbid, Strassenansicht_klick_mich, Mapillary_Img_ID, Massnahmen_Kategorie_Link, Bezirk_Link, rsv_boolean
   )
 select 
