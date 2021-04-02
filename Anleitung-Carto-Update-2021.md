@@ -11,7 +11,7 @@
 
  oder andersherum (z.B. Zeile wurde in Masterliste versehentlich gelöscht oder überschrieben) 
 
-**SQL-Anweisung:**
+SQL-Anweisung:
 ```SQL
 select rv.* from radlvorrangnetz rv, radlvorrangnetz_masterliste rvm
 where rv.cartodb_id not in (select rvm.cartodbid_in_liste from radlvorrangnetz_masterliste rvm)
