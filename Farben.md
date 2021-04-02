@@ -12,11 +12,22 @@ Corporate Design Entwurf von Wolfgang und Stephan Bartling
 
 ## Carto Farben:
 
+### Happy-Bile-Level
+
 * gemütlich grün: #298a63, CMYK 80/23/70/5 , RGB 41/138/99 (relativ dunkel, damit auch in Parks noch gut sichtbar
 * durchschnittlich gelb: #fbba00, (helles Orange zur besseren Erkennbarkeit)
 * stressig rot: #f44336
 * sehr stressig schwarz #000000
 * Plan/Lücke grau: #828998, (MunichWays grau ist zu hell: #9c9d9f)
+
+### Plan Stufe 1
+* gemütlich  blau: #4d8ecf
+* durchschnittlich hellblau: #6699cc
+* stressig orange-braun: #d7736b
+* * sehr stressig schwarz #000000
+* Plan/Lücke grau: #828998
+
+### Sonstige Farben
 
 * orange (beschildertes Radnetz LHM): #ff6600
 * pink: #f34bdc, (Plan RV)
