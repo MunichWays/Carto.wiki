@@ -54,11 +54,13 @@ für korrekte Anzeige beim Editieren (falls die Farbe in der Masterliste mal ge�
 
 * Dataset radlvorrangnetz öffnen und unten mit dem Schalter von “METADATA” auf “SQL” wechseln.
 
+SQL-Anweisung:
 ```SQL
 update radlvorrangnetz set farbe=rvm.farbe, netztyp_id=rvm.netztyp_id
 FROM radlvorrangnetz_masterliste rvm
 where radlvorrangnetz.cartodb_id=rvm.cartodbid_in_liste
 ```
+Die SQL-Anweisung kopieren und einfügen. Dann auf "APPLY" unten rechts klicken. Es erscheint keine positiv Bestätigung. Wenn unten links kein Fehler angezeigt wird, wurde der SQl-Befehl ausgeführt.
 **2b Update dataset radlvorrangnetz_visualisieren**
 
 Für einfachere Visualisierungen in Carto wird dieser Layer in vielen Karten verwendet. Er enthält genau die Felder, die für die Layer und deren Pop-Ups in dieser Reihenfolge benötigt werden.
