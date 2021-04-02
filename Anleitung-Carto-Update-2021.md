@@ -43,7 +43,7 @@ SELECT * FROM radlvorrangnetz where the_geom is null
 Masterliste synchronisieren (unscheinbarer Link in blau "sync now") 
 
 ## 2. Update datasets
-** 2a Update dataset radlvorrangnetz (farbe und netztyp_id)**
+**2a Update dataset radlvorrangnetz (farbe und netztyp_id)**
 
 für korrekte Anzeige beim Editieren (falls die Farbe in der Masterliste mal geändert wurde)
 
