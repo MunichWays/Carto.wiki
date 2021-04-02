@@ -24,5 +24,8 @@ wie Standard plus:
 1. viel_kfz
 1. neuralgischer_punkt
 
+--> 17 Felder
+
 ### Für Filter
 * netztyp_id
+-> **18 Felder gesamt**
