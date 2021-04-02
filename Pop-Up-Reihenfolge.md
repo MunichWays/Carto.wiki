@@ -29,5 +29,6 @@ wie Standard plus:
 
 ### Für Filter
 * netztyp_id
+* status_id
 
 -> **19 Felder gesamt**
