@@ -5,6 +5,7 @@
 
 ## 1. Optionale Checks
 **1.1 Linie (the_geom) in Carto rv, aber nicht in Masterliste (rvm)**
+
  oder andersherum (z.B. Zeile wurde in Masterliste versehentlich gelöscht oder überschrieben) 
 
 ```SQL
@@ -28,6 +29,7 @@ ORDER BY COUNT(*)
 --> Behebung: mehrfache cartodbid_in_liste in der Masterliste löschen 
 
 **1.3 Eintrag ohne Linie**
+
  (passiert am 11.01.2021)
 
 ```SQL
@@ -37,6 +39,7 @@ SELECT * FROM radlvorrangnetz where the_geom is null
 --> erwartet:  keine Datensätze gefunden 
 
 **1.4 Nach evtl. Korrekturen erneut syncronisieren**
+
 Masterliste synchronisieren (unscheinbarer Link in blau "sync now") 
 
 ## 2. Update datasets
@@ -50,6 +53,7 @@ FROM radlvorrangnetz_masterliste rvm
 where radlvorrangnetz.cartodb_id=rvm.cartodbid_in_liste
 ```
 **2b Update dataset radlvorrangnetz_visualisieren**
+
 Für einfachere Visualisierungen in Carto wird dieser Layer in vielen Karten verwendet. Es enthält genau die Felder, die für die Layer und deren Pop-Ups in dieser Reihenfolge benötigt werden.
 
 ```truncate radlvorrangnetz_visualisieren;```
