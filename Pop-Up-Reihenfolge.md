@@ -3,19 +3,19 @@ Genaue Bezeichnung und Reihenfolge:
 
 ### Standard Karte RadlVorrang-Netz
 
-1. Straßenansicht klick mich!
-1. Name
-1. Strecke
-1. IST - Situation
-1. Happy Bike Level (auch in Legende und Style für die Farbe verwendet)
-1. SOLL - Maßnahmen
+1. strassenansicht_klick_mich
+1. name
+1. strecke
+1. ist_situation
+1. happy_bike_level (auch in Legende und Style für die Farbe verwendet)
+1. soll_massnahmen
 1. massnahmen_kategorie_link
-1. Beschreibung
+1. beschreibung
 1. munichways_id
-1. Status-Umsetzung
+1. status_umsetzung
 1. bezirk_link
 1. neuralgischer_punkt
-1. Links
+1. links
 
 ### Erweitert Karte Plan-RadlVorrang-Netz
 wie Standard plus:
