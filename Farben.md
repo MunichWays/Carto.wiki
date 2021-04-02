@@ -24,7 +24,7 @@ Corporate Design Entwurf von Wolfgang und Stephan Bartling
 * gemütlich  blau: #4d8ecf
 * durchschnittlich hellblau: #6699cc
 * stressig orange-braun: #d7736b
-* * sehr stressig schwarz #000000
+* sehr stressig schwarz #000000
 * Plan/Lücke grau: #828998
 
 ### Sonstige Farben
