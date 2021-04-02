@@ -28,4 +28,5 @@ wie Standard plus:
 
 ### Für Filter
 * netztyp_id
+
 -> **18 Felder gesamt**
