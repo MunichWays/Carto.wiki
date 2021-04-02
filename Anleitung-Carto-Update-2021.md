@@ -68,7 +68,7 @@ Für einfachere Visualisierungen in Carto wird dieser Layer in vielen Karten ver
 
 * Dataset radlvorrangnetz_visualisieren öffnen und unten mit dem Schalter von “METADATA” auf “SQL” wechseln.
 
-1. Alle Datensätze in radlvorrangnetz_visualisieren löschen!
+1. Alle Datensätze in radlvorrangnetz_visualisieren löschen
 ```truncate radlvorrangnetz_visualisieren;```
 
 2. Alle Datensätze in radlvorrangnetz_visualisieren einfügen
