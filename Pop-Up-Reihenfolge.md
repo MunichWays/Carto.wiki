@@ -28,5 +28,6 @@ wie Standard plus:
 
 ### Für Filter
 * netztyp_id
+* mw_rv_strecke
 
--> **18 Felder gesamt**
+-> **19 Felder gesamt**
