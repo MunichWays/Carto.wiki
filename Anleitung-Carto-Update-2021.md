@@ -44,7 +44,28 @@ update radlvorrangnetz set farbe=rvm.farbe, netztyp_id=rvm.netztyp_id
 FROM radlvorrangnetz_masterliste rvm
 where radlvorrangnetz.cartodb_id=rvm.cartodbid_in_liste
 ```
-**2b. bis alle Datalayer umgestellt sind, alles von rvm nach rvm_defekt kopieren**
+**2b Update dataset radlvorrangnetz_visualisieren
+Für einfachere Visualisierungen in Carto wird dieser Layer in vielen Karten verwendet. Es enthält genau die Felder, die für die Layer und deren Pop-Ups in dieser Reihenfolge benötigt werden.
+
+```truncate radlvorrangnetz_visualisieren;```
+
+```SQL
+insert into radlvorrangnetz_visualisieren ( 
+  cartodb_id, the_geom, strassenansicht_klick_mich, name, strecke, ist_situation, happy_bike_level, soll_massnahmen, massnahmen_kategorie_link
+  , beschreibung, munichways_id, status_umsetzung, bezirk_link, neuralgischer_punkt, links
+  , netztyp, plan_netztyp_id, mw_rv_strecke, rsv_strecke, viel_kfz, netztyp_id
+  ) 
+select 
+  rv.cartodb_id, rv.the_geom, rvm.strassenansicht_klick_mich, rvm.name, rvm.strecke, rvm.ist_situation, rvm.happy_bike_level, rvm.soll_massnahmen, rvm.massnahmen_kategorie_link
+  , rvm.beschreibung, rvm.munichways_id, rvm.status_umsetzung, rvm.bezirk_link, rvm.neuralgischer_punkt, rvm.links
+  , rvm.netztyp, rvm.plan_netztyp_id, rvm.mw_rv_strecke, rvm.rsv_strecke, rvm.viel_kfz, rvm.netztyp_id
+FROM radlvorrangnetz rv, radlvorrangnetz_masterliste rvm 
+where rv.cartodb_id=rvm.cartodbid_in_liste
+order by rv.cartodb_id desc
+;
+```
+
+**2c. bis alle Datalayer umgestellt sind, alles von rvm nach rvm_defekt kopieren**
 
 ```truncate radlvorrangnetz_masterliste_defekt```
 
