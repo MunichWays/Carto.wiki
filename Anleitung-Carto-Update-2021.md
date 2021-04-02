@@ -47,6 +47,8 @@ Masterliste synchronisieren (unscheinbarer Link in blau "sync now")
 
 für korrekte Anzeige beim Editieren (falls die Farbe in der Masterliste mal geändert wurde)
 
+* Dataset radlvorrangnetz öffnen und unten mit dem Schalter von “METADATA” auf “SQL” wechseln.
+
 ```SQL
 update radlvorrangnetz set farbe=rvm.farbe, netztyp_id=rvm.netztyp_id
 FROM radlvorrangnetz_masterliste rvm
@@ -55,6 +57,8 @@ where radlvorrangnetz.cartodb_id=rvm.cartodbid_in_liste
 **2b Update dataset radlvorrangnetz_visualisieren**
 
 Für einfachere Visualisierungen in Carto wird dieser Layer in vielen Karten verwendet. Er enthält genau die Felder, die für die Layer und deren Pop-Ups in dieser Reihenfolge benötigt werden.
+
+* Dataset radlvorrangnetz_visualisieren öffnen und unten mit dem Schalter von “METADATA” auf “SQL” wechseln.
 
 ```truncate radlvorrangnetz_visualisieren;```
 
