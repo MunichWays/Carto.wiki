@@ -54,7 +54,7 @@ where radlvorrangnetz.cartodb_id=rvm.cartodbid_in_liste
 ```
 **2b Update dataset radlvorrangnetz_visualisieren**
 
-Für einfachere Visualisierungen in Carto wird dieser Layer in vielen Karten verwendet. Es enthält genau die Felder, die für die Layer und deren Pop-Ups in dieser Reihenfolge benötigt werden.
+Für einfachere Visualisierungen in Carto wird dieser Layer in vielen Karten verwendet. Er enthält genau die Felder, die für die Layer und deren Pop-Ups in dieser Reihenfolge benötigt werden.
 
 ```truncate radlvorrangnetz_visualisieren;```
 
