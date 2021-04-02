@@ -17,7 +17,7 @@ Genaue Bezeichnung und Reihenfolge:
 * Links
 
 ### Plan Karte
-* wie stabdard plus:
+* wie standard plus:
 * netztyp
 * plan_netztyp_id
 * rsv_strecke
