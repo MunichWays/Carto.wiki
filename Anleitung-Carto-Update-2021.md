@@ -11,12 +11,12 @@
 
  oder andersherum (z.B. Zeile wurde in Masterliste versehentlich gelöscht oder überschrieben) 
 
-**SQL-Anweisun:**
+**SQL-Anweisung:**
 ```SQL
 select rv.* from radlvorrangnetz rv, radlvorrangnetz_masterliste rvm
 where rv.cartodb_id not in (select rvm.cartodbid_in_liste from radlvorrangnetz_masterliste rvm)
 ```
-* Die SQL-Anweisung kopieren und einfügen. Dann auf "APPLY" unten rechts klicken. Es erscheint keine positiv Bestätigung, wenn unten links kein Fehler angezeigt wird, wurde der SQl-Befehl ausgeführt.
+* Die SQL-Anweisung kopieren und einfügen. Dann auf "APPLY" unten rechts klicken. Es erscheint keine positiv Bestätigung. Wenn unten links kein Fehler angezeigt wird, wurde der SQl-Befehl ausgeführt.
 
 --> erwartet: keine Datensätze gefunden 
 
