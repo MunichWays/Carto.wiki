@@ -4,7 +4,8 @@
 - synchronisieren klicken: unscheinbarer Link oben über den Spaltennamen in blau "sync now"
 
 ## 1. Optionale Checks
-### Linie (the_geom) in Carto rv, aber nicht in Masterliste (rvm) oder andersherum (z.B. Zeile wurde in Masterliste versehentlich gelöscht oder überschrieben) 
+**1.1 Linie (the_geom) in Carto rv, aber nicht in Masterliste (rvm)**
+ oder andersherum (z.B. Zeile wurde in Masterliste versehentlich gelöscht oder überschrieben) 
 
 ```SQL
 select rv.* from radlvorrangnetz rv, radlvorrangnetz_masterliste rvm
@@ -13,7 +14,7 @@ where rv.cartodb_id not in (select rvm.cartodbid_in_liste from radlvorrangnetz_m
 
 --> erwartet: keine Datensätze gefunden 
 
-### Doppelte cartodbid_in_liste
+**1.2 Doppelte cartodbid_in_liste**
 
 ```SQL
 SELECT cartodbid_in_liste, COUNT(*)
@@ -25,7 +26,9 @@ ORDER BY COUNT(*)
 
 --> erwartet: nur x Fälle mit null, keine cartodbid_in_liste als Ergebnis
 --> Behebung: mehrfache cartodbid_in_liste in der Masterliste löschen 
-### Eintrag ohne Linie (passiert am 11.01.2021)
+
+**1.3 Eintrag ohne Linie**
+ (passiert am 11.01.2021)
 
 ```SQL
 SELECT * FROM radlvorrangnetz where the_geom is null
@@ -33,11 +36,11 @@ SELECT * FROM radlvorrangnetz where the_geom is null
 
 --> erwartet:  keine Datensätze gefunden 
 
-### Nach evtl. Korrekturen erneut syncronisieren
+**1.4 Nach evtl. Korrekturen erneut syncronisieren**
 Masterliste synchronisieren (unscheinbarer Link in blau "sync now") 
 
 ## 2. Update datasets
-** 2a Update dataset radlvorrangnetz (farbe und netztyp_id)
+** 2a Update dataset radlvorrangnetz (farbe und netztyp_id)**
 
 für korrekte Anzeige beim Editieren (falls die Farbe in der Masterliste mal geändert wurde)
 
