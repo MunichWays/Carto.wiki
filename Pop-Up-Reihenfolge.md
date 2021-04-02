@@ -17,7 +17,7 @@ Genaue Bezeichnung und Reihenfolge:
 1. Links
 
 ### Erweitert Karte Plan-RadlVorrang-Netz
-1. wie standard plus:
+wie standard plus:
 1. netztyp
 1. plan_netztyp_id
 1. rsv_strecke
