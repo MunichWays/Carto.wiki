@@ -16,7 +16,7 @@ Genaue Bezeichnung und Reihenfolge:
 * Bezirk
 * Links
 
-### Plan Karte
+### Erweitert Karte Plan-RadlVorrang-Netz
 * wie standard plus:
 * netztyp
 * plan_netztyp_id
