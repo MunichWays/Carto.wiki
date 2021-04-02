@@ -4,6 +4,9 @@
 - synchronisieren klicken: unscheinbarer Link oben über den Spaltennamen in blau "sync now"
 
 ## 1. Optionale Checks
+
+* Im Dataset radlvorrangnetz_masterliste unten mit dem Schalter von “METADATA” auf “SQL” wechseln.
+
 **1.1 Linie (the_geom) in Carto rv, aber nicht in Masterliste (rvm)**
 
  oder andersherum (z.B. Zeile wurde in Masterliste versehentlich gelöscht oder überschrieben) 
@@ -12,6 +15,7 @@
 select rv.* from radlvorrangnetz rv, radlvorrangnetz_masterliste rvm
 where rv.cartodb_id not in (select rvm.cartodbid_in_liste from radlvorrangnetz_masterliste rvm)
 ```
+* SQL kopieren und einfügen. Dann auf "APPLY" unten rechts klicken. Es erscheint keine positiv Bestätigung, wenn unten links kein Fehler angezeigt wird, wurde der SQl-Befehl ausgeführt.
 
 --> erwartet: keine Datensätze gefunden 
 
