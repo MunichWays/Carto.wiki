@@ -3,23 +3,23 @@ Genaue Bezeichnung und Reihenfolge:
 
 ### Standard Karte RadlVorrang-Netz
 
-* Straßenansicht klick mich!
-* Name
-* Strecke
-* IST - Situation
-* Happy Bike Level
-* SOLL - Maßnahmen
-* Maßnahmen-Kategorie
-* Beschreibung
-* munichways_id
-* Status-Umsetzung
-* Bezirk
-* Links
+1. * Straßenansicht klick mich!
+1. * Name
+1. * Strecke
+1. * IST - Situation
+1. * Happy Bike Level
+1. * SOLL - Maßnahmen
+1. * Maßnahmen-Kategorie
+1. * Beschreibung
+1. * munichways_id
+1. * Status-Umsetzung
+1. * Bezirk
+1. * Links
 
 ### Erweitert Karte Plan-RadlVorrang-Netz
-* wie standard plus:
-* netztyp
-* plan_netztyp_id
-* rsv_strecke
-* viel_kfz
-* neuralgischer_punkt
+1. * wie standard plus:
+1. * netztyp
+1. * plan_netztyp_id
+1. * rsv_strecke
+1. * viel_kfz
+1. * neuralgischer_punkt
