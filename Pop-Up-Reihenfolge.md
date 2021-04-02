@@ -21,13 +21,13 @@ Genaue Bezeichnung und Reihenfolge:
 wie Standard plus:
 1. netztyp
 1. plan_netztyp_id
+1. mw_rv_strecke (auch Filter IST RV MunichWays)
 1. rsv_strecke
 1. viel_kfz
 
---> 17 Felder
+--> 18 Felder
 
 ### Für Filter
 * netztyp_id
-* mw_rv_strecke
 
 -> **19 Felder gesamt**
