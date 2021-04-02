@@ -12,7 +12,7 @@ Corporate Design Entwurf von Wolfgang und Stephan Bartling
 
 ## Carto Farben:
 
-### Happy-Bile-Level
+### Happy-Bike-Level
 
 * gemütlich grün: #298a63, CMYK 80/23/70/5 , RGB 41/138/99 (relativ dunkel, damit auch in Parks noch gut sichtbar
 * durchschnittlich gelb: #fbba00, (helles Orange zur besseren Erkennbarkeit)
