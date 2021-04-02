@@ -2,6 +2,7 @@
 - In Carto anmelden
 - im Reiter oben "Data" radlvorrangnetz_masterliste öffnen
 - synchronisieren klicken: unscheinbarer Link oben über den Spaltennamen in blau "sync now"
+
 ## 1. Optionale Checks
 ### Linie (the_geom) in Carto rv, aber nicht in Masterliste (rvm) oder andersherum (z.B. Zeile wurde in Masterliste versehentlich gelöscht oder überschrieben) 
 
@@ -35,7 +36,7 @@ SELECT * FROM radlvorrangnetz where the_geom is null
 ### Nach evtl. Korrekturen erneut syncronisieren
 Masterliste synchronisieren (unscheinbarer Link in blau "sync now") 
 
-## Update datasets
+## 2. Update datasets
 ** 2a Update dataset radlvorrangnetz (farbe und netztyp_id)
 
 für korrekte Anzeige beim Editieren (falls die Farbe in der Masterliste mal geändert wurde)
