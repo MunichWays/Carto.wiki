@@ -7,7 +7,7 @@ Genaue Bezeichnung und Reihenfolge:
 1. Name
 1. Strecke
 1. IST - Situation
-1. Happy Bike Level
+1. Happy Bike Level (auch in Legende und Style für die Farbe verwendet)
 1. SOLL - Maßnahmen
 1. massnahmen_kategorie_link
 1. Beschreibung
