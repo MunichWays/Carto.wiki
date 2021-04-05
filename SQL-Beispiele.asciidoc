@@ -29,11 +29,7 @@ update radlvorrangnetz_visualisieren set the_geom=rv.the_geom
 FROM radlvorrangnetz rv
 where radlvorrangnetz_visualisieren.cartodb_id=rv.cartodb_id
 ;
-```
 
-----
-
-```SQL
 update radlvorrangnetz_visualisieren set 
   strassenansicht_klick_mich=rvm.strassenansicht_klick_mich
   , name=rvm.name
