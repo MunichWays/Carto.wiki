@@ -14,7 +14,7 @@
 SQL-Anweisung:
 ```SQL
 select rv.* from radlvorrangnetz rv 
-where rv.cartodb_id not in (select cartodbid_in_liste  from radlvorrangnetz_masterliste where cartodbid_in_liste >1)
+where rv.cartodb_id not in (select cartodbid_in_liste  from radlvorrangnetz_masterliste where cartodbid_in_liste >0)
 order by rv.cartodb_id
 ```
 * Die SQL-Anweisung kopieren und einfügen. Dann auf "APPLY" unten rechts klicken. Es erscheint keine positiv Bestätigung. Wenn unten links kein Fehler angezeigt wird, wurde der SQl-Befehl ausgeführt.
