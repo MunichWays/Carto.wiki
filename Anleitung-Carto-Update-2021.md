@@ -104,12 +104,12 @@ order by rv.cartodb_id desc
 
 * exportieren als GEO-JSON-Datei und lokal speichern als "**radlvorrangnetz_masterliste_V04.geojson**" (V04 ab 21.03.2021)
 
-### Datei 3b: **Masterliste** zusätzlich als V03 kopieren
+### Datei 3b: **Masterliste** für App-Version 0.0.8 zusätzlich als V03 kopieren
 
 Einzige Änderung von V04 ab 21.03.2021 ist zusätzlich das Feld rvm.MW_RV_Strecke
 
-Dateiname ...V03 wird verwendet mit App-Version 0.0.8
-* lokal gespeicherte Datei "**radlvorrangnetz_masterliste_V04.geojson**" kopieren als "**radlvorrangnetz_masterliste_V04.geojson**"
+Dateiname "**radlvorrangnetz_masterliste_V03.geojson**" wird verwendet mit App-Version 0.0.8
+* lokal gespeicherte Datei "radlvorrangnetz_masterliste_**V04**.geojson" kopieren und als "radlvorrangnetz_masterliste_**V03**.geojson" speichern.
 
 
 ### Datei 3c: **App-Datei** (V04 abgespeckt)
