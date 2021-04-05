@@ -117,18 +117,12 @@ order by rv.cartodb_id desc
 * exportieren als GEO-JSON-Datei und lokal speichern als "**radlvorrangnetz_app_V04.geojson**" (V04 ab 21.03.2021 bereit, verwendet mit App-Version 0.0.9 ab to do .2021)
 
 
-### Datei 2b: **App-Datei** (V03 abgespeckt)
+### Datei 2b: **Masterliste-Datei** (V03 )
 
-V03, verwendet mit App-Version 0.0.8)
+Einzige Änderung von V04 ab 21.03.2021 ist zusätzlich Feld rvm.MW_RV_Strecke
+Dateiname ...V03, verwendet mit App-Version 0.0.8)
+* lokal gespeicherte Datei "**radlvorrangnetz_masterliste_V04.geojson**" kopieren als "**radlvorrangnetz_masterliste_V04.geojson**"
 
-```SQL
-SELECT rv.cartodb_id, rv.the_geom, rvm.name, rvm.strecke, rvm.ist_situation, rvm.happy_bike_level, rvm.soll_massnahmen, rvm.massnahmen_kategorie_link, rvm.beschreibung, rvm.munichways_id, rvm.status_umsetzung, rvm.links, rvm.farbe, mapillary_img_id, rvm.bezirk_nummer, rvm.bezirk_name, rvm.netztyp_id, now() last_updated
-FROM radlvorrangnetz rv, radlvorrangnetz_masterliste rvm 
-where rv.cartodb_id=rvm.cartodbid_in_liste and rvm.farbe <> 'grau'
-order by rv.cartodb_id desc
-``` 
-
-* exportieren als GEO-JSON-Datei und lokal speichern als "**radlvorrangnetz_app_V03.geojson**" (app_V03 ab 24.01.2021 bereit, verwendet mit App-Version 0.0.8)
 
 ### Upload auf Webserver
 
