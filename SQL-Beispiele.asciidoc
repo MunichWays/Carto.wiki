@@ -9,6 +9,7 @@ https://www.postgresql.org/docs/10/dml-insert.html
 
 ## einfache Abfrage
 zählt und gruppiert je netztyp
+
 `select netztyp, count(*) from radlvorrangnetz_masterliste group by netztyp order by netztyp`
 
 erweitert um happy_bike_level und eingeschränkt auf Stadt München:
