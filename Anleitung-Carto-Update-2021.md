@@ -93,7 +93,7 @@ order by rv.cartodb_id desc
 ## 3. GEO-JSON-Dateien für die App und für GOAT exportieren und auf Webserver ablegen
 * Dataset radlvorrangnetz öffnen und unten mit dem Schalter von “METADATA” auf “SQL” wechseln.
 
-### Datei 1: **V04** (Hauptdatei)
+### 3a: Datei **V04** (Hauptdatei)
 
 ```SQL
 SELECT rv.cartodb_id, rv.the_geom, rvm.strassenansicht_klick_mich , rvm.name, rvm.strecke, rvm.MW_RV_Strecke, rvm.ist_situation, rvm.happy_bike_level, rvm.soll_massnahmen, rvm.massnahmen_kategorie_link, rvm.beschreibung, rvm.munichways_id , rvm.status_umsetzung, rvm.bezirk_link, rvm.links , rvm.netztyp, rvm.plan_netztyp_id, rvm.farbe, rvm.rsv_strecke, rvm.alternative, rvm.viel_Kfz , rvm.bild, rvm.mapillary_link, rvm.Mapillary_Img_ID , rvm.bezirk_region, rvm.bezirk_nummer, rvm.bezirk_name , rvm.massnahmen_kategorie, rvm.Prio_Gesamt, rvm.Neuralgischer_Punkt , rvm.kategorie_id, rvm.status_id, rvm.netztyp_id, rvm.rsv_boolean, now() last_updated 
@@ -104,7 +104,15 @@ order by rv.cartodb_id desc
 
 * exportieren als GEO-JSON-Datei und lokal speichern als "**radlvorrangnetz_masterliste_V04.geojson**" (V04 ab 21.03.2021)
 
-### Datei 2a: **App-Datei** (V04 abgespeckt)
+### Datei 3b: **Masterliste** zusätzlich als V03 kopieren
+
+Einzige Änderung von V04 ab 21.03.2021 ist zusätzlich das Feld rvm.MW_RV_Strecke
+
+Dateiname ...V03 wird verwendet mit App-Version 0.0.8
+* lokal gespeicherte Datei "**radlvorrangnetz_masterliste_V04.geojson**" kopieren als "**radlvorrangnetz_masterliste_V04.geojson**"
+
+
+### Datei 3c: **App-Datei** (V04 abgespeckt)
 Nur die relevanten Felder für die App aus radlvorrangnetz_masterliste plus Geom aus radlvorrangnetz
 
 ```SQL
@@ -115,14 +123,6 @@ order by rv.cartodb_id desc
 ``` 
 
 * exportieren als GEO-JSON-Datei und lokal speichern als "**radlvorrangnetz_app_V04.geojson**" (V04 ab 21.03.2021 bereit, verwendet mit App-Version 0.0.9 ab to do .2021)
-
-
-### Datei 2b: **Masterliste-Datei** (V03 )
-
-Einzige Änderung von V04 ab 21.03.2021 ist zusätzlich Feld rvm.MW_RV_Strecke
-Dateiname ...V03, verwendet mit App-Version 0.0.8)
-* lokal gespeicherte Datei "**radlvorrangnetz_masterliste_V04.geojson**" kopieren als "**radlvorrangnetz_masterliste_V04.geojson**"
-
 
 ### Upload auf Webserver
 
