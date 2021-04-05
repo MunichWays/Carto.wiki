@@ -73,11 +73,7 @@ bis alle Datalayer umgestellt sind, alles von rvm nach rvm_defekt kopieren
 
 ```SQL
 insert into radlvorrangnetz_masterliste_defekt ( Sortierung, cartodbid_in_liste, MunichWays_ID, Name, IST_Situation, SOLL_Massnahmen, Massnahmen_Kategorie, Farbe, Happy_Bike_Level, Beschreibung, Bild, Mapillary_Link, Links, Bezirk_Nummer, Bezirk_Region, Bezirk_Name, Neben_BAs, Netztyp, Plan_Netztyp_ID, RSV_Strecke, RSV_Nr, Alternative, Strecke, MW_RV_Strecke, MW_RV_Nr, MW_RV_Zusatz, Kategorie_Gruppe, viel_Kfz, Status_Umsetzung, Status_Datum, Wer_trackt, Realisierung, Zeit_Horizont, Prio_Gesamt, Umfrage_2019, Prio_Sicherheit, Prio_Effizienz, Prio_Machbarkeit, Prio_Netz, Neuralgischer_Punkt, interne_Vermerke, Status_Netzplanung, LHM_Hauptroute_2020, Kategorie_ID, Status_ID, Netztyp_ID, Check_Cartodbid, Strassenansicht_klick_mich, Mapillary_Img_ID, Massnahmen_Kategorie_Link, Bezirk_Link, rsv_boolean ) select rvm.Sortierung, rvm.cartodbid_in_liste, rvm.MunichWays_ID, rvm.Name, rvm.IST_Situation, rvm.SOLL_Massnahmen, rvm.Massnahmen_Kategorie, rvm.Farbe, rvm.Happy_Bike_Level, rvm.Beschreibung, rvm.Bild, rvm.Mapillary_Link, rvm.Links, rvm.Bezirk_Nummer, rvm.Bezirk_Region, rvm.Bezirk_Name, rvm.Neben_BAs, rvm.Netztyp, rvm.Plan_Netztyp_ID, rvm.RSV_Strecke, rvm.RSV_Nr, rvm.Alternative, rvm.Strecke, rvm.MW_RV_Strecke, rvm.MW_RV_Nr, rvm.MW_RV_Zusatz, rvm.Kategorie_Gruppe, rvm.viel_Kfz, rvm.Status_Umsetzung, rvm.Status_Datum, rvm.Wer_trackt, rvm.Realisierung, rvm.Zeit_Horizont, rvm.Prio_Gesamt, rvm.Umfrage_2019, rvm.Prio_Sicherheit, rvm.Prio_Effizienz, rvm.Prio_Machbarkeit, rvm.Prio_Netz, rvm.Neuralgischer_Punkt, rvm.interne_Vermerke, rvm.Status_Netzplanung, rvm.LHM_Hauptroute_2020, rvm.Kategorie_ID, rvm.Status_ID, rvm.Netztyp_ID, rvm.Check_Cartodbid, rvm.Strassenansicht_klick_mich, Mapillary_Img_ID, rvm.Massnahmen_Kategorie_Link, rvm.Bezirk_Link, rvm.rsv_boolean FROM radlvorrangnetz_masterliste rvm
-```
 
-
-
-------------------------------------------
 
 insert into radlvorrangnetz_masterliste_defekt ( cartodb_id, the_geom, munichways_id, name, ist_situation, soll_massnahmen, massnahmen_kategorie, farbe, happy_bike_level
   , beschreibung, mapillary_link, bild, links, bezirk_nummer, bezirk_region, bezirk_name, neben_bas
@@ -94,12 +90,11 @@ insert into radlvorrangnetz_masterliste_defekt ( cartodb_id, the_geom, munichway
   , rvm.kategorie_id, rvm.status_id, rvm.rsv_boolean, rvm.Status_Netzplanung, rvm.LHM_Hauptroute_2020
 FROM radlvorrangnetz_masterliste rvm
 -- WHERE rvm.cartodb_id not in (select cartodb_id from radlvorrangnetz_masterliste_defekt)
-------------------------------
 
 update radlvorrangnetz_masterliste_defekt set strassenansicht_klick_mich=rvm.strassenansicht_klick_mich , name=rvm.name, strecke=rvm.strecke, MW_RV_Strecke=rvm.MW_RV_Strecke, ist_situation=rvm.ist_situation, happy_bike_level=rvm.happy_bike_level, soll_massnahmen=rvm.soll_massnahmen, massnahmen_kategorie_link=rvm.massnahmen_kategorie_link, beschreibung=rvm.beschreibung, munichways_id=rvm.munichways_id , status_umsetzung=rvm.status_umsetzung, bezirk_link=rvm.bezirk_link, links=rvm.links , netztyp=rvm.netztyp, plan_netztyp_id=rvm.plan_netztyp_id, farbe=rvm.farbe, rsv_strecke=rvm.rsv_strecke, alternative=rvm.alternative, viel_Kfz=rvm.viel_Kfz , bild=rvm.bild, mapillary_link=rvm.mapillary_link, Mapillary_Img_ID=rvm.Mapillary_Img_ID , bezirk_region=rvm.bezirk_region, bezirk_nummer=rvm.bezirk_nummer, bezirk_name=rvm.bezirk_name , massnahmen_kategorie=rvm.massnahmen_kategorie, Prio_Gesamt=rvm.Prio_Gesamt, Neuralgischer_Punkt=rvm.Neuralgischer_Punkt , kategorie_id=rvm.kategorie_id, status_id=rvm.status_id, netztyp_id=rvm.netztyp_id, rsv_boolean=rvm.rsv_boolean, Status_Netzplanung=rvm.Status_Netzplanung, LHM_Hauptroute_2020=rvm.LHM_Hauptroute_2020
 FROM radlvorrangnetz_masterliste rvm
 WHERE radlvorrangnetz_masterliste_defekt.cartodbid_in_liste = rvm.cartodbid_in_liste
-
+```
 
 ## 2021-01-10 Migration the_geom von alt gesamtnetz nach neu radlvorrangnetz 
 ### Migration 1: einmalig neue Strecken von alt nach neu vor update übernehmen (dataset in alt als geojson exportieren und in neu hochladen)
