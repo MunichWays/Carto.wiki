@@ -6,10 +6,20 @@ https://www.postgresql.org/docs/10/dml-insert.html
 ## Beispiele select
 
 `SELECT * FROM radlvorrangnetz`
-`SELECT * FROM gesamtnetz`
 
 ## einfache Abfrage
-`select netztyp_id, count(*) from geamtnetz group by netztyp_id order by netztyp_id`
+zählt und gruppiert je netztyp
+`select netztyp, count(*) from radlvorrangnetz_masterliste group by netztyp order by netztyp`
+
+erweitert um happy_bike_level und eingeschränkt auf Stadt München:
+
+```SQL
+select netztyp, happy_bike_level, count(*) 
+from radlvorrangnetz_masterliste 
+where bezirk_region like 'LHM%'
+group by netztyp, happy_bike_level
+order by netztyp, happy_bike_level
+```
 
 ### 2021-04-05 update radlvorrangnetz_visualisieren für zwischendurch
 
