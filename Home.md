@@ -20,6 +20,6 @@ Unser Datenschatz wird von immer mehr Anwendungen verwendet. Wir stellen unsere 
 
 # Für Dataset Analysten / Datenverwaltung
 * Daten aus der Masterliste synchronisieren und exportieren: [[Datasets-Update-Anleitung|Datasets-Update-Anleitung]]
-* [[SQL-Beispiele|SQL-Beispiele]]
+* [[SQL-Beispiele|Datasets-SQL-Beispiele]]
 
 
