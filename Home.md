@@ -19,7 +19,8 @@ Unser Datenschatz wird von immer mehr Anwendungen verwendet. Wir stellen unsere 
 * How-To / Tipps und Tricks:  [[Pop-Up Reihenfolge|Pop-Up-Reihenfolge]], [[Farben|Farben]]
 
 # Für Dataset Analysten / Datenverwaltung
-* Daten aus der Masterliste synchronisieren und exportieren: [[Datasets-Update-Anleitung|Datasets-Update-Anleitung]]
+* Daten aus der Masterliste synchronisieren und exportieren.
+* [[Datasets-Update-Anleitung|Datasets-Update-Anleitung]]
 * [[SQL-Beispiele|Datasets-SQL-Beispiele]]
 
 
