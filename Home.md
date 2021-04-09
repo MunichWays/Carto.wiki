@@ -12,9 +12,6 @@ Unser Datenschatz wird von immer mehr Anwendungen verwendet. Wir stellen unsere 
 * geojson Format FTP: https://www.munichways.com/munways/lhm, https://www.munichways.com/munways/2/App/
 * How-To / Tipps und Tricks: [[Feldbeschreibung-dataset|Feldbeschreibung-dataset]]  
 
-* Unsere öffentlichen Karten und Datasets: https://munichways.carto.com/maps
-* Allgemeine Erläuterungen auf unserer Homepage: https://www.munichways.com/unsere-karten/
-
 # Für "Builder" / Karten editieren
 * Login: https://carto.com/login
 * Was ist Carto? https://carto.com
