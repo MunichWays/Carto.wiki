@@ -18,8 +18,8 @@ Unser Datenschatz wird von immer mehr Anwendungen verwendet. Wir stellen unsere 
 * Carto documentation ("getting started"): https://carto.com/help/getting-started/how-carto-works/
 * How-To / Tipps und Tricks:  [[Pop-Up Reihenfolge|Pop-Up-Reihenfolge]], [[Farben|Farben]]
 
-# Für Dataset manager / Datenverwaltung
-* Unsere Daten aus der Masterliste syncronisieren und Daten für andere Anwendungen bereitstellen[[Anleitung-Carto-Update-2021|Anleitung-Carto-Update-2021]]
+# Für Dataset Analysten / Datenverwaltung
+* Unsere Daten aus der Masterliste synchronisieren und Daten für andere Anwendungen bereitstellen[[Anleitung-Carto-Update-2021|Anleitung-Carto-Update-2021]]
 * [[SQL-Beispiele|SQL-Beispiele]]
 
 
