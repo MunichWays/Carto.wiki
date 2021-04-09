@@ -1,6 +1,6 @@
 # Orientieren
-* Sucht euch auf der Karte markante Orientierungspunkte, wie den Nympfenburgpark, Den Altstadt-Radlring oder den Mittleren-Ring.
-* mit + und - unten links könnt ihr den Kartenausschnitt vergrößern oder verkleinen.
+* Sucht euch auf der Karte markante Orientierungspunkte, wie den Schlosspark Nymphenburg, den Altstadt-Radlring oder den Mittleren-Ring.
+* mit + und - unten links könnt ihr den Kartenausschnitt vergrößern oder verkleinern.
 
 # Details zu Strecken ansehen
 * mit der Maus langsam über eine Strecke fahren bis das Handsymbol erscheint und klicken.
