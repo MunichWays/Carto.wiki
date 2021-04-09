@@ -1,4 +1,4 @@
-Welcome to the Carto wiki!
+Willkommen in unserem Carto wiki!
 
 # Für Nutzer
 
