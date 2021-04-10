@@ -56,6 +56,9 @@ where radlvorrangnetz_visualisieren.cartodb_id=rvm.cartodbid_in_liste
 ;
 ```
 
+### 2021-04-10 RadlVorrang-Karte "To-Go"
+update stadtbezirke_to_go set farbstufe=0 where bezirk_nummer <>'BA25' 
+
 ### 2021-03-25 identische Kopie von radlvorrangnetz_masterliste
 ### 2021-03-22 Problem masterliste Syncronisierung verloren, umbenannt und manuell updaten
 
