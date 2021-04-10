@@ -495,7 +495,7 @@ the_geom = rv.the_geom
 , last_updated = NOW()
 , alternative = rv.alternative
 , mapillary_link = rv.mapillary_link
-FROM radlvorrangnetz_masterliste_V03 rv
+FROM radlvorrangnetz_masterliste_V04 rv
 WHERE gesamtnetz.cartodb_id = rv.cartodb_id
 ```
  
