@@ -431,12 +431,21 @@ FROM radlvorrangnetz_masterliste imp
 where radlvorrangnetz.cartodb_id=imp.cartodbid_in_liste
 `
 -------------------------------------
-~~### Insert von neuen Strecken~~
 
-~~- Dataset "gesamtnetz" öffnen und SQL-Ansicht wählen~~
+### 2021 usocialmaps updaten (neu nach alt)
+
+1. New dataset geojsn importieren
+* letzten import löschen: dataset radlvorrangnetz_masterliste_V04
+* new dataset > geojson > browse
+* MunichWays_Dateien_geteilt\Karten-Geodaten\Download: radlvorrangnetz_masterliste_V04
+* importieren
+
+2. Insert von neuen Strecken
+
+* Dataset "gesamtnetz" öffnen und SQL-Ansicht wählen
 
 ```SQL
-~~insert into gesamtnetz (~~
+insert into gesamtnetz (
 the_geom,cartodb_id,name,description,netztyp,munichways_id
 , ist,soll,kategorie,farbe,links,strecke
 , quartal
@@ -453,12 +462,11 @@ rv.the_geom, rv.cartodb_id, rv.name, rv.beschreibung, rv.netztyp, rv.munichways_
 , rv.status_umsetzung, rv.status_id
 , rv.happy_bike_level, rv.rsv_strecke, rv.rsv_boolean
 , now(), rv.alternative, rv.mapillary_link 
-FROM radlvorrangnetz_masterliste_V03 rv
+FROM radlvorrangnetz_masterliste_V04 rv
 where rv.cartodb_id not in (select cartodb_id from gesamtnetz)
 ```
 
-
-~~### Update ausführen~~
+3. Update ausführen
 
 ```SQL
 UPDATE gesamtnetz SET
@@ -490,4 +498,3 @@ the_geom = rv.the_geom
 FROM radlvorrangnetz_masterliste_V03 rv
 WHERE gesamtnetz.cartodb_id = rv.cartodb_id
 ``` 
--------------------------------------------------------
