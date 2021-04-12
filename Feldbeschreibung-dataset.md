@@ -4,7 +4,7 @@
 
 Änderung: ab 21.03.2021 mit Feld **rvm.MW_RV_Strecke**
 
-MW_RV_Strecke ist das neue Feld für hervorzuhebene gute Strecken im ist (IST RadlVorrang MunichWays).
+MW_RV_Strecke ist das neue Feld für hervorzuhebende gute Strecken im ist (IST RadlVorrang MunichWays).
 
 relevante Felder aus radlvorrangnetz_masterliste plus Geom aus radlvorrangnetz
 
