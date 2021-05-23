@@ -44,7 +44,7 @@ SELECT * FROM radlvorrangnetz where the_geom is null
 
 --> erwartet:  keine Datensätze gefunden 
 
-**1.4 Nach evtl. Korrekturen erneut syncronisieren**
+**1.4 Nach evtl. Korrekturen erneut synchronisieren**
 
 Masterliste synchronisieren (unscheinbarer Link in blau "sync now") 
 
@@ -63,7 +63,7 @@ where radlvorrangnetz.cartodb_id=rvm.cartodbid_in_liste
 ```
 Die SQL-Anweisung kopieren und einfügen. Dann auf "APPLY" unten rechts klicken. Es erscheint keine positiv Bestätigung. Wenn unten links kein Fehler angezeigt wird, wurde der SQl-Befehl ausgeführt.
 
-**2b Update dataset radlvorrangnetz_visualisieren**
+**2b Update dataset radlvorrangnetz visualisieren**
 
 Für einfachere Visualisierungen in Carto wird dieser Layer in vielen Karten verwendet. Er enthält genau die Felder, die für die Layer und deren Pop-Ups in dieser Reihenfolge benötigt werden.
 
@@ -135,7 +135,7 @@ order by rv.cartodb_id desc
   * Lokal exportierte Dateien auswählen (Dateigröße prüfen, sollte ähnlich groß sein)
   * Alle GEO-JSON-Dateien übertragen (bestehende überschreiben)
 
-Diese Dateien werden werden von der MunichWays App und von GOAT automatisch geladen und angezeigt.
+Diese Dateien werden werden von der MunichWays App und von GOAT automatisch geladen und angezeigt. Hinweis: Es kann einige Minuten dauern, bis die Anzeige in der App aktualisiert ist.
 * Ablage Web: https://www.munichways.com/munways/2/App/
 * App:
   * [Google/Android](https://play.google.com/store/apps/details?id=com.munichways.app)
