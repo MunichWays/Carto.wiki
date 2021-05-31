@@ -13,7 +13,7 @@
 
 SQL-Anweisung:
 ```SQL
-select select rv.cartodb_id, rv.name, rv.farbe from radlvorrangnetz rv 
+select rv.cartodb_id, rv.name, rv.farbe from radlvorrangnetz rv 
 where rv.cartodb_id not in (select cartodbid_in_liste  from radlvorrangnetz_masterliste where cartodbid_in_liste >0)
 order by rv.cartodb_id
 ```
