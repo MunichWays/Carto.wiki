@@ -51,6 +51,10 @@ update radlvorrangnetz_visualisieren set
   , viel_kfz=rvm.viel_kfz
   , netztyp_id=rvm.netztyp_id
   , status_id=rvm.status_id
+  , Status_2019=rvm.Status_2019
+  , Status_2020=rvm.Status_2020
+  , Status_2021=rvm.Status_2021
+  , Status_2022=rvm.Status_2022
 FROM radlvorrangnetz_masterliste rvm
 where radlvorrangnetz_visualisieren.cartodb_id=rvm.cartodbid_in_liste
 ;
