@@ -71,7 +71,8 @@ Für einfachere Visualisierungen in Carto wird dieser Layer in vielen Karten ver
 
 1. Alle Datensätze in radlvorrangnetz_visualisieren löschen!
 
-```truncate radlvorrangnetz_visualisieren;```
+```SQL
+**truncate radlvorrangnetz_visualisieren**;```
 
 2. Alle Datensätze in radlvorrangnetz_visualisieren einfügen
 ```SQL
