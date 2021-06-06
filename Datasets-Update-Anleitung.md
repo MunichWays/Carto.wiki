@@ -71,11 +71,12 @@ Für einfachere Visualisierungen in Carto wird dieser Layer in vielen Karten ver
 
 1. Alle Datensätze in radlvorrangnetz_visualisieren löschen!
 
-```SQL
-**truncate radlvorrangnetz_visualisieren**;```
+```a) SQL:
+truncate radlvorrangnetz_visualisieren;
+```
 
 2. Alle Datensätze in radlvorrangnetz_visualisieren einfügen
-```SQL
+```b) SQL:
 insert into radlvorrangnetz_visualisieren ( 
   cartodb_id, the_geom, strassenansicht_klick_mich, name, strecke, ist_situation, happy_bike_level, soll_massnahmen, massnahmen_kategorie_link
   , beschreibung, munichways_id, status_umsetzung, bezirk_link, neuralgischer_punkt, links
