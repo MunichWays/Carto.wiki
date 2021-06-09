@@ -169,24 +169,78 @@ Zusätzlich die Datei "**radlvorrangnetz_masterliste_V04.geojson**" in unserem D
 
 ```BASH
 #!/bin/bash
-echo "---------------------------Übertragen auf FTP-Server"
-curl --user $MW_FTP_USER:$MW_FTP_PASSWORD --upload-file radlvorrangnetz_masterliste_V04.geojson ftp://wp1023962.server-he.de
+#!/bin/bash
+export MW_NC_USER=<xxx>
+export MW_FTP_PASSWORD=<xxx>
+export DB_USER=<xxx>
+export DB_PASSWORD=<xxx>
+echo "---------------------------Übertragen auf nextcloud"
+curl --upload-file radlvorrangnetz_masterliste_V04.geojson -u 'nc-mhaelsig:198mhcsd!nc' https://nc.haelsig.net/remote.php/dav/files/nc-mhaelsig/GIS-Daten/$(date '+%d-%b-%Y')_radlvorrangnetz_masterliste_V04.geojson
 echo "---------------------------Konvertieren MultiLineString nach LineString"
 qgis_process run qgis:convertgeometrytype --INPUT=radlvorrangnetz_masterliste_V04.geojson --TYPE=2 --OUTPUT=radlvorrangnetz_masterliste_V04.korr.geojson
 echo "---------------------------Übertragung zur Datenbank"
 ogr2ogr -progress -overwrite -nln "Gesamtnetz_V4" -lco FID=cartodb_id -lco GEOMETRY_NAME=geom -lco SCHEMA=public -lco LAUNDER=NO -nlt LINESTRING -f "PostgreSQL" PG:"host=radwegplanung-muenchen.de port=5432 user=$DB_USER dbname=qgis_mw password=$DB_PASSWORD" radlvorrangnetz_masterliste_V04.korr.geojson
 echo "---------------------------Abschluss Übertragung zur Datenbank"
-echo "---------------------------Selektiere netztyp 1 (RadlVorrang Strecken)"
-ogr2ogr -where "netztyp='1_RadlVorrang-Strecke'" -f "GeoJSON" RVN_netztyp_1.geojson radlvorrangnetz_masterliste_V04.korr.geojson
-echo "---------------------------Selektiere netztyp 2 (RadlVorrangnetz)"
-ogr2ogr -where "netztyp='2_RadlVorrang-Netz'" -f "GeoJSON" RVN_netztyp_2.geojson radlvorrangnetz_masterliste_V04.korr.geojson
-echo "---------------------------Erzeuge Puffer für netztyp 1 (RadlVorrang Strecken)"
-qgis_process run qgis:buffer --INPUT=RVN_netztyp_1.geojson --DISTANCE=0.0025 --SEGMENTS=5 --END_CAP_STYLE=0 --JOIN_STYLE=0 --MITER_LIMIT=2 --DISSOLVE=0 --OUTPUT=RVN_Puffer_netztyp_1.geojson 
-echo "---------------------------Erzeuge Puffer für netztyp 2 (RadlVorrangNetz)"
-qgis_process run qgis:buffer --INPUT=RVN_netztyp_2.geojson --DISTANCE=0.0025 --SEGMENTS=5 --END_CAP_STYLE=0 --JOIN_STYLE=0 --MITER_LIMIT=2 --DISSOLVE=0 --OUTPUT=RVN_Puffer_netztyp_2.geojson
-echo "---------------------------Übertrage Puffer zur Datenbank"
-ogr2ogr -progress -overwrite -nln RV_Strecken_Abdeckung_200m -lco FID=cartodb_id -lco GEOMETRY_NAME=geom -lco SCHEMA=public -lco LAUNDER=NO -nlt MultiPolygon -f PostgreSQL PG:"host=radwegplanung-muenchen.de port=5432 user=$DB_USER dbname=qgis_mw password=$DB_PASSWORD" RVN_Puffer_netztyp_1.geojson
-ogr2ogr -progress -overwrite -nln RV_Netz_Abdeckung_200m -lco FID=cartodb_id -lco GEOMETRY_NAME=geom -lco SCHEMA=public -lco LAUNDER=NO -nlt MultiPolygon -f PostgreSQL PG:"host=radwegplanung-muenchen.de port=5432 user=$DB_USER dbname=qgis_mw password=$DB_PASSWORD" RVN_Puffer_netztyp_2.geojson
+
+echo "---------------------------Selektiere Radlvorrangnetz (netztyp 1)"
+ogr2ogr -where "netztyp='1_RadlVorrang-Strecke'" -f "GeoJSON" RVN_Netztyp1_korrigiert.geojson radlvorrangnetz_masterliste_V04.korr.geojson
+echo "---------------------------Reduziere auf Stadtgebiet München"
+qgis_process run native:clip --INPUT=RVN_Netztyp1_korrigiert.geojson --OVERLAY=/home/mhaelsig/QGIS/München/Zentren/Stadtgrenze_Polygon.geojson --OUTPUT=RVN_Netztyp1_clipped.geojson
+echo "---------------------------Erzeuge Puffer für Radvorrangnetz"
+qgis_process run qgis:buffer --INPUT=RVN_Netztyp1_clipped.geojson --DISTANCE=0.0025 --SEGMENTS=5 --END_CAP_STYLE=0 --JOIN_STYLE=0 --MITER_LIMIT=2 --DISSOLVE=0 --OUTPUT=RVN_Netztyp1_clipped_Puffer.geojson 
+echo "---------------------------Schneide Baugebiete auf Puffer zu"
+qgis_process run native:clip --INPUT='/home/mhaelsig/QGIS/München/Zentren/Einwohner/Baublöcke_mit_Einwohnerzahl.geojson' --OVERLAY=RVN_Netztyp1_clipped_Puffer.geojson --OUTPUT=RVN_Netztyp1_Abdeckung.geojson
+echo "---------------------------Erzeuge nicht abgedeckte Bereiche"
+qgis_process run native:difference --INPUT='/home/mhaelsig/QGIS/München/Zentren/Einwohner/Baublöcke_mit_Einwohnerzahl.geojson' --OVERLAY=RVN_Netztyp1_clipped_Puffer.geojson --OUTPUT=RVN_Netztyp1_nicht_abgedeckt.geojson
+echo "---------------------------Übertrage Ergebnisse zur Datenbank"
+ogr2ogr -progress -overwrite -nln RVN_Netztyp1_Puffer_200m -lco FID=cartodb_id -lco GEOMETRY_NAME=geom -lco SCHEMA=public -lco LAUNDER=NO -nlt MultiPolygon -f PostgreSQL PG:"host=radwegplanung-muenchen.de port=5432 user=$DB_USER dbname=qgis_mw password=$DB_PASSWORD" RVN_Netztyp1_clipped_Puffer.geojson
+ogr2ogr -progress -overwrite -nln RVN_Netztyp1_Abdeckung -lco FID=cartodb_id -lco GEOMETRY_NAME=geom -lco SCHEMA=public -lco LAUNDER=NO -nlt MultiPolygon -f PostgreSQL PG:"host=radwegplanung-muenchen.de port=5432 user=$DB_USER dbname=qgis_mw password=$DB_PASSWORD" RVN_Netztyp1_Abdeckung.geojson
+ogr2ogr -progress -overwrite -nln RVN_Netztyp1_nicht_abgedeckt -lco FID=cartodb_id -lco GEOMETRY_NAME=geom -lco SCHEMA=public -lco LAUNDER=NO -nlt MultiPolygon -f PostgreSQL PG:"host=radwegplanung-muenchen.de port=5432 user=$DB_USER dbname=qgis_mw password=$DB_PASSWORD" RVN_Netztyp1_nicht_abgedeckt.geojson
+
+echo "---------------------------Selektiere Radlvorrangnetz (netztyp 1 + 2)"
+ogr2ogr -where "netztyp='1_RadlVorrang-Strecke' or netztyp='2_RadlVorrang-Netz'" -f "GeoJSON" RVN_korrigiert.geojson radlvorrangnetz_masterliste_V04.korr.geojson
+echo "---------------------------Reduziere auf Stadtgebiet München"
+qgis_process run native:clip --INPUT=RVN_korrigiert.geojson --OVERLAY=/home/mhaelsig/QGIS/München/Zentren/Stadtgrenze_Polygon.geojson --OUTPUT=RVN_clipped.geojson
+echo "---------------------------Erzeuge Puffer für Radvorrangnetz"
+qgis_process run qgis:buffer --INPUT=RVN_clipped.geojson --DISTANCE=0.0025 --SEGMENTS=5 --END_CAP_STYLE=0 --JOIN_STYLE=0 --MITER_LIMIT=2 --DISSOLVE=0 --OUTPUT=RVN_clipped_Puffer.geojson 
+echo "---------------------------Schneide Baugebiete auf Puffer zu"
+qgis_process run native:clip --INPUT='/home/mhaelsig/QGIS/München/Zentren/Einwohner/Baublöcke_mit_Einwohnerzahl.geojson' --OVERLAY=RVN_clipped_Puffer.geojson --OUTPUT=RVN_Abdeckung.geojson
+echo "---------------------------Erzeuge nicht abgedeckte Bereiche"
+qgis_process run native:difference --INPUT='/home/mhaelsig/QGIS/München/Zentren/Einwohner/Baublöcke_mit_Einwohnerzahl.geojson' --OVERLAY=RVN_clipped_Puffer.geojson --OUTPUT=RVN_nicht_abgedeckt.geojson
+echo "---------------------------Übertrage Ergebnisse zur Datenbank"
+ogr2ogr -progress -overwrite -nln RVN_Puffer_200m -lco FID=cartodb_id -lco GEOMETRY_NAME=geom -lco SCHEMA=public -lco LAUNDER=NO -nlt MultiPolygon -f PostgreSQL PG:"host=radwegplanung-muenchen.de port=5432 user=$DB_USER dbname=qgis_mw password=$DB_PASSWORD" RVN_clipped_Puffer.geojson
+ogr2ogr -progress -overwrite -nln RVN_Abdeckung -lco FID=cartodb_id -lco GEOMETRY_NAME=geom -lco SCHEMA=public -lco LAUNDER=NO -nlt MultiPolygon -f PostgreSQL PG:"host=radwegplanung-muenchen.de port=5432 user=$DB_USER dbname=qgis_mw password=$DB_PASSWORD" RVN_Abdeckung.geojson
+ogr2ogr -progress -overwrite -nln RVN_nicht_abgedeckt -lco FID=cartodb_id -lco GEOMETRY_NAME=geom -lco SCHEMA=public -lco LAUNDER=NO -nlt MultiPolygon -f PostgreSQL PG:"host=radwegplanung-muenchen.de port=5432 user=$DB_USER dbname=qgis_mw password=$DB_PASSWORD" RVN_nicht_abgedeckt.geojson
+
+echo "---------------------------Selektiere Status AG Netzplanung beschlossen"
+ogr2ogr -where "status_netzplanung='Aufnahme'" -f "GeoJSON" Netzplanung_Aufnahme.geojson radlvorrangnetz_masterliste_V04.korr.geojson
+echo "---------------------------Reduziere auf Stadtgebiet München"
+qgis_process run native:clip --INPUT=Netzplanung_Aufnahme.geojson --OVERLAY=/home/mhaelsig/QGIS/München/Zentren/Stadtgrenze_Polygon.geojson --OUTPUT=Netzplanung_Aufnahme_clipped.geojson
+echo "---------------------------Erzeuge Puffer für Netzplanung Aufnahme"
+qgis_process run qgis:buffer --INPUT=Netzplanung_Aufnahme_clipped.geojson --DISTANCE=0.0025 --SEGMENTS=5 --END_CAP_STYLE=0 --JOIN_STYLE=0 --MITER_LIMIT=2 --DISSOLVE=0 --OUTPUT=Netzplanung_Aufnahme_clipped_Puffer_200m.geojson 
+echo "---------------------------Schneide Baugebiete auf Puffer zu"
+qgis_process run native:clip --INPUT='/home/mhaelsig/QGIS/München/Zentren/Einwohner/Baublöcke_mit_Einwohnerzahl.geojson' --OVERLAY=Netzplanung_Aufnahme_clipped_Puffer_200m.geojson --OUTPUT=Netzplanung_Aufnahme_Abdeckung.geojson
+echo "---------------------------Erzeuge nicht abgedeckte Bereiche"
+qgis_process run native:difference --INPUT='/home/mhaelsig/QGIS/München/Zentren/Einwohner/Baublöcke_mit_Einwohnerzahl.geojson' --OVERLAY=Netzplanung_Aufnahme_clipped_Puffer_200m.geojson --OUTPUT=Netzplanung_Aufnahme_nicht_abgedeckt.geojson
+echo "---------------------------Übertrage Ergebnisse zur Datenbank"
+ogr2ogr -progress -overwrite -nln Netzplanung_Aufnahme_clipped_Puffer_200m -lco FID=cartodb_id -lco GEOMETRY_NAME=geom -lco SCHEMA=public -lco LAUNDER=NO -nlt MultiPolygon -f PostgreSQL PG:"host=radwegplanung-muenchen.de port=5432 user=$DB_USER dbname=rad_muenchen password=$DB_PASSWORD" Netzplanung_Aufnahme_clipped_Puffer_200m.geojson
+ogr2ogr -progress -overwrite -nln Netzplanung_Aufnahme_Abdeckung -lco FID=cartodb_id -lco GEOMETRY_NAME=geom -lco SCHEMA=public -lco LAUNDER=NO -nlt MultiPolygon -f PostgreSQL PG:"host=radwegplanung-muenchen.de port=5432 user=$DB_USER dbname=rad_muenchen password=$DB_PASSWORD" Netzplanung_Aufnahme_Abdeckung.geojson
+ogr2ogr -progress -overwrite -nln Netzplanung_Aufnahme_nicht_abgedeckt -lco FID=cartodb_id -lco GEOMETRY_NAME=geom -lco SCHEMA=public -lco LAUNDER=NO -nlt MultiPolygon -f PostgreSQL PG:"host=radwegplanung-muenchen.de port=5432 user=$DB_USER dbname=rad_muenchen password=$DB_PASSWORD" Netzplanung_Aufnahme_nicht_abgedeckt.geojson
+
+echo "---------------------------Selektiere Status AG Netzplanung beschlossen und offen"
+ogr2ogr -where "status_netzplanung='Aufnahme' or status_netzplanung='offen' or status_netzplanung='offener Punkt'" -f "GeoJSON" Netzplanung_mit_offen.geojson radlvorrangnetz_masterliste_V04.korr.geojson
+echo "---------------------------Reduziere auf Stadtgebiet München"
+qgis_process run native:clip --INPUT=Netzplanung_mit_offen.geojson --OVERLAY=/home/mhaelsig/QGIS/München/Zentren/Stadtgrenze_Polygon.geojson --OUTPUT=Netzplanung_mit_offen_clipped.geojson
+echo "---------------------------Erzeuge Puffer für Netzplanung beschlossen und offen"
+qgis_process run qgis:buffer --INPUT=Netzplanung_mit_offen_clipped.geojson --DISTANCE=0.0025 --SEGMENTS=5 --END_CAP_STYLE=0 --JOIN_STYLE=0 --MITER_LIMIT=2 --DISSOLVE=0 --OUTPUT=Netzplanung_mit_offen_clipped_Puffer_200m.geojson 
+echo "---------------------------Schneide Baugebiete auf Puffer zu"
+qgis_process run native:clip --INPUT='/home/mhaelsig/QGIS/München/Zentren/Einwohner/Baublöcke_mit_Einwohnerzahl.geojson' --OVERLAY=Netzplanung_mit_offen_clipped_Puffer_200m.geojson --OUTPUT=Netzplanung_mit_offen_Abdeckung.geojson
+echo "---------------------------Erzeuge nicht abgedeckte Bereiche"
+qgis_process run native:difference --INPUT='/home/mhaelsig/QGIS/München/Zentren/Einwohner/Baublöcke_mit_Einwohnerzahl.geojson' --OVERLAY=Netzplanung_mit_offen_clipped_Puffer_200m.geojson --OUTPUT=Netzplanung_mit_offen_nicht_abgedeckt.geojson
+echo "---------------------------Übertrage Ergebnisse zur Datenbank"
+ogr2ogr -progress -overwrite -nln Netzplanung_mit_offen_clipped_Puffer_200m -lco FID=cartodb_id -lco GEOMETRY_NAME=geom -lco SCHEMA=public -lco LAUNDER=NO -nlt MultiPolygon -f PostgreSQL PG:"host=radwegplanung-muenchen.de port=5432 user=$DB_USER dbname=rad_muenchen password=$DB_PASSWORD" Netzplanung_mit_offen_clipped_Puffer_200m.geojson
+ogr2ogr -progress -overwrite -nln Netzplanung_mit_offen_Abdeckung -lco FID=cartodb_id -lco GEOMETRY_NAME=geom -lco SCHEMA=public -lco LAUNDER=NO -nlt MultiPolygon -f PostgreSQL PG:"host=radwegplanung-muenchen.de port=5432 user=$DB_USER dbname=rad_muenchen password=$DB_PASSWORD" Netzplanung_mit_offen_Abdeckung.geojson
+ogr2ogr -progress -overwrite -nln Netzplanung_mit_offen_nicht_abgedeckt -lco FID=cartodb_id -lco GEOMETRY_NAME=geom -lco SCHEMA=public -lco LAUNDER=NO -nlt MultiPolygon -f PostgreSQL PG:"host=radwegplanung-muenchen.de port=5432 user=$DB_USER dbname=rad_muenchen password=$DB_PASSWORD" Netzplanung_mit_offen_nicht_abgedeckt.geojson
 echo "---------------------------Abschluss Konvertierung und Übertragung"
 ```
 
