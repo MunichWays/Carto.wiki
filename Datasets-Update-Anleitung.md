@@ -81,7 +81,7 @@ truncate radlvorrangnetz_visualisieren;
 insert into radlvorrangnetz_visualisieren ( 
   cartodb_id, the_geom, strassenansicht_klick_mich, name, strecke, ist_situation, happy_bike_level, soll_massnahmen, massnahmen_kategorie_link
   , beschreibung, munichways_id, status_umsetzung, bezirk_link, neuralgischer_punkt, links
-  , netztyp, plan_netztyp_id, mw_rv_strecke, rsv_strecke, viel_kfz, netztyp_id, status_id, Status_2019, Status_2020, Status_2021, Status_2022
+  , netztyp, plan_netztyp_id, mw_rv_strecke, rsv_strecke, viel_kfz, netztyp_id, status_id, Status_2019, Status_2020, Status_2021, Status_2022, restriktionen, restriktionen_bike_level
   ) 
 select 
   rv.cartodb_id, rv.the_geom, rvm.strassenansicht_klick_mich, rvm.name, rvm.strecke, rvm.ist_situation, rvm.happy_bike_level, rvm.soll_massnahmen, rvm.massnahmen_kategorie_link
