@@ -55,6 +55,8 @@ update radlvorrangnetz_visualisieren set
   , Status_2020=rvm.Status_2020
   , Status_2021=rvm.Status_2021
   , Status_2022=rvm.Status_2022
+  , restriktionen
+  , restriktionen_bike_level
 FROM radlvorrangnetz_masterliste rvm
 where radlvorrangnetz_visualisieren.cartodb_id=rvm.cartodbid_in_liste
 ;
