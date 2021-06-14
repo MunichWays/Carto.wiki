@@ -136,7 +136,7 @@ order by rv.cartodb_id desc
 
 * Per FTP-Client (FileZilla) am Webspace in hosteurope anmelden. 
   * Verzeichnis auswählen:  /munways/2/App
-  * Lokal exportierte Dateien auswählen (Dateigröße prüfen, sollte ähnlich groß sein)
+  * Die lokal exportierte Dateien, wie oben beschrieben, auswählen (Dateigröße prüfen, sollte ähnlich groß sein)
   * Alle GEO-JSON-Dateien übertragen (bestehende überschreiben)
 
 Diese Dateien werden werden von der MunichWays App und von GOAT automatisch geladen und angezeigt. Hinweis: Es kann einige Minuten dauern, bis die Anzeige in der App aktualisiert ist.
@@ -149,6 +149,7 @@ Diese Dateien werden werden von der MunichWays App und von GOAT automatisch gela
 
 * zusätzlich neueste masterliste in LHM Ordner hochladen
 * Ablage Web: https://www.munichways.com/munways/lhm (ftp client: /www/munways/lhm)
+* nur die aktuelle Masterliste: "radlvorrangnetz_masterliste_V....geojson"
 
 ### Im Download-Verzeichnis ablegen
 
