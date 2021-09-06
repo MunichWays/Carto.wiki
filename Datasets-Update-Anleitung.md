@@ -140,7 +140,7 @@ order by rv.cartodb_id desc
   * Alle GEO-JSON-Dateien übertragen (bestehende überschreiben)
 
 Diese Dateien werden werden von der MunichWays App und von GOAT automatisch geladen und angezeigt. Hinweis: Es kann einige Minuten dauern, bis die Anzeige in der App aktualisiert ist.
-* Ablage Web: https://www.munichways.com/munways/2/App/
+* Ablage Web: https://www.munichways.de/munways/2/App/
 * App:
   * [Google/Android](https://play.google.com/store/apps/details?id=com.munichways.app)
   * [iPhone/iOS](https://apps.apple.com/us/app/munichways/id1534934984?ign-itsct=apps_box&ign-itscg=30200)
@@ -148,7 +148,7 @@ Diese Dateien werden werden von der MunichWays App und von GOAT automatisch gela
   * Klicke unten auf Layer und wähle „Street Level Quality“ – „Radwegequalität (MunichWays)“
 
 * zusätzlich neueste masterliste in LHM Ordner hochladen
-* Ablage Web: https://www.munichways.com/munways/lhm (ftp client: /www/munways/lhm)
+* Ablage Web: https://www.munichways.de/munways/lhm (ftp client: /www/munways/lhm)
 * nur die aktuelle Masterliste: "radlvorrangnetz_masterliste_V....geojson"
 
 ### Im Download-Verzeichnis ablegen
