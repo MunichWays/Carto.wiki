@@ -24,10 +24,12 @@ In Mapbox:
 
 In Carto
 * back in CARTO, paste the Share URL you copied in the previous step into the text box, then click on ADD BASEMAP
+
 URL zum einbinden: https://api.mapbox.com/styles/v1/thomas-munichways/cknbksjaz0rgc17r1kpgjv8s4/tiles/256/{z}/{x}/{y}@2x?access_token=pk.eyJ1IjoidGhvbWFzLW11bmljaHdheXMiLCJhIjoiY2tuYmtiZnk4MHlpaTJ3bXVyc3ZtNXAxdSJ9.Vc0GH9oO2E2CXGQ1pbEc_A
 
 ## QGis
 Unterschied zu Carto ist "/wmts?" in der Mitte der url
+
 URL zum einbinden: https://api.mapbox.com/styles/v1/thomas-munichways/cknbksjaz0rgc17r1kpgjv8s4/wmts?access_token=pk.eyJ1IjoidGhvbWFzLW11bmljaHdheXMiLCJhIjoiY2tuYmtiZnk4MHlpaTJ3bXVyc3ZtNXAxdSJ9.Vc0GH9oO2E2CXGQ1pbEc_A
 
 Achtung: In öffenlichen Onlinekarten besteht die Gefahr, dass Gebühren von Mapbox erhoben werden, wenn bestimmte Obergerenzen von Aufrufen überschritten werden.
