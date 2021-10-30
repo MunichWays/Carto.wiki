@@ -3,7 +3,7 @@
 
 - in Mapbox anmelden
 - Karte auswählen
-- auf **Share**oben rechts klicken
+- auf **Share** oben rechts klicken
 - Reiter **Third Party**
 - QGis oder Carto auswählen
 - URL kopieren und in Carto als Baselayer verwenden 
