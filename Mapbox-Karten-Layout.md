@@ -18,3 +18,6 @@ Achtung: In öffenlichen Onlinekarten besteht die Gefahr, dass Gebühren von Map
 ## Carto
 Anleitung zum einbinden:
 https://docs.mapbox.com/help/tutorials/carto/
+
+*click the  Share your style icon
+* scroll down to the Developer resources tab
