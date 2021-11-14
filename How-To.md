@@ -1,4 +1,4 @@
-# How to find a Line
+# How to find a Line on the map
 - select the dataset entry in the SQL screen
 e.g. select * from radlvorrangnetz where cartodb_id=3598
 - export to geojson
