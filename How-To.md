@@ -1,4 +1,5 @@
 # How to find a Line on the map
+Imagine you can not locate a line on your map, e.g. you created a very short line or even 1 dot by mistake.
 - select the dataset entry in the SQL screen
 e.g. select * from radlvorrangnetz where cartodb_id=3598
 - export to geojson
