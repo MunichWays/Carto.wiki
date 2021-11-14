@@ -9,4 +9,4 @@ e.g. "Spielwiese zum testen" (Sandbox map)
 choose new dataset from geojson and browse to the exported geojson file
 - edit the Style, choose a big line and activate the Label
 
-Now you should see the lost Line even if it is jus 1 dot. 
+Now you should see the lost line, even if it is just 1 dot. 
