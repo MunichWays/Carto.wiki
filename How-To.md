@@ -1,0 +1,11 @@
+# How to find a Line
+- select the dataset entry in the SQL screen
+e.g. select * from radlvorrangnetz where cartodb_id=3598
+- export to geojson
+- go to a map
+e.g. "Spielwiese zum testen" (Sandbox map)
+- add new Layer
+choose new dataset from geojson and browse to the exported geojson file
+- edit the Style, choose a big line and activate the Label
+
+Now you should see the lost Line even if it is jus 1 dot. 
