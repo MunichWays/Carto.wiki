@@ -10,7 +10,7 @@
 * [Bezirk-Link](https://www.munichways.com/bezirksausschuesse/)
 * Links: Links zu Streckenbeschreibungen oder Stadtratsbeschlüssen im RIS, Beispiel [Prielmayerstraße](https://docs.google.com/document/d/1WC5XQyQKyIcBURSQHG1WUq8f3ULygu0b_iFtx4DM1e0/edit#heading=h.r2cdnmrkw6)  
 
-# Teile ein- und ausblenden
+# Ebenen ein- und ausblenden
 * Die Häckchen oben links aktivieren/deaktivieren, um Kartenbereiche (Layer) ein- oder auszublenden. Zum Beispiel die "Stadtbezirke" oder "Alle Strecken"
 
 # Suchen
