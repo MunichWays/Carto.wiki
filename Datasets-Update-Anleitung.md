@@ -94,7 +94,7 @@ order by rv.cartodb_id desc
 ;
 ```
 
-## 3. GEO-JSON-Dateien für die App und für GOAT exportieren und auf Webserver ablegen
+## 3. GEO-JSON-Dateien für die App und für GOAT exportieren
 * Dataset radlvorrangnetz öffnen und unten mit dem Schalter von “METADATA” auf “SQL” wechseln.
 
 ### 3a: Datei **V04** (Hauptdatei)
@@ -108,7 +108,7 @@ order by rv.cartodb_id desc
 
 * exportieren als GEO-JSON-Datei und lokal speichern als "**radlvorrangnetz_masterliste_V04.geojson**" (V04 ab 21.03.2021)
 
-~~### 3b: Optional Kopien für ältere App-Versionen~~
+~~### Optional Kopien für ältere App-Versionen~~
 
 ~~Masterliste für App-Version 0.0.8 zusätzlich als V03 kopieren und für App 0.0.7 als gesamtnetz_V02. (reicht ab und zu bis V1 raus ist)~~
 
@@ -120,7 +120,7 @@ order by rv.cartodb_id desc
 
 
 
-### 3c: App-Datei (V04 abgespeckt)
+### 3b: App-Datei (V04 abgespeckt)
 Nur die relevanten Felder für die App aus radlvorrangnetz_masterliste plus Geom aus radlvorrangnetz
 
 ```SQL
@@ -130,14 +130,16 @@ where rv.cartodb_id=rvm.cartodbid_in_liste and rvm.farbe <> 'grau'
 order by rv.cartodb_id desc
 ``` 
 
-* exportieren als GEO-JSON-Datei und lokal speichern als "**radlvorrangnetz_app_V04.geojson**" (V04 ab 21.03.2021 bereit, verwendet mit App-Version 0.0.9 ab to do .2021)
+* exportieren als GEO-JSON-Datei und lokal speichern als "**radlvorrangnetz_app_V04.geojson**" (V04 ab 21.03.2021 bereit, verwendet ab App-Version 0.0.9)
 
-### Upload auf Webserver
+## 4. Upload auf Webserver und Download-Verzeichnis im Google-Drive
+
+### 4a: FTP-Upload
 
 * Per FTP-Client (FileZilla) am Webspace in hosteurope anmelden. 
   * Verzeichnis auswählen:  /munways/2/App
-  * Die lokal exportierte Dateien, wie oben beschrieben, auswählen (Dateigröße prüfen, sollte ähnlich groß sein)
-  * Alle GEO-JSON-Dateien übertragen (bestehende überschreiben)
+  * Die beiden lokal exportierten Dateien, "**radlvorrangnetz_masterliste_V04.geojson**" und "**radlvorrangnetz_app_V04.geojson**", auswählen (Dateigröße prüfen, sollte ähnlich groß sein)
+  * GEO-JSON-Dateien übertragen (bestehende überschreiben)
 
 Diese Dateien werden werden von der MunichWays App und von GOAT automatisch geladen und angezeigt. Hinweis: Es kann einige Minuten dauern, bis die Anzeige in der App aktualisiert ist.
 * Ablage Web: https://www.munichways.de/munways/2/App/
@@ -147,26 +149,26 @@ Diese Dateien werden werden von der MunichWays App und von GOAT automatisch gela
 * GOAT: Zur Karte: https://muenchen.open-accessibility.org/
   * Klicke unten auf Layer und wähle „Street Level Quality“ – „Radwegequalität (MunichWays)“
 
-* zusätzlich neueste masterliste in LHM Ordner hochladen
-* Ablage Web: https://www.munichways.de/munways/lhm (ftp client: /www/munways/lhm)
-* nur die aktuelle Masterliste: "radlvorrangnetz_masterliste_V....geojson"
+~~* zusätzlich neueste masterliste in LHM Ordner hochladen~~
+~~* Ablage Web: https://www.munichways.de/munways/lhm (ftp client: /www/munways/lhm)~~
+~~* nur die aktuelle Masterliste: "radlvorrangnetz_masterliste_V....geojson"~~
 
-### Im Download-Verzeichnis ablegen
+### 4b: Im Google-Drive Download-Verzeichnis ablegen
 
-Zusätzlich die Datei "**radlvorrangnetz_masterliste_V04.geojson**" in unserem Download-Verzeichnis ablegen (Google Drive unter "Karten-Geodaten" -> "Download").
+Zusätzlich nur die Datei "**radlvorrangnetz_masterliste_V04.geojson**" in unserem Download-Verzeichnis ablegen (Google Drive unter "Karten-Geodaten" -> "Download").
 
 * Download Ordner Ablage Google-Drive: https://drive.google.com/drive/folders/1u4Q1dyMuB1n0j2_YgQxiK_xfLVC1VYE9?usp=sharing
 
-## 4. PostgreSQL DB auf Rechner mit QGIS-Server updaten
+~~## x. PostgreSQL DB auf Rechner mit QGIS-Server updaten~~
 
- (erfordert lokale QGIS-Installation mit ogr2ogr und qgis_process!) und Datei "**radlvorrangnetz_masterliste_V04.geojson**" auf dem FTP-Server für die Stadtverwaltung zur Verfügung stellen. Dieser Schritt ist manuell notwendig, bis das Script per cron-Job von einem Server aus gestartet werden kann oder QGIS per API angebunden ist.
+~~(erfordert lokale QGIS-Installation mit ogr2ogr und qgis_process!) und Datei "**radlvorrangnetz_masterliste_V04.geojson**" auf dem FTP-Server für die Stadtverwaltung zur Verfügung stellen. Dieser Schritt ist manuell notwendig, bis das Script per cron-Job von einem Server aus gestartet werden kann oder QGIS per API angebunden ist.~~
 
-* Datei "**radlvorrangnetz_masterliste_V04.geojson**" im lokalen Verzeichnis ablegen. In den Umgebungsvariablen
-    - $MW_FTP_USER den FTP-Nutzer für die Stadt eintragen
-    - $MW_FTP_PASSWORD das Passwort dieses FTP-Nutzers eintragen
-    - $DB_USER den DB-Nutzer für die Datenbank auf radwegplanung-muenchen.de eintragen
-    - $DB_PASSWORD das Passwort des DB-Nutzers eintragen.
-* Dort das folgende Skript laufen lassen:
+~~* Datei "**radlvorrangnetz_masterliste_V04.geojson**" im lokalen Verzeichnis ablegen. In den Umgebungsvariablen~~
+    ~~- $MW_FTP_USER den FTP-Nutzer für die Stadt eintragen~~
+    ~~- $MW_FTP_PASSWORD das Passwort dieses FTP-Nutzers eintragen~~
+    ~~- $DB_USER den DB-Nutzer für die Datenbank auf radwegplanung-muenchen.de eintragen~~
+    ~~- $DB_PASSWORD das Passwort des DB-Nutzers eintragen.~~
+~~* Dort das folgende Skript laufen lassen:~~
 
 ```BASH
 #!/bin/bash
@@ -245,7 +247,7 @@ ogr2ogr -progress -overwrite -nln Netzplanung_mit_offen_nicht_abgedeckt -lco FID
 echo "---------------------------Abschluss Konvertierung und Übertragung"
 ```
 
-* Prüfen, ob Import in QGIS geklappt hat (Radwegplanung München (radwegplanung-muenchen.de)
+~~* Prüfen, ob Import in QGIS geklappt hat (Radwegplanung München (radwegplanung-muenchen.de)~~
 
 ## 5. In Slack veröffentlichen
 Im Channel 1-1_karten das erfolgte Update melden. … und feiern!
