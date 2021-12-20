@@ -114,12 +114,6 @@ order by rv.cartodb_id desc
 
 ~~Einzige Änderung von V04 ab 21.03.2021 ist zusätzlich das Feld rvm.MW_RV_Strecke~~
 
-~~Dateiname "**radlvorrangnetz_masterliste_V03.geojson**" wird verwendet mit App-Version 0.0.8~~
-~~* lokal gespeicherte Datei "radlvorrangnetz_masterliste_**V04**.geojson" kopieren und als "radlvorrangnetz_masterliste_**V03**.geojson" speichern.~~
-~~* für ganz alte Versionen (App 0.0.7) V04 kopieren als "**gesamtnetz_V02.geojson**"~~
-
-
-
 ### 3b: App-Datei (V04 abgespeckt)
 Nur die relevanten Felder für die App aus radlvorrangnetz_masterliste plus Geom aus radlvorrangnetz
 
