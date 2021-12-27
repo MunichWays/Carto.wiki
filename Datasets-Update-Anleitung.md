@@ -131,7 +131,7 @@ order by rv.cartodb_id desc
 ### 4a: FTP-Upload
 
 * Per FTP-Client (FileZilla) am Webspace in hosteurope anmelden. 
-  * Verzeichnis auswählen:  /munways/2/App
+  * FTP Webspace Verzeichnis auswählen:  **/munways/2/App**
   * Die beiden lokal exportierten Dateien, "**radlvorrangnetz_masterliste_V04.geojson**" und "**radlvorrangnetz_app_V04.geojson**", auswählen (Dateigröße prüfen, sollte ähnlich groß sein)
   * GEO-JSON-Dateien übertragen (bestehende überschreiben)
 
