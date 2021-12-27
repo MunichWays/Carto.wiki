@@ -136,7 +136,7 @@ order by rv.cartodb_id desc
   * GEO-JSON-Dateien übertragen (bestehende überschreiben)
 
 Diese Dateien werden werden von der MunichWays App und von GOAT automatisch geladen und angezeigt. Hinweis: Es kann einige Minuten dauern, bis die Anzeige in der App aktualisiert ist.
-* Ablage Web: https://www.munichways.de/munways/2/App/
+* Ablage Web: https://www.munichways.de/munways/2/App/ (nur per API, nicht per Browser aufrufbar)
 * App:
   * [Google/Android](https://play.google.com/store/apps/details?id=com.munichways.app)
   * [iPhone/iOS](https://apps.apple.com/us/app/munichways/id1534934984?ign-itsct=apps_box&ign-itscg=30200)
