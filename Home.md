@@ -4,6 +4,9 @@ Willkommen in unserem Carto wiki!
 
 * Unsere öffentlichen Karten und Datasets: https://munichways.carto.com/maps
 * Allgemeine Erläuterungen auf unserer Homepage: https://www.munichways.com/unsere-karten/
+## Mitmachen und Rückmeldung geben
+**Mach mit**
+Das [RadlVorrang-Netz](https://munichways.carto.com/builder/6a281201-8c34-4753-9234-bf0b9c01beb8/embed) ist aus zahllosen Rückmeldungen von Euch, den Müncher Radler*innen entstanden. Die Qualität hängt von den Beiträgen aller Aktiven ab und Du kannst uns gerne Ergänzungen zusenden. Zum Beispiel mit der BA-RadlVorrang-Karte „To-Go“, [per E-Mail](https://www.munichways.de/ueber-uns/kontakt/), mit diesem [Ausfüllbeispiel ](https://drive.google.com/file/d/19q-ZxRhMYLrnG_jMc1sGHWkUZUnATwsM/view)oder komm einfach zu unseren wöchentlichen RadlVotrrang-Treffen vorbei. 
 
 # Für externe Anwendungen
 Unser Datenschatz wird von immer mehr Anwendungen verwendet. Wir stellen unsere Daten frei zugänglich zur Verfügung.
