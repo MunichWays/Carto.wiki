@@ -14,9 +14,9 @@ Corporate Design Entwurf von Wolfgang und Stephan Bartling
 
 ### Happy-Bike-Level
 
-* gemütlich grün: #298a63, CMYK 80/23/70/5 , RGB 41/138/99 (relativ dunkel, damit auch in Parks noch gut sichtbar
-* durchschnittlich gelb: #fbba00, (helles Orange zur besseren Erkennbarkeit)
-* stressig rot: #f44336
+* gemütlich grün: #298a63, CMYK 80/23/70/5 , RGB 41/138/99 (relativ dunkel, damit auch in Parks noch gut sichtbar), alternativ neon leuchtend: #11ff00
+* durchschnittlich gelb: #fbba00, (helles Orange zur besseren Erkennbarkeit), alternativ neon leuchtend: #eeff00
+* stressig rot: #f44336, alternativ blasser: #ff7066
 * sehr stressig schwarz #000000
 * Plan/Lücke grau: #828998, (MunichWays grau ist zu hell: #9c9d9f)
 
