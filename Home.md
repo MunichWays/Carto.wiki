@@ -12,7 +12,7 @@ Das [RadlVorrang-Netz](https://munichways.carto.com/builder/6a281201-8c34-4753-9
 Unser Datenschatz wird von immer mehr Anwendungen verwendet. Wir stellen unsere Daten frei zugänglich zur Verfügung.
 * Carto Dataset: https://munichways.carto.com/datasets
 * geojson Format Download Ordner Ablage Google-Drive: https://drive.google.com/drive/folders/1u4Q1dyMuB1n0j2_YgQxiK_xfLVC1VYE9?usp=sharing: 
-* geojson Format FTP: https://www.munichways.com/munways/lhm, https://www.munichways.com/munways/2/App/
+* geojson Format FTP: https://www.munichways.com/munways/2/App/
 * How-To / Tipps und Tricks: [[Feldbeschreibung-dataset|Feldbeschreibung-dataset]]  
 
 # Für "Builder" / Karten editieren
