@@ -43,7 +43,7 @@ rvm.Sortierung, rvm.cartodbid_in_liste, rvm.MunichWays_ID, rvm.Name, rvm.IST_Sit
 
 **in Matserliste aber nicht in radlvorrangnetz_masterliste_V04.geojson**
 
-rvm.Sortierung, rvm.cartodbid_in_liste, rvm.Neben_BAs, rvm.RSV_Nr, rvm.MW_RV_Nr, rvm.MW_RV_Zusatz, rvm.Kategorie_Gruppe, rvm.Status_Datum, rvm.Wer_trackt, rvm.Realisierung, rvm.Zeit_Horizont, rvm.Umfrage_2019, rvm.Prio_Sicherheit, rvm.Prio_Effizienz, rvm.Prio_Machbarkeit, rvm.Prio_Netz, rvm.interne_Vermerke, rvm.Status_Netzplanung, rvm.LHM_Hauptroute_2020, rvm.Check_Cartodbid
+rvm.Sortierung, rvm.cartodbid_in_liste, rvm.Neben_BAs, rvm.RSV_Nr, rvm.MW_RV_Nr, rvm.MW_RV_Zusatz, rvm.Kategorie_Gruppe, rvm.Status_Datum, rvm.Wer_trackt, rvm.Realisierung, rvm.Zeit_Horizont, rvm.Umfrage_2019, rvm.Prio_Sicherheit, rvm.Prio_Effizienz, rvm.Prio_Machbarkeit, rvm.Prio_Netz, rvm.interne_Vermerke, rvm.Status_Netzplanung, rvm.LHM_Hauptroute_2020**, Restriktionen, Restriktionen_Bike_Level**, rvm.Check_Cartodbid
 
 --------------------------------------
 
