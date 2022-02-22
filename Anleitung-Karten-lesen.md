@@ -1,3 +1,10 @@
+# MunichWays Karten lesen und im nutzen
+
+[https://www.munichways.de/radlvorrangnetz/](https://www.munichways.de/radlvorrangnetz/)
+
+Link zur Karte: [https://t1p.de/radlvorrangnetz](https://t1p.de/radlvorrangnetz)
+[Alle unsere Karten in Carto](https://munichways.carto.com/maps)
+
 # Orientieren
 * Sucht euch auf der Karte markante Orientierungspunkte, wie den Schlosspark Nymphenburg, den Altstadt-Radlring oder den Mittleren-Ring.
 * mit + und - unten links könnt ihr den Kartenausschnitt vergrößern oder verkleinern.
