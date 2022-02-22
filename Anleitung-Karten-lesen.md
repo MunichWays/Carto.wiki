@@ -1,6 +1,6 @@
 # MunichWays Karten lesen und im nutzen
 
-* Zum RadlVorrang-Netz MunichWays: [https://www.munichways.de/radlvorrangnetz/](https://www.munichways.de/radlvorrangnetz/)
+* Zur Homepage RadlVorrang-Netz: [https://www.munichways.de/radlvorrangnetz/](https://www.munichways.de/radlvorrangnetz/)
 * Link zur Karte: [https://t1p.de/radlvorrangnetz](https://t1p.de/radlvorrangnetz)
 * Alle unsere Karten in Carto: [https://munichways.carto.com/maps](https://munichways.carto.com/maps)
 
