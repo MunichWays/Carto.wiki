@@ -21,4 +21,5 @@
 * Die Häckchen oben links aktivieren/deaktivieren, um Kartenbereiche (Layer) ein- oder auszublenden. Zum Beispiel die "Stadtbezirke" oder "Alle Strecken"
 
 # Suchen
-* unten links auf die Lupe klicken, Straßennanme plus "München" eingeben und Eingabetaste drücken.   
+![image](https://user-images.githubusercontent.com/46649582/155081456-bd8e85dc-46d9-4ba5-8c09-47665cc2664e.png)
+* unten links auf die Lupe klicken, Straßennanme plus "München" eingeben und Eingabetaste drücken. 
