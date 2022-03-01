@@ -27,6 +27,12 @@ Corporate Design Entwurf von Wolfgang und Stephan Bartling
 * sehr stressig schwarz #000000
 * Plan/Lücke grau: #828998
 
+### Strecken
+* braun: #a62100, RS - Radschnellverbindung - Überregional
+* violett: #9a4ec0, RV - RadlVorrang-Netz - Radialen zum Altstadt-Radlring
+* pink: #f34bdc, RT - Rad-Tangenten und Ringe
+* hellblau: #6699cc, RB - Rad-Bezirksverbindungen
+
 ### Sonstige Farben
 
 * orange (beschildertes Radnetz LHM): #ff6600
