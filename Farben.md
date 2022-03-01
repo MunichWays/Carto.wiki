@@ -32,6 +32,7 @@ Corporate Design Entwurf von Wolfgang und Stephan Bartling
 * violett: #9a4ec0, RV - RadlVorrang-Netz - Radialen zum Altstadt-Radlring
 * pink: #f34bdc, RT - Rad-Tangenten und Ringe
 * hellblau: #6699cc, RB - Rad-Bezirksverbindungen
+* grau: #828998, offen
 
 ### Sonstige Farben
 
