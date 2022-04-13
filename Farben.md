@@ -20,12 +20,16 @@ Corporate Design Entwurf von Wolfgang und Stephan Bartling
 * sehr stressig schwarz #000000
 * Plan/Lücke grau: #828998, (MunichWays grau ist zu hell: #9c9d9f)
 
-### Plan Stufe 1
+### Plan Phase 1
 * gemütlich  blau: #4d8ecf
 * durchschnittlich hellblau: #6699cc
-* stressig orange-braun: #d7736b
+* stressig f44336 (alternativ orange-braun: #d7736b)
 * sehr stressig schwarz #000000
 * Plan/Lücke grau: #828998
+
+### Plan Phase 2 - Zielkonzeption
+* plan_netztyp_id 0-1 / Hauptrouten bis IR III:  violett: #9a4ec0
+* plan_netztyp_id 0-2 / Netz bis IR IV: pink: #f34bdc
 
 ### Strecken
 * braun: #a62100, RS - Radschnellverbindung - Überregional
