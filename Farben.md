@@ -23,7 +23,7 @@ Corporate Design Entwurf von Wolfgang und Stephan Bartling
 ### Plan Phase 1
 * gemütlich  blau: #4d8ecf
 * durchschnittlich hellblau: #6699cc
-* stressig f44336 (alternativ orange-braun: #d7736b)
+* stressig rot: #f44336 (alternativ orange-braun: #d7736b)
 * sehr stressig schwarz #000000
 * Plan/Lücke grau: #828998
 
