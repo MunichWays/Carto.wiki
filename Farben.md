@@ -23,19 +23,17 @@ Corporate Design Entwurf von Wolfgang und Stephan Bartling
 ### Plan Phase 1
 * gemütlich  blau: #4d8ecf
 * durchschnittlich hellblau: #6699cc
-* stressig rot: #f44336, (alternativ orange-braun: #d7736b)
-* sehr stressig schwarz #000000
-* Plan/Lücke grau: #828998
 
 ### Plan Phase 2 - Zielkonzeption
 * plan_netztyp_id 0-1 / Hauptrouten bis IR III:  violett: #9a4ec0
 * plan_netztyp_id 0-2 / Netz bis IR IV: pink: #f34bdc
 
 ### Strecken
-* braun: #a62100, RS - Radschnellverbindung - Überregional
-* violett: #9a4ec0, RV - RadlVorrang-Netz - Radialen zum Altstadt-Radlring
-* pink: #f34bdc, RT - Rad-Tangenten und Ringe
-* hellblau: #6699cc, RB - Rad-Bezirksverbindungen
+* pink#f34bdc: RR - 1_Rad-Ring
+* rosa: #???, RVT - 3_Rad-Vorrang-Tangente
+* braun: #a62100, RSV - 2_Rad-Schnell-Verbindung - Überregional
+* violett: #9a4ec0, RVR - 3_Rad-Vorrang-Radiale - Radialen zum Altstadt-Radlring
+* hellblau: #6699cc, RBV - 4_Rad-Bezirks-Verbindung
 * grau: #828998, offen
 
 ### Sonstige Farben
