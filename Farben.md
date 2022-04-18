@@ -30,8 +30,8 @@ Corporate Design Entwurf von Wolfgang und Stephan Bartling
 * stressig bis Plan/Lücke in Happy-Bike-Level Farben
 
 ### Strecken
-* pink#f34bdc: RR - 1_Rad-Ring
-* rosa: #???, RVT - 3_Rad-Vorrang-Tangente
+* pink: #f34bdc: RR - 1_Rad-Ring
+* rosa: #ff92d7, RVT - 3_Rad-Vorrang-Tangente
 * braun: #a62100, RSV - 2_Rad-Schnell-Verbindung - Überregional
 * violett: #9a4ec0, RVR - 3_Rad-Vorrang-Radiale - Radialen zum Altstadt-Radlring
 * hellblau: #6699cc, RBV - 4_Rad-Bezirks-Verbindung
