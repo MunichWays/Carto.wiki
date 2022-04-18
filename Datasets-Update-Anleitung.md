@@ -82,12 +82,12 @@ insert into radlvorrangnetz_visualisieren (
   cartodb_id, the_geom, strassenansicht_klick_mich, name, strecke, ist_situation, happy_bike_level, soll_massnahmen, massnahmen_kategorie_link
   , beschreibung, munichways_id, status_umsetzung, bezirk_link, neuralgischer_punkt, links
   , netztyp, plan_netztyp_id, mw_rv_strecke, rsv_strecke, viel_kfz, netztyp_id, status_id, Status_2019, Status_2020, Status_2021, Status_2022
-  , restriktionen, restriktionen_bike_level, prio_gesamt, status_netzplanung, MW_RV_Zusatz, realisierung, lhm_routen
+  , restriktionen, restriktionen_bike_level, prio_gesamt, status_netzplanung, MW_RV_Zusatz, realisierung, lhm_routen, Netztyp_Plan, Netztyp_Plan_ID, Netztyp_Ziel, Netztyp_Ziel_ID
   ) 
 select 
   rv.cartodb_id, rv.the_geom, rvm.strassenansicht_klick_mich, rvm.name, rvm.strecke, rvm.ist_situation, rvm.happy_bike_level, rvm.soll_massnahmen, rvm.massnahmen_kategorie_link
   , rvm.beschreibung, rvm.munichways_id, rvm.status_umsetzung, rvm.bezirk_link, rvm.neuralgischer_punkt, rvm.links
-  , rvm.netztyp, rvm.plan_netztyp_id, rvm.mw_rv_strecke, rvm.rsv_strecke, rvm.viel_kfz, rvm.netztyp_id, rvm.status_id, rvm.Status_2019, rvm.Status_2020, rvm.Status_2021, rvm.Status_2022, rvm.restriktionen, rvm.restriktionen_bike_level, rvm.prio_gesamt, rvm.status_netzplanung, rvm.MW_RV_Zusatz, rvm.realisierung, rvm.lhm_routen
+  , rvm.netztyp, rvm.plan_netztyp_id, rvm.mw_rv_strecke, rvm.rsv_strecke, rvm.viel_kfz, rvm.netztyp_id, rvm.status_id, rvm.Status_2019, rvm.Status_2020, rvm.Status_2021, rvm.Status_2022, rvm.restriktionen, rvm.restriktionen_bike_level, rvm.prio_gesamt, rvm.status_netzplanung, rvm.MW_RV_Zusatz, rvm.realisierung, rvm.lhm_routen, rvm.Netztyp_Plan, rvm.Netztyp_Plan_ID, rvm.Netztyp_Ziel, rvm.Netztyp_Ziel_ID
 FROM radlvorrangnetz rv, radlvorrangnetz_masterliste rvm 
 where rv.cartodb_id=rvm.cartodbid_in_liste
 order by rv.cartodb_id desc
