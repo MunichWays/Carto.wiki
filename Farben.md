@@ -25,8 +25,9 @@ Corporate Design Entwurf von Wolfgang und Stephan Bartling
 * durchschnittlich hellblau: #6699cc
 
 ### Plan Phase 2 - Zielkonzeption
-* plan_netztyp_id 0-1 / Hauptrouten bis IR III:  violett: #9a4ec0
-* plan_netztyp_id 0-2 / Netz bis IR IV: pink: #f34bdc
+* violett: #9a4ec0, netztyp_ziel_id 0-3 / Ziel Hauptverb. (bis IR III) (gemütlich und durchschnittlich)
+* pink: #f34bdc, netztyp_plan_id 0-4 / Netz bis IR IV (gemütlich und durchschnittlich)
+* stressig bis Plan/Lücke in Happy-Bike-Level Farben
 
 ### Strecken
 * pink#f34bdc: RR - 1_Rad-Ring
