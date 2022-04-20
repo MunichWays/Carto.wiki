@@ -57,7 +57,7 @@ f√ºr korrekte Anzeige beim Editieren (falls die Farbe in der Masterliste mal ge√
 
 SQL-Anweisung:
 ```SQL
-update radlvorrangnetz set name=rvm.name, farbe=rvm.farbe, netztyp_id=rvm.netztyp_id
+update radlvorrangnetz set name=rvm.name, farbe=rvm.farbe , netztyp_plan=rvm.netztyp_plan
 FROM radlvorrangnetz_masterliste rvm
 where radlvorrangnetz.cartodb_id=rvm.cartodbid_in_liste
 ```
