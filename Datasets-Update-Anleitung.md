@@ -103,6 +103,7 @@ order by rv.cartodb_id desc
 
 ### 3a: Datei **V06** (Hauptdatei ab 05.2022)
 Neu V06: Massnahmen_Blatt, Massnahmen_Index (aus REM-Kriterien:  https://drive.google.com/drive/folders/1G8e9e_gKU5WQS6M8YMnbAdzrb0AYcmkA )
+
 Neu V05 (05.2022): Netztyp_Plan, Netztyp_Plan_ID, Netztyp_Ziel, Netztyp_Ziel_ID
 
 ```SQL
