@@ -1,3 +1,16 @@
+### radlvorrangnetz_masterliste_V06.geojson
+Änderung: ab 01.05.2022: Neue Felder: Massnahmen_Blatt, Massnahmen_Index (aus REM-Kriterien: https://drive.google.com/drive/folders/1G8e9e_gKU5WQS6M8YMnbAdzrb0AYcmkA )
+
+Relevante Felder aus radlvorrangnetz_masterliste plus Geom aus radlvorrangnetz:
+
+rv.cartodb_id, rv.the_geom, rvm.strassenansicht_klick_mich , rvm.name, rvm.strecke, rvm.MW_RV_Strecke, rvm.ist_situation, rvm.happy_bike_level, rvm.soll_massnahmen, rvm.massnahmen_kategorie_link, rvm.beschreibung, rvm.munichways_id , rvm.status_umsetzung, rvm.bezirk_link, rvm.links , rvm.netztyp, rvm.plan_netztyp_id, rvm.farbe, rvm.rsv_strecke, rvm.alternative, rvm.viel_Kfz , rvm.bild, rvm.mapillary_link, rvm.Mapillary_Img_ID , rvm.bezirk_region, rvm.bezirk_nummer, rvm.bezirk_name , rvm.massnahmen_kategorie
+, rvm.Massnahmen_Blatt, rvm.Massnahmen_Index, rvm.Prio_Gesamt, rvm.Neuralgischer_Punkt , rvm.kategorie_id, rvm.status_id, rvm.netztyp_id, rvm.Status_Netzplanung, rvm.rsv_boolean
+, rvm.Netztyp_Plan, rvm.Netztyp_Plan_ID, rvm.Netztyp_Ziel, rvm.Netztyp_Ziel_ID
+, now() last_updated 
+
+- Ablage Web: https://www.munichways.com//munways/2/App/radlvorrangnetz_masterliste_V06.geojson
+- Download Ordner Ablage Google-Drive: https://drive.google.com/drive/folders/1u4Q1dyMuB1n0j2_YgQxiK_xfLVC1VYE9?usp=sharing     
+ 
 ### radlvorrangnetz_masterliste_V05.geojson
 
 Änderung: ab 18.04.2022: Neue Felder **Netztyp_Plan**, **Netztyp_Ziel**, **Netztyp_Plan_ID**, **Netztyp_Ziel_ID**
@@ -18,9 +31,6 @@ rv.cartodb_id, rv.the_geom, rvm.strassenansicht_klick_mich , rvm.name, rvm.strec
  , rvm.bezirk_region, rvm.bezirk_nummer, rvm.bezirk_name , rvm.massnahmen_kategorie 
  , rvm.Prio_Gesamt, rvm.Neuralgischer_Punkt , rvm.kategorie_id, rvm.status_id, rvm.netztyp_id, rvm.rsv_boolean, now() last_updated
 
-- Ablage Web: https://www.munichways.com//munways/2/App/radlvorrangnetz_masterliste_V04.geojson
-- Download Ordner Ablage Google-Drive: https://drive.google.com/drive/folders/1u4Q1dyMuB1n0j2_YgQxiK_xfLVC1VYE9?usp=sharing     
-
 ### radlvorrangnetz_masterliste_V04.geojson
 
 Änderung: ab 21.03.2021 mit Feld **rvm.MW_RV_Strecke**
@@ -31,9 +41,6 @@ relevante Felder aus radlvorrangnetz_masterliste plus Geom aus radlvorrangnetz
 
 rv.cartodb_id, rv.the_geom, rvm.strassenansicht_klick_mich , rvm.name, rvm.strecke, **rvm.MW_RV_Strecke**, rvm.ist_situation, rvm.happy_bike_level, rvm.soll_massnahmen, rvm.massnahmen_kategorie_link, rvm.beschreibung, rvm.munichways_id , rvm.status_umsetzung, rvm.bezirk_link, rvm.links , rvm.netztyp, rvm.plan_netztyp_id, rvm.farbe, rvm.rsv_strecke, rvm.alternative, rvm.viel_Kfz , rvm.bild, rvm.mapillary_link , Mapillary_Img_ID , rvm.bezirk_region, rvm.bezirk_nummer, rvm.bezirk_name , rvm.massnahmen_kategorie, rvm.Prio_Gesamt, rvm.Neuralgischer_Punkt , rvm.kategorie_id, rvm.status_id, rvm.netztyp_id, rvm.rsv_boolean, now() last_updated
 
-- Ablage Web: https://www.munichways.com//munways/2/App/radlvorrangnetz_masterliste_V04.geojson
-- Download Ordner Ablage Google-Drive: https://drive.google.com/drive/folders/1u4Q1dyMuB1n0j2_YgQxiK_xfLVC1VYE9?usp=sharing  
-
 ### radlvorrangnetz_app_V03.geojson und radlvorrangnetz_app_V04.geojson
 
 radlvorrangnetz_app_V04.geojson plus Feld **rvm.MW_RV_Strecke**  ab 21.03.2021 
@@ -41,8 +48,6 @@ radlvorrangnetz_app_V04.geojson plus Feld **rvm.MW_RV_Strecke**  ab 21.03.2021
 relevante Felder für die App aus radlvorrangnetz_masterliste plus Geom aus radlvorrangnetz
 
 rv.cartodb_id, rv.the_geom, rvm.name, rvm.strecke, **rvm.MW_RV_Strecke**, rvm.ist_situation, rvm.happy_bike_level, rvm.soll_massnahmen, rvm.massnahmen_kategorie_link, rvm.beschreibung, rvm.munichways_id, rvm.status_umsetzung, rvm.links, rvm.farbe, mapillary_img_id, rvm.bezirk_nummer, rvm.bezirk_name, rvm.netztyp_id, last_updated
-
-- Ablage Web: https://www.munichways.com//munways/2/App/radlvorrangnetz_app_V03.geojson und radlvorrangnetz_app_V04.geojson
 
 Nicht enthalten:
 
