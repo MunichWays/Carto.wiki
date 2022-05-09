@@ -118,7 +118,8 @@ order by rv.cartodb_id desc
 
 * exportieren als GEO-JSON-Datei und lokal speichern als "**radlvorrangnetz_masterliste_V06.geojson**" (V06 ab 01.05.2022)
 
-### Optional 3b: Datei **V04** (Hauptdatei 03.2021 bis 04.2022)
+~~### Optional Kopien für ältere App-Versionen~~
+~~Datei **V04** (Hauptdatei 03.2021 bis 04.2022)~~
 
 ```SQL
 SELECT rv.cartodb_id, rv.the_geom, rvm.strassenansicht_klick_mich , rvm.name, rvm.strecke, rvm.MW_RV_Strecke, rvm.ist_situation, rvm.happy_bike_level, rvm.soll_massnahmen, rvm.massnahmen_kategorie_link, rvm.beschreibung, rvm.munichways_id , rvm.status_umsetzung, rvm.bezirk_link, rvm.links , rvm.netztyp, rvm.plan_netztyp_id, rvm.farbe, rvm.rsv_strecke, rvm.alternative, rvm.viel_Kfz , rvm.bild, rvm.mapillary_link, rvm.Mapillary_Img_ID , rvm.bezirk_region, rvm.bezirk_nummer, rvm.bezirk_name , rvm.massnahmen_kategorie, rvm.Prio_Gesamt, rvm.Neuralgischer_Punkt , rvm.kategorie_id, rvm.status_id, rvm.netztyp_id, rvm.Status_Netzplanung, rvm.rsv_boolean, now() last_updated 
@@ -128,12 +129,6 @@ order by rv.cartodb_id desc
 ```
 
 * exportieren als GEO-JSON-Datei und lokal speichern als "**radlvorrangnetz_masterliste_V04.geojson**" (V04 ab 21.03.2021)
-
-~~### Optional Kopien für ältere App-Versionen~~
-
-~~Masterliste für App-Version 0.0.8 zusätzlich als V03 kopieren und für App 0.0.7 als gesamtnetz_V02. (reicht ab und zu bis V1 raus ist)~~
-
-~~Einzige Änderung von V04 ab 21.03.2021 ist zusätzlich das Feld rvm.MW_RV_Strecke~~
 
 ### 3b: App-Datei (V04 abgespeckt)
 Nur die relevanten Felder für die App aus radlvorrangnetz_masterliste plus Geom aus radlvorrangnetz
