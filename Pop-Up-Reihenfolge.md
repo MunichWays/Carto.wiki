@@ -19,16 +19,20 @@ Genaue Bezeichnung und Reihenfolge:
 
 ### Erweitert Karte Plan-RadlVorrang-Netz
 wie Standard plus:
+
+1. Netztyp_Plan
+1. Netztyp_Ziel
 1. netztyp
 1. plan_netztyp_id
-1. mw_rv_strecke (auch Filter IST RV MunichWays)
+1. MW_RV_Strecke (Ja = Filter IST RV MunichWays)
 1. rsv_strecke
 1. viel_kfz
 
 --> 18 Felder
 
 ### Für Filter
-* netztyp_id
+* Netztyp_Plan_ID
+* Netztyp_Ziel_ID
 * status_id
 
 -> **19 Felder gesamt**
