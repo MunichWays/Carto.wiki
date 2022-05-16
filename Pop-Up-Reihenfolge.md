@@ -34,3 +34,8 @@ wie Standard plus:
 * status_id
 
 -> **19 Felder gesamt**
+
+### Prio Maßnahmen
+* Massnahmen_Blatt
+* Massnahmen_Index
+* Prio_Gesamt
