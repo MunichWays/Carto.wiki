@@ -20,9 +20,9 @@ Genaue Bezeichnung und Reihenfolge:
 ### Erweitert Karte Plan-RadlVorrang-Netz
 wie Standard plus:
 
+1. MW_RV_Strecke (Ja = Filter IST RV MunichWays)
 1. Netztyp_Plan
 1. Netztyp_Ziel
-1. MW_RV_Strecke (Ja = Filter IST RV MunichWays)
 1. rsv_strecke
 1. viel_kfz
 
