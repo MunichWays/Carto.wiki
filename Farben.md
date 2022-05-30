@@ -14,7 +14,7 @@ Corporate Design Entwurf von Wolfgang und Stephan Bartling
 
 ### Happy-Bike-Level
 
-* gemütlich grün: #298a63, CMYK 80/23/70/5 , RGB 41/138/99 (relativ dunkel, damit auch in Parks noch gut sichtbar), alternativ neon leuchtend: #00d880(Geschützter-Radweg) oder #11ff00
+* gemütlich grün: #298a63, CMYK 80/23/70/5 , RGB 41/138/99 (relativ dunkel, damit auch in Parks noch gut sichtbar), alternativ neon leuchtend: #00d880 (Geschützter-Radweg) oder #11ff00, Status Dunkelgün: #298a63
 * durchschnittlich gelb: #fbba00, (helles Orange zur besseren Erkennbarkeit), alternativ neon leuchtend: #eeff00
 * stressig rot: #f44336, alternativ blasser: #ff7066
 * sehr stressig schwarz #000000
