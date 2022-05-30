@@ -157,7 +157,7 @@ Diese Dateien werden werden von der MunichWays App und von GOAT automatisch gela
 
 ### 4b: Im Google-Drive Download-Verzeichnis ablegen
 
-Zusätzlich nur die Datei "**radlvorrangnetz_masterliste_V04.geojson**" in unserem Download-Verzeichnis ablegen (Google Drive unter "Karten-Geodaten" -> "Download"). Diese datei verwendet Michael Hälsig für die Aktualisierung in QGIS https://radwegplanung-muenchen.de/
+Zusätzlich nur die Datei "**radlvorrangnetz_masterliste_V06.geojson**" in unserem Download-Verzeichnis ablegen (Google Drive unter \MunichWays_Dateien_geteilt\RadlVorrang-Netz\Download). Diese Datei verwendet Michael Hälsig für die Aktualisierung in QGIS https://radwegplanung-muenchen.de/
 
 * Download Ordner Ablage Google-Drive: https://drive.google.com/drive/folders/1u4Q1dyMuB1n0j2_YgQxiK_xfLVC1VYE9?usp=sharing
 
