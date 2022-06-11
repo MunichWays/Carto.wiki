@@ -21,6 +21,11 @@
 
 # Ebenen ein- und ausblenden
 ![Ebenen-RadlVorrang-Netz](https://github.com/MunichWays/Carto/blob/main/Ebenen-RadlVorrang-Netz.png)
+
+<p align="center">
+<a href="https://munichways.carto.com/builder/6a281201-8c34-4753-9234-bf0b9c01beb8/embed" target="_blank">
+<img src="https://www.munichways.com/img/Legende_Ist-RadlVorrang-Netz.png" height="300"></a>
+
 * Die Häkchen oben links aktivieren/deaktivieren, um Kartenbereiche (Layer) ein- oder auszublenden. Zum Beispiel die "Stadtbezirke" oder "Alle Strecken"
 
 # Suchen
