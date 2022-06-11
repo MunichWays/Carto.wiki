@@ -15,7 +15,7 @@
 <img width="224" alt="image" src="https://user-images.githubusercontent.com/46649582/155388367-003d5b9f-31bb-44ec-b525-58379dbc666d.png">
 
 * Straßenansicht: auf das Bild klicken, es führt zur [Mapillary-Karte](https://www.mapillary.com/app/?focus=photo&pKey=7s05w_MddTHB3f5JFhaa0Q&lat=48.14467901446281&lng=11.5153234&z=1.9404727802709352) . Dort haben wir viele Strecken aus der Fahrradperspektive aufgezeichnet.
-* [Maßnahmen-Kategorie](https://github.com/MunichWays/bike-infrastructure/wiki): Unser Wiki mit Beschreibungen und Bildern aller Infrastrukturelemente, wie Fahrradstraßen oder geschützte Radwege
+* [Maßnahmen-Kategorie](https://www.munichways.de/infrastruktur-elemente/): Unser Wiki mit Beschreibungen und Bildern aller Infrastrukturelemente, wie Fahrradstraßen oder geschützte Radwege
 * [Bezirk-Link](https://www.munichways.de/bezirksausschuesse/)
 * Links: Links zu Streckenbeschreibungen oder Stadtratsbeschlüssen im RIS, Beispiel [Prielmayerstraße](https://docs.google.com/document/d/1WC5XQyQKyIcBURSQHG1WUq8f3ULygu0b_iFtx4DM1e0/edit#heading=h.r2cdnmrkw6)  
 
