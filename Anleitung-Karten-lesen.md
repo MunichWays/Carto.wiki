@@ -20,11 +20,10 @@
 * Links: Links zu Streckenbeschreibungen oder Stadtratsbeschlüssen im RIS, Beispiel [Prielmayerstraße](https://docs.google.com/document/d/1WC5XQyQKyIcBURSQHG1WUq8f3ULygu0b_iFtx4DM1e0/edit#heading=h.r2cdnmrkw6)  
 
 # Ebenen ein- und ausblenden
-![Ebenen-RadlVorrang-Netz](https://www.munichways.com/img/Legende_Ist-RadlVorrang-Netz.png)
 
 <p align="left">
 <a href="https://munichways.carto.com/builder/6a281201-8c34-4753-9234-bf0b9c01beb8/embed" target="_blank">
-<img src="https://www.munichways.com/img/Legende_Ist-RadlVorrang-Netz.png" height="300"></a>
+<img src="https://www.munichways.com/img/Legende_Ist-RadlVorrang-Netz.png"></a>
 
 * Die Häkchen oben links aktivieren/deaktivieren, um Kartenbereiche (Layer) ein- oder auszublenden. Zum Beispiel die "Stadtbezirke" oder "Alle Strecken"
 
