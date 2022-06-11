@@ -16,12 +16,12 @@
 
 * Straßenansicht: auf das Bild klicken, es führt zur [Mapillary-Karte](https://www.mapillary.com/app/?focus=photo&pKey=7s05w_MddTHB3f5JFhaa0Q&lat=48.14467901446281&lng=11.5153234&z=1.9404727802709352) . Dort haben wir viele Strecken aus der Fahrradperspektive aufgezeichnet.
 * [Maßnahmen-Kategorie](https://github.com/MunichWays/bike-infrastructure/wiki): Unser Wiki mit Beschreibungen und Bildern aller Infrastrukturelemente, wie Fahrradstraßen oder geschützte Radwege
-* [Bezirk-Link](https://www.munichways.com/bezirksausschuesse/)
+* [Bezirk-Link](https://www.munichways.de/bezirksausschuesse/)
 * Links: Links zu Streckenbeschreibungen oder Stadtratsbeschlüssen im RIS, Beispiel [Prielmayerstraße](https://docs.google.com/document/d/1WC5XQyQKyIcBURSQHG1WUq8f3ULygu0b_iFtx4DM1e0/edit#heading=h.r2cdnmrkw6)  
 
 # Ebenen ein- und ausblenden
 ![Ebenen-RadlVorrang-Netz](https://github.com/MunichWays/Carto/blob/main/Ebenen-RadlVorrang-Netz.png)
-* Die Häckchen oben links aktivieren/deaktivieren, um Kartenbereiche (Layer) ein- oder auszublenden. Zum Beispiel die "Stadtbezirke" oder "Alle Strecken"
+* Die Häkchen oben links aktivieren/deaktivieren, um Kartenbereiche (Layer) ein- oder auszublenden. Zum Beispiel die "Stadtbezirke" oder "Alle Strecken"
 
 # Suchen
 ![image](https://user-images.githubusercontent.com/46649582/155081456-bd8e85dc-46d9-4ba5-8c09-47665cc2664e.png)
