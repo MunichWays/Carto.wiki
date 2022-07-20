@@ -8,6 +8,8 @@ Corporate Design Entwurf von Wolfgang und Stephan Bartling
 * gelb: #fbba00
 * orange: #ff6600
 
+Green City grün: #3AAA35 , rgb(58, 170, 53)
+
 ----------------
 
 ## Carto Farben:
