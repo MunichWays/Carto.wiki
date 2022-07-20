@@ -3,12 +3,12 @@
 ## MunichWays Farben 
 Corporate Design Entwurf von Wolfgang und Stephan Bartling
 
-* blau: #6699cc
-* grau: #9c9d9f
-* gelb: #fbba00
-* orange: #ff6600
+* blau: #6699cc,
+* grau: #9c9d9f,
+* gelb: #fbba00,
+* orange: #ff6600,
 
-Green City grün: #3AAA35 , rgb(58, 170, 53)
+Green City grün: #3AAA35, rgb(58, 170, 53)
 
 ----------------
 
