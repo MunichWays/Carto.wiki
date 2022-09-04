@@ -99,7 +99,7 @@ where radlvorrangnetz.cartodb_id=rvm.cartodbid_in_liste
 ```
 Die SQL-Anweisung kopieren und einfügen. Dann auf "APPLY" unten rechts klicken. Es erscheint keine positiv Bestätigung. Wenn unten links kein Fehler angezeigt wird, wurde der SQl-Befehl ausgeführt.
 
-## 3. GEO-JSON-Dateien für die App und für GOAT exportieren
+## 3. GEO-JSON-Dateien für die App, QGIS von Michael und für GOAT exportieren
 * Dataset radlvorrangnetz öffnen und unten mit dem Schalter von “METADATA” auf “SQL” wechseln. 
 
 ### 3a: Datei **V06** (Hauptdatei ab 05.2022)
