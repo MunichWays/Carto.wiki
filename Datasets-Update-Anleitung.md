@@ -47,7 +47,7 @@ SELECT * FROM radlvorrangnetz where the_geom is null
 
 **1.4 Nach evtl. Korrekturen erneut synchronisieren**
 
-synchronisieren Link kann nur alle 15 Minuten durchgeführt werden. Masterliste synchronisieren (unscheinbarer Link in blau "sync now") 
+Falls Wiederholung nötig, Karte schließen und nach 15 Minuten wieder öffnen. Der Link "sync now" kann nur alle 15 Minuten durchgeführt werden. Masterliste synchronisieren (unscheinbarer Link in blau "sync now") 
 
 ## 2. Update datasets
 
