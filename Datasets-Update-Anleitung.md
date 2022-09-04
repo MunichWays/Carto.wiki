@@ -1,7 +1,7 @@
 ## 0. Dataset radlvorrangnetz_masterliste synchronisieren
 - In Carto anmelden
 - im Reiter oben "Data" radlvorrangnetz_masterliste öffnen
-- synchronisieren klicken: unscheinbarer Link oben über den Spaltennamen in blau "sync now"
+- synchronisieren klicken: unscheinbarer Link oben über den Spaltennamen in blau "sync now" (kann zwischen wenigen Sekunden und einigen Minuten dauern)
 
 ## 1. Optionale Checks
 
@@ -31,8 +31,8 @@ HAVING COUNT(*) > 1
 ORDER BY COUNT(*)
 ```
 
---> erwartet: nur x Fälle mit null (12.2021 43 Fälle), **keine cartodbid_in_liste** als Ergebnis
---> Behebung: mehrfache cartodbid_in_liste in der Masterliste löschen 
+--> erwartet: nur x Fälle mit null (08.2022 36 Fälle) aber **keine cartodbid_in_liste** als Ergebnis
+--> falls doch Behebung: mehrfache cartodbid_in_liste in der Masterliste löschen 
 
 **1.3 Eintrag ohne Linie**
 
