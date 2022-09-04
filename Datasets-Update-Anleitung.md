@@ -2,6 +2,7 @@
 - In Carto anmelden
 - im Reiter oben "Data" radlvorrangnetz_masterliste öffnen
 - synchronisieren klicken: unscheinbarer Link oben über den Spaltennamen in blau "sync now" (kann zwischen wenigen Sekunden und einigen Minuten dauern)
+- danach ist der synchronisieren Link für 15 Minuten deaktivert. Falls Wiederholung nötig, Karte schließen und nach 15 Minuten wieder öffnen,
 
 ## 1. Optionale Checks
 
@@ -45,6 +46,8 @@ SELECT * FROM radlvorrangnetz where the_geom is null
 --> erwartet:  keine Datensätze gefunden 
 
 **1.4 Nach evtl. Korrekturen erneut synchronisieren**
+
+synchronisieren Link kann nur alle 15 Minuten durchgeführt werden
 
 Masterliste synchronisieren (unscheinbarer Link in blau "sync now") 
 
