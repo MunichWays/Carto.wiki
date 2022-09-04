@@ -51,7 +51,7 @@ Falls Wiederholung nötig, Karte schließen und nach 15 Minuten wieder öffnen. 
 
 ## 2. Update datasets
 
-**2a Update dataset radlvorrangnetz visualisieren**
+**2a Update dataset radlvorrangnetz_visualisieren**
 
 Für einfachere Visualisierungen in Carto wird dieser Layer in vielen Karten verwendet. Er enthält genau die Felder, die für die Layer und deren Pop-Ups in dieser Reihenfolge benötigt werden.
 
