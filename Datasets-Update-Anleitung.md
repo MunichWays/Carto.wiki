@@ -49,21 +49,8 @@ SELECT * FROM radlvorrangnetz where the_geom is null
 Masterliste synchronisieren (unscheinbarer Link in blau "sync now") 
 
 ## 2. Update datasets
-**2a Update dataset radlvorrangnetz (farbe und netztyp_id)**
 
-für korrekte Anzeige beim Editieren (falls die Farbe in der Masterliste mal geändert wurde)
-
-* Dataset radlvorrangnetz öffnen und unten mit dem Schalter von “METADATA” auf “SQL” wechseln.
-
-SQL-Anweisung:
-```SQL
-update radlvorrangnetz set name=rvm.name, farbe=rvm.farbe , netztyp_plan=rvm.netztyp_plan
-FROM radlvorrangnetz_masterliste rvm
-where radlvorrangnetz.cartodb_id=rvm.cartodbid_in_liste
-```
-Die SQL-Anweisung kopieren und einfügen. Dann auf "APPLY" unten rechts klicken. Es erscheint keine positiv Bestätigung. Wenn unten links kein Fehler angezeigt wird, wurde der SQl-Befehl ausgeführt.
-
-**2b Update dataset radlvorrangnetz visualisieren**
+**2a Update dataset radlvorrangnetz visualisieren**
 
 Für einfachere Visualisierungen in Carto wird dieser Layer in vielen Karten verwendet. Er enthält genau die Felder, die für die Layer und deren Pop-Ups in dieser Reihenfolge benötigt werden.
 
@@ -97,6 +84,19 @@ where rv.cartodb_id=rvm.cartodbid_in_liste
 order by rv.cartodb_id desc
 ;
 ```
+**2b Optional: Update dataset radlvorrangnetz (farbe und netztyp_id)**
+
+für korrekte Anzeige beim Editieren (falls die Farbe in der Masterliste mal geändert wurde)
+
+* Dataset radlvorrangnetz öffnen und unten mit dem Schalter von “METADATA” auf “SQL” wechseln.
+
+SQL-Anweisung:
+```SQL
+update radlvorrangnetz set name=rvm.name, farbe=rvm.farbe , netztyp_plan=rvm.netztyp_plan
+FROM radlvorrangnetz_masterliste rvm
+where radlvorrangnetz.cartodb_id=rvm.cartodbid_in_liste
+```
+Die SQL-Anweisung kopieren und einfügen. Dann auf "APPLY" unten rechts klicken. Es erscheint keine positiv Bestätigung. Wenn unten links kein Fehler angezeigt wird, wurde der SQl-Befehl ausgeführt.
 
 ## 3. GEO-JSON-Dateien für die App und für GOAT exportieren
 * Dataset radlvorrangnetz öffnen und unten mit dem Schalter von “METADATA” auf “SQL” wechseln. 
