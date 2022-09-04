@@ -167,9 +167,9 @@ Diese Dateien werden werden von der MunichWays App und von GOAT automatisch gela
 
 ### 4b: Im Google-Drive Download-Verzeichnis ablegen
 
-Zusätzlich die lokal exportierten Dateien, "**radlvorrangnetz_masterliste_V06.geojson**", "**radlvorrangnetz_app_V04.geojson**" und "**radlvorrangnetz_app_V07.geojson**" in unserem Download-Verzeichnis ablegen (Google Drive unter \MunichWays_Dateien_geteilt\RadlVorrang-Netz\Download). Diese Datei verwendet Michael Hälsig für die Aktualisierung in QGIS https://radwegplanung-muenchen.de/ . Die App-Dateien sind als Backup gedacht, falls es mit den Dateien im ftp-Verzeichnis Problem gibt. 
+Zusätzlich die lokal exportierten Dateien, "**radlvorrangnetz_masterliste_V06.geojson**", "**radlvorrangnetz_app_V04.geojson**" und "**radlvorrangnetz_app_V07.geojson**" in unserem Download-Verzeichnis ablegen (Google Drive unter [\MunichWays_Dateien_geteilt\RadlVorrang-Netz\Download ](https://drive.google.com/drive/folders/1u4Q1dyMuB1n0j2_YgQxiK_xfLVC1VYE9?usp=sharing). Diese Datei verwendet Michael Hälsig für die Aktualisierung in QGIS https://radwegplanung-muenchen.de/ . Die App-Dateien sind als Backup gedacht, falls es mit den Dateien im ftp-Verzeichnis Problem gibt. 
 
-* Download Ordner Ablage Google-Drive: https://drive.google.com/drive/folders/1u4Q1dyMuB1n0j2_YgQxiK_xfLVC1VYE9?usp=sharing
+* Download Ordner Ablage MunichWays Google-Drive \RadlVorrang-Netz\Download: https://drive.google.com/drive/folders/1u4Q1dyMuB1n0j2_YgQxiK_xfLVC1VYE9?usp=sharing
 
 ## x. Update QGIS https://radwegplanung-muenchen.de/ macht Michael 
 PostgreSQL DB auf Rechner mit QGIS-Server updaten
