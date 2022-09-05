@@ -171,6 +171,12 @@ Zusätzlich die lokal exportierten Dateien, "**radlvorrangnetz_masterliste_V06.g
 
 * Download Ordner Ablage MunichWays Google-Drive \RadlVorrang-Netz\Download: https://drive.google.com/drive/folders/1u4Q1dyMuB1n0j2_YgQxiK_xfLVC1VYE9?usp=sharing
 
+## 5. In Slack veröffentlichen
+Im Channel 1-1_karten das erfolgte Update melden. … und feiern!
+[Slack Channel 1-1_karten](https://app.slack.com/client/TEEE4HJ83/CEDR3EVA4)
+
+---------------------------------------------------------------------------------------------
+
 ## x. Update QGIS https://radwegplanung-muenchen.de/ macht Michael 
 PostgreSQL DB auf Rechner mit QGIS-Server updaten
 
@@ -262,8 +268,4 @@ echo "---------------------------Abschluss Konvertierung und Übertragung"
 
 ~~* Prüfen, ob Import in QGIS geklappt hat (Radwegplanung München (radwegplanung-muenchen.de)~~
 
-## 5. In Slack veröffentlichen
-Im Channel 1-1_karten das erfolgte Update melden. … und feiern!
-
----------------------------------------------------------------------------------------------
 
