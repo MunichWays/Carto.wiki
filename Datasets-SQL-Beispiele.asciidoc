@@ -21,6 +21,18 @@ where bezirk_region like 'LHM%'
 group by netztyp, happy_bike_level
 order by netztyp, happy_bike_level
 ```
+### 2022-09-10 Stadtteilzentren 
+
+- in QGIS als geojson exportiert (Layer speichern unter)
+- in Carto Importert (new Dataset geojson
+- Stadtteilzentren MOR in dataset Legende eingefügt:
+
+```SQL
+insert into legende
+  (cartodb_id, the_geom, name      , description, links)
+select id+100, the_geom, bezeichnun, typ        , '' as links
+FROM  stadtteilzentren 
+
 
 ### 2021-04-05 update radlvorrangnetz_visualisieren für zwischendurch
 
@@ -29,6 +41,7 @@ update radlvorrangnetz_visualisieren set the_geom=rv.the_geom
 FROM radlvorrangnetz rv
 where radlvorrangnetz_visualisieren.cartodb_id=rv.cartodb_id
 ;
+```
 
 update radlvorrangnetz_visualisieren set 
   strassenansicht_klick_mich=rvm.strassenansicht_klick_mich
