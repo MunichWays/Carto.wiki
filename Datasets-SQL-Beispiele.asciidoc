@@ -21,6 +21,7 @@ where bezirk_region like 'LHM%'
 group by netztyp, happy_bike_level
 order by netztyp, happy_bike_level
 ```
+
 ### 2022-09-10 Stadtteilzentren 
 
 - in QGIS als geojson exportiert (Layer speichern unter)
@@ -32,7 +33,7 @@ insert into legende
   (cartodb_id, the_geom, name      , description, links)
 select id+100, the_geom, bezeichnun, typ        , '' as links
 FROM  stadtteilzentren 
-
+```
 
 ### 2021-04-05 update radlvorrangnetz_visualisieren für zwischendurch
 
