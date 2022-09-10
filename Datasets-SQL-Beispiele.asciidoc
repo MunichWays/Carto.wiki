@@ -35,6 +35,17 @@ select id+100, the_geom, bezeichnun, typ        , '' as links
 FROM  stadtteilzentren 
 ```
 
+#### Links im Dataset "Legende" für Popup aktualisieren
+
+```SQL
+update public.legende set links ='<p><a href="https://radwegplanung-muenchen.de/" target="_blank"> QGIS Layer: radwegplanung-muenchen.de</a></p>
+<p>------</p>
+<p><a href="https://t1p.de/radlvorrangnetz-ziel" target="_blank">Karte Plan/Ziel</a></p>
+<p>------</p>
+<p><a href="https://www.munichways.de/unsere-karten/" target="_blank">Alle Karten</a></p>
+<p>------</p>' where cartodb_id >=100 
+```
+
 ### 2021-04-05 update radlvorrangnetz_visualisieren für zwischendurch
 
 ```SQL
