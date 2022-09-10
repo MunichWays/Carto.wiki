@@ -24,9 +24,9 @@ order by netztyp, happy_bike_level
 
 ### 2022-09-10 Stadtteilzentren 
 
-- in QGIS als geojson exportiert (Layer speichern unter)
-- in Carto importiert (new Dataset geojson
-- Stadtteilzentren MOR in dataset Legende eingefügt:
+* in QGIS als geojson exportiert (Layer speichern unter)
+* in Carto importiert (new Dataset geojson)
+* Stadtteilzentren MOR in dataset Legende eingefügt:
 
 ```SQL
 insert into legende
