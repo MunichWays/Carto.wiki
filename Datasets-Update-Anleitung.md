@@ -35,15 +35,15 @@ ORDER BY COUNT(*)
 --> erwartet: nur x Fälle mit null (08.2022 36 Fälle) aber **keine cartodbid_in_liste** als Ergebnis
 --> falls doch Behebung: mehrfache cartodbid_in_liste in der Masterliste löschen 
 
-**1.3 Eintrag ohne Linie**
+~~**1.3 Eintrag ohne Linie**
 
- (passiert am 11.01.2021)
+~~(nur einmal passiert am 11.01.2021)
 
-```SQL
-SELECT * FROM radlvorrangnetz where the_geom is null
-```
+~~```SQL
+~~SELECT * FROM radlvorrangnetz where the_geom is null
+~~```
 
---> erwartet:  keine Datensätze gefunden 
+~~--> erwartet:  keine Datensätze gefunden 
 
 **1.4 Nach evtl. Korrekturen erneut synchronisieren**
 
