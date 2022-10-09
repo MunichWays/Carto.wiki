@@ -5,7 +5,7 @@
 * Weiter Karten: [https://munichways.carto.com/maps](https://munichways.carto.com/maps)
 
 # Orientieren
-* Sucht euch auf der Karte markante Orientierungspunkte, wie den Schlosspark Nymphenburg, den Altstadt-Radlring oder den Mittleren-Ring.
+* Sucht euch auf der Karte markante Orientierungspunkte, wie den Schlosspark Nymphenburg, den Altstadt-Radlring oder die Theresienwiese.
 * mit + und - unten links könnt ihr den Kartenausschnitt vergrößern oder verkleinern.
 
 # Details zu Strecken ansehen
