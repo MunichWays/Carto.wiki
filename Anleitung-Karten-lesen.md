@@ -23,7 +23,7 @@
 
 <p align="left">
 <a href="https://munichways.carto.com/builder/6a281201-8c34-4753-9234-bf0b9c01beb8/embed" target="_blank">
-<img src="https://www.munichways.com/img/Legende_Ist-RadlVorrang-Netz.png"></a>
+<img src="https://www.munichways.de/img/Legende_Ist-RadlVorrang-Netz.png"></a>
 
 * Die Häkchen oben links aktivieren/deaktivieren, um Kartenbereiche (Layer) ein- oder auszublenden. Zum Beispiel die "Stadtbezirke" oder "Alle Strecken"
 
