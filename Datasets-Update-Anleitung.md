@@ -199,6 +199,8 @@ and rvm.mw_rv_strecke<>'-' -- 1. Kriterium IST-Netz
 order by rvm.munichways_id
 ```
 
+* exportieren als GEO-JSON-Datei und lokal speichern als **radlvorrangnetz_IST.geojson**, **radlvorrangnetz_PLAN.geojson**, **radlvorrangnetz_ZIEL.geojson**
+* in umaps importieren, Ebene auswählen und Haken setzen bei "Ebeneninhalt ersetzen"
 
 ## x. Update QGIS https://radwegplanung-muenchen.de/ macht Michael 
 PostgreSQL DB auf Rechner mit QGIS-Server updaten
