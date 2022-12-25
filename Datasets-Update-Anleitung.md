@@ -181,15 +181,22 @@ Im Channel 1-1_karten das erfolgte Update melden. … und feiern!
 
 ---------------------------------------------------------------------------------------------
 
-## x. Umap
-*RadlVorrang-Netz Ist/Plan/Ziel exportieren
+## 6. Umap optional
+Für interaktive Karten mit Umaps.
+https://umap.openstreetmap.de/de/map/radlvorrang-netz_33770
+https://umap.openstreetmap.de/de/map/drangelgitter-umlaufgitter_33579
+
+*RadlVorrang-Netz Ist/Plan/Ziel exportieren*
 
 SQL-Anweisung:
 ```SQL
-SELECT rv.the_geom, rvm.name, rvm.strecke, rvm.ist_situation, rvm.happy_bike_level, rvm.soll_massnahmen, rvm.massnahmen_kategorie_link, rvm.beschreibung, rvm.munichways_id, rvm.status_umsetzung, rvm.bezirk_nummer, rvm.bezirk_name, now() last_updated
+SELECT rv.the_geom, rvm.name, rvm.strecke, rvm.ist_situation, rvm.happy_bike_level, rvm.soll_massnahmen, rvm.massnahmen_kategorie, rvm.beschreibung, rvm.munichways_id, rvm.status_umsetzung, rvm.bezirk_nummer, rvm.bezirk_name, now() last_updated
 FROM radlvorrangnetz rv, radlvorrangnetz_masterliste rvm 
-where rv.cartodb_id=rvm.cartodbid_in_liste and rvm.mw_rv_strecke<>'-'
-order by rv.cartodb_id desc
+where rv.cartodb_id=rvm.cartodbid_in_liste 
+and rvm.mw_rv_strecke<>'-' -- 1. Kriterium IST-Netz
+-- and rvm.netztyp_plan_id in (1,2,3,4) -- 2. Kriterium PLAN-Netz
+-- and rvm.netztyp_ziel_id in (1,2,3,4) -- 3. Kriterium ZIEL-Netz
+order by rvm.munichways_id
 ```
 
 
