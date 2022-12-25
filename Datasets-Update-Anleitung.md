@@ -186,7 +186,7 @@ Für interaktive Karten mit Umaps.
 * https://umap.openstreetmap.de/de/map/radlvorrang-netz_33770
 * https://umap.openstreetmap.de/de/map/drangelgitter-umlaufgitter_33579
 
-*RadlVorrang-Netz Ist/Plan/Ziel exportieren*
+RadlVorrang-Netz Ist/Plan/Ziel exportieren:
 
 SQL-Anweisung:
 ```SQL
