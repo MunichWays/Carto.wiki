@@ -181,6 +181,18 @@ Im Channel 1-1_karten das erfolgte Update melden. … und feiern!
 
 ---------------------------------------------------------------------------------------------
 
+## x. Umap
+*RadlVorrang-Netz Ist/Plan/Ziel exportieren
+
+SQL-Anweisung:
+```SQL
+SELECT rv.the_geom, rvm.name, rvm.strecke, rvm.ist_situation, rvm.happy_bike_level, rvm.soll_massnahmen, rvm.massnahmen_kategorie_link, rvm.beschreibung, rvm.munichways_id, rvm.status_umsetzung, rvm.bezirk_nummer, rvm.bezirk_name, now() last_updated
+FROM radlvorrangnetz rv, radlvorrangnetz_masterliste rvm 
+where rv.cartodb_id=rvm.cartodbid_in_liste and rvm.mw_rv_strecke<>'-'
+order by rv.cartodb_id desc
+```
+
+
 ## x. Update QGIS https://radwegplanung-muenchen.de/ macht Michael 
 PostgreSQL DB auf Rechner mit QGIS-Server updaten
 
@@ -207,7 +219,6 @@ qgis_process run qgis:convertgeometrytype --INPUT=radlvorrangnetz_masterliste_V0
 echo "---------------------------Übertragung zur Datenbank"
 ogr2ogr -progress -overwrite -nln "Gesamtnetz_V4" -lco FID=cartodb_id -lco GEOMETRY_NAME=geom -lco SCHEMA=public -lco LAUNDER=NO -nlt LINESTRING -f "PostgreSQL" PG:"host=radwegplanung-muenchen.de port=5432 user=$DB_USER dbname=qgis_mw password=$DB_PASSWORD" radlvorrangnetz_masterliste_V04.korr.geojson
 echo "---------------------------Abschluss Übertragung zur Datenbank"
-
 echo "---------------------------Selektiere Radlvorrangnetz (netztyp 1)"
 ogr2ogr -where "netztyp='1_RadlVorrang-Strecke'" -f "GeoJSON" RVN_Netztyp1_korrigiert.geojson radlvorrangnetz_masterliste_V04.korr.geojson
 echo "---------------------------Reduziere auf Stadtgebiet München"
@@ -222,7 +233,6 @@ echo "---------------------------Übertrage Ergebnisse zur Datenbank"
 ogr2ogr -progress -overwrite -nln RVN_Netztyp1_Puffer_200m -lco FID=cartodb_id -lco GEOMETRY_NAME=geom -lco SCHEMA=public -lco LAUNDER=NO -nlt MultiPolygon -f PostgreSQL PG:"host=radwegplanung-muenchen.de port=5432 user=$DB_USER dbname=qgis_mw password=$DB_PASSWORD" RVN_Netztyp1_clipped_Puffer.geojson
 ogr2ogr -progress -overwrite -nln RVN_Netztyp1_Abdeckung -lco FID=cartodb_id -lco GEOMETRY_NAME=geom -lco SCHEMA=public -lco LAUNDER=NO -nlt MultiPolygon -f PostgreSQL PG:"host=radwegplanung-muenchen.de port=5432 user=$DB_USER dbname=qgis_mw password=$DB_PASSWORD" RVN_Netztyp1_Abdeckung.geojson
 ogr2ogr -progress -overwrite -nln RVN_Netztyp1_nicht_abgedeckt -lco FID=cartodb_id -lco GEOMETRY_NAME=geom -lco SCHEMA=public -lco LAUNDER=NO -nlt MultiPolygon -f PostgreSQL PG:"host=radwegplanung-muenchen.de port=5432 user=$DB_USER dbname=qgis_mw password=$DB_PASSWORD" RVN_Netztyp1_nicht_abgedeckt.geojson
-
 echo "---------------------------Selektiere Radlvorrangnetz (netztyp 1 + 2)"
 ogr2ogr -where "netztyp='1_RadlVorrang-Strecke' or netztyp='2_RadlVorrang-Netz'" -f "GeoJSON" RVN_korrigiert.geojson radlvorrangnetz_masterliste_V04.korr.geojson
 echo "---------------------------Reduziere auf Stadtgebiet München"
@@ -237,7 +247,6 @@ echo "---------------------------Übertrage Ergebnisse zur Datenbank"
 ogr2ogr -progress -overwrite -nln RVN_Puffer_200m -lco FID=cartodb_id -lco GEOMETRY_NAME=geom -lco SCHEMA=public -lco LAUNDER=NO -nlt MultiPolygon -f PostgreSQL PG:"host=radwegplanung-muenchen.de port=5432 user=$DB_USER dbname=qgis_mw password=$DB_PASSWORD" RVN_clipped_Puffer.geojson
 ogr2ogr -progress -overwrite -nln RVN_Abdeckung -lco FID=cartodb_id -lco GEOMETRY_NAME=geom -lco SCHEMA=public -lco LAUNDER=NO -nlt MultiPolygon -f PostgreSQL PG:"host=radwegplanung-muenchen.de port=5432 user=$DB_USER dbname=qgis_mw password=$DB_PASSWORD" RVN_Abdeckung.geojson
 ogr2ogr -progress -overwrite -nln RVN_nicht_abgedeckt -lco FID=cartodb_id -lco GEOMETRY_NAME=geom -lco SCHEMA=public -lco LAUNDER=NO -nlt MultiPolygon -f PostgreSQL PG:"host=radwegplanung-muenchen.de port=5432 user=$DB_USER dbname=qgis_mw password=$DB_PASSWORD" RVN_nicht_abgedeckt.geojson
-
 echo "---------------------------Selektiere Status AG Netzplanung beschlossen"
 ogr2ogr -where "status_netzplanung='Aufnahme'" -f "GeoJSON" Netzplanung_Aufnahme.geojson radlvorrangnetz_masterliste_V04.korr.geojson
 echo "---------------------------Reduziere auf Stadtgebiet München"
@@ -252,7 +261,6 @@ echo "---------------------------Übertrage Ergebnisse zur Datenbank"
 ogr2ogr -progress -overwrite -nln Netzplanung_Aufnahme_clipped_Puffer_200m -lco FID=cartodb_id -lco GEOMETRY_NAME=geom -lco SCHEMA=public -lco LAUNDER=NO -nlt MultiPolygon -f PostgreSQL PG:"host=radwegplanung-muenchen.de port=5432 user=$DB_USER dbname=rad_muenchen password=$DB_PASSWORD" Netzplanung_Aufnahme_clipped_Puffer_200m.geojson
 ogr2ogr -progress -overwrite -nln Netzplanung_Aufnahme_Abdeckung -lco FID=cartodb_id -lco GEOMETRY_NAME=geom -lco SCHEMA=public -lco LAUNDER=NO -nlt MultiPolygon -f PostgreSQL PG:"host=radwegplanung-muenchen.de port=5432 user=$DB_USER dbname=rad_muenchen password=$DB_PASSWORD" Netzplanung_Aufnahme_Abdeckung.geojson
 ogr2ogr -progress -overwrite -nln Netzplanung_Aufnahme_nicht_abgedeckt -lco FID=cartodb_id -lco GEOMETRY_NAME=geom -lco SCHEMA=public -lco LAUNDER=NO -nlt MultiPolygon -f PostgreSQL PG:"host=radwegplanung-muenchen.de port=5432 user=$DB_USER dbname=rad_muenchen password=$DB_PASSWORD" Netzplanung_Aufnahme_nicht_abgedeckt.geojson
-
 echo "---------------------------Selektiere Status AG Netzplanung beschlossen und offen"
 ogr2ogr -where "status_netzplanung='Aufnahme' or status_netzplanung='offen' or status_netzplanung='offener Punkt'" -f "GeoJSON" Netzplanung_mit_offen.geojson radlvorrangnetz_masterliste_V04.korr.geojson
 echo "---------------------------Reduziere auf Stadtgebiet München"
