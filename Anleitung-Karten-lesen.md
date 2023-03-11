@@ -10,7 +10,7 @@
 
 # Details zu Strecken ansehen
 * mit der Maus langsam über eine Strecke fahren bis das Handsymbol erscheint und klicken.
-* Es erscheint ein Fenster mit vielen Details zur Strecken und weiterführenden Links.
+* Es erscheint ein Fenster mit vielen Details zur Strecke und weiterführende Links.
 
 <img width="224" alt="image" src="https://user-images.githubusercontent.com/46649582/155388367-003d5b9f-31bb-44ec-b525-58379dbc666d.png">
 
