@@ -22,6 +22,25 @@ group by netztyp, happy_bike_level
 order by netztyp, happy_bike_level
 ```
 
+### 2023-04-10 OSM class:bicycle
+
+#### prüfen, ob versehentlich class_bicycle_mtb statt class_bicycle eingegeben wurde
+
+```SQL
+SELECT class_bicycle, class_bicycle_non_experienced, class_bicycle_mtb, class_bicycle_roadcycling
+, count(*)
+FROM public.osm_class_bicycle_2023_04_10
+group by class_bicycle, class_bicycle_non_experienced, class_bicycle_mtb, class_bicycle_roadcycling
+```
+--> erwartet: keine Einträge mit class_bicycle NULL
+
+#### Select wichtige Felder aus overpass turbo import
+
+```SQL
+SELECT cartodb_id, the_geom, id, id_1, name, class_bicycle, smoothness, highway, surface, bicycle, segregated, lit, oneway, cycleway, bicycle_road, oneway_bicycle, width, width_bicycle, cycleway_width
+FROM public.osm_class_bicycle_2023_04_10
+```
+
 ### 2022-09-10 Stadtteilzentren 
 
 * in QGIS als geojson exportiert (Layer speichern unter)
