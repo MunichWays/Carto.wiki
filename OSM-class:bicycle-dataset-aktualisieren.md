@@ -4,7 +4,7 @@ gehe zu http://overpass-turbo.eu/
 
 ### Abfrage ausführen
 
-class:bicycle - Abdeckungsgrad
+```python
 [out:json][timeout:25];
 // gather results
 (
@@ -17,6 +17,7 @@ class:bicycle - Abdeckungsgrad
 out body;
 >;
 out skel qt;
+```
 
 #### Exportieren als geojson
 Karte: Menü Exportieren > Aktuelle Kartenansicht
