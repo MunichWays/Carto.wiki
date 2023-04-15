@@ -24,7 +24,7 @@ Karte: Menü Exportieren > Aktuelle Kartenansicht
 
 ### geojson Datei in Carto imortieren
 
-### Insert von dataset _osm_class_bicycle_YYYY-MM-DD_ nach _osm_class_bicycle_ für die Karte
+Insert von dataset _osm_class_bicycle_YYYY-MM-DD_ nach _osm_class_bicycle_ für die Karte
 
 ```SQL
 truncate table osm_class_bicycle
