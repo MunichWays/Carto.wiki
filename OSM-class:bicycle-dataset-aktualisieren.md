@@ -1,4 +1,29 @@
-#### Insert von overpass turbo import nach osm_class_bicycle für die Karte
+## Overpass Turbo Export
+
+gehe zu http://overpass-turbo.eu/
+
+### Abfrage ausführen
+
+class:bicycle - Abdeckungsgrad
+[out:json][timeout:25];
+// gather results
+(
+  // query part for: “"class:bicycle"=*”
+  node["class:bicycle"]({{bbox}});
+  way["class:bicycle"]({{bbox}});
+  relation["class:bicycle"]({{bbox}});
+);
+// print results
+out body;
+>;
+out skel qt;
+
+#### Exportieren als geojson
+Karte: Menü Exportieren > Aktuelle Kartenansicht
+
+### geojson Datei in Carto imortieren
+
+### Insert von dataset _osm_class_bicycle_YYYY-MM-DD_ nach _osm_class_bicycle_ für die Karte
 
 ```SQL
 truncate table osm_class_bicycle
