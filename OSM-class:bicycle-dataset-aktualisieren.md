@@ -18,12 +18,15 @@ out body;
 >;
 out skel qt;
 ```
-Auf die Frage "zuviele Daten" auf trotzdem ausführen klicken.
+* Auf die Frage "zuviele Daten" auf trotzdem ausführen klicken.
+* lokal speichern als _osm_class_bicycle_YYYY-MM-DD.geojson_
 
 #### Exportieren als geojson
 Karte: Menü Exportieren > Aktuelle Kartenansicht
 
-### geojson Datei in Carto imortieren
+### geojson Datei in Carto importieren
+
+* In Carto Dataset hochladen, Menü folgen Reiter "Data", Button "New Dataset", "From a new connection/file": geojson > lokal gespeicherte Datei auswählen > "Connect Dataset"
 
 Insert von dataset _osm_class_bicycle_YYYY-MM-DD_ nach _osm_class_bicycle_ für die Karte
 
