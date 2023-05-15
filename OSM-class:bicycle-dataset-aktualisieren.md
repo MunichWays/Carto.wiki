@@ -19,10 +19,10 @@ out body;
 out skel qt;
 ```
 * Auf die Frage "zuviele Daten" auf trotzdem ausführen klicken.
-* lokal speichern als _osm_class_bicycle_YYYY-MM-DD.geojson_
 
 #### Exportieren als geojson
-Karte: Menü Exportieren > Aktuelle Kartenansicht
+* Karte: Menü Exportieren > Aktuelle Kartenansicht
+* lokal speichern als _osm_class_bicycle_YYYY-MM-DD.geojson_
 
 ### geojson Datei in Carto importieren
 
