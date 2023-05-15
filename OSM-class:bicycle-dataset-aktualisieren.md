@@ -27,6 +27,7 @@ out skel qt;
 ### geojson Datei in Carto importieren
 
 * In Carto Dataset hochladen, Menü folgen Reiter "Data", Button "New Dataset", "From a new connection/file": geojson > lokal gespeicherte Datei auswählen > "Connect Dataset"
+* gehe zum Dataset _osm_class_bicycle_ und öffne das SQL-Fenster
 
 Insert von dataset _osm_class_bicycle_YYYY-MM-DD_ nach _osm_class_bicycle_ für die Karte
 
@@ -42,3 +43,4 @@ SELECT cartodb_id, the_geom, id, id_1, name, class_bicycle, smoothness, highway,
 FROM public.osm_class_bicycle_2023_04_10
 ;
 ```
+* Datum _FROM public.osm_class_bicycle_2023_04_10_ auf die zuvor aktuell hochgeladene Datei einstellen
