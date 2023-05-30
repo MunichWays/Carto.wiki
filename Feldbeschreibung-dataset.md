@@ -1,4 +1,4 @@
-- Ablage Web: https://www.munichways.de//munways/2/App/radlvorrangnetz_masterliste_V06.geojson
+- Ablage Web: https://www.munichways.de//munways/2/App/radlvorrangnetz_masterliste_V07.geojson
 - Download Ordner Ablage Google-Drive: https://drive.google.com/drive/folders/1u4Q1dyMuB1n0j2_YgQxiK_xfLVC1VYE9?usp=sharing     
 
 ## radlvorrangnetz_masterliste
