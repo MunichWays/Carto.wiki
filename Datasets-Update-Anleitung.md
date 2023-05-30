@@ -160,7 +160,7 @@ order by rv.cartodb_id desc
 
 * Per FTP-Client (FileZilla) am Webspace in hosteurope anmelden. 
   * FTP Webspace Verzeichnis auswählen:  **/munways/2/App**
-  * Die lokal exportierten Dateien, "**radlvorrangnetz_masterliste_V06.geojson**", "**radlvorrangnetz_app_V04.geojson**" und "**radlvorrangnetz_app_V07.geojson**", auswählen (Dateigröße prüfen, sollte ähnlich groß sein)
+  * Die lokal exportierten Dateien, "**radlvorrangnetz_masterliste_V07.geojson**" und "**radlvorrangnetz_app_V07.geojson**", auswählen (Dateigröße prüfen, sollte ähnlich groß sein)
   * GEO-JSON-Dateien übertragen (bestehende überschreiben)
   * **App testen!** werden die Strecken geladen? Einstellungen "Radnetz neu laden"
 
