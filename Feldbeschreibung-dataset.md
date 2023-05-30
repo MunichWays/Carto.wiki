@@ -3,7 +3,7 @@
 
 ## radlvorrangnetz_masterliste
 ### radlvorrangnetz_masterliste_V07.geojson
-Änderung: ab 01.06.2023: Neue Felder: **, rvm.Restriktionen, rvm.Restriktionen_Bike_Level, rvm.Realisierung** 
+Änderung: ab 01.06.2023: Felder aufnehmen für Winterdienst: **, rvm.Restriktionen, rvm.Restriktionen_Bike_Level, rvm.Realisierung** 
 
 Relevante Felder aus radlvorrangnetz_masterliste plus Geom aus radlvorrangnetz:
 
