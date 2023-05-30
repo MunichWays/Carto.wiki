@@ -12,8 +12,9 @@ rv.cartodb_id, rv.the_geom, rvm.strassenansicht_klick_mich , rvm.name, rvm.strec
 , rvm.Massnahmen_Blatt, rvm.Massnahmen_Index, rvm.Prio_Gesamt, rvm.Neuralgischer_Punkt , rvm.kategorie_id, rvm.status_id, rvm.netztyp_id, rvm.Status_Netzplanung, rvm.rsv_boolean
 , rvm.Netztyp_Plan, rvm.Netztyp_Plan_ID, rvm.Netztyp_Ziel, rvm.Netztyp_Ziel_ID
 , rvm.Status_2019, rvm.Status_2020, rvm.Status_2021, rvm.Status_2022, rvm.Status_2023, rvm.Status_2024, rvm.Status_2025
-**, rvm.Restriktionen, rvm.Restriktionen_Bike_Level, rvm.Realisierung**
+, rvm.Restriktionen, rvm.Restriktionen_Bike_Level, rvm.Realisierung
 , now() last_updated 
+FROM radlvorrangnetz rv, radlvorrangnetz_masterliste rvm
 ```
 **in Matserliste aber nicht in radlvorrangnetz_masterliste_V07.geojson**
 
