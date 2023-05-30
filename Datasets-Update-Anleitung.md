@@ -105,7 +105,7 @@ Die SQL-Anweisung kopieren und einfügen. Dann auf "APPLY" unten rechts klicken.
 ## 3. GEO-JSON-Dateien für die App, QGIS von Michael und für GOAT exportieren
 * Dataset radlvorrangnetz öffnen und unten mit dem Schalter von “METADATA” auf “SQL” wechseln. 
 
-### 3a: Datei **V07** (Hauptdatei ab 06.2023)
+### 3a: Datei **masterliste_V07** (Hauptdatei ab 06.2023)
 - Neu V07 (05.2023): Restriktionen, Restriktionen_Bike_Level, Realisierung (für Winterdienst) sowie Status 2019-2025 (Zeitverlauf Umsetzung)
 - Neu V06 (05.2022): Massnahmen_Blatt, Massnahmen_Index (aus REM-Kriterien:  https://drive.google.com/drive/folders/1G8e9e_gKU5WQS6M8YMnbAdzrb0AYcmkA )
 - Neu V05 (05.2022): Netztyp_Plan, Netztyp_Plan_ID, Netztyp_Ziel, Netztyp_Ziel_ID
@@ -122,7 +122,7 @@ where rv.cartodb_id=rvm.cartodbid_in_liste
 order by rv.cartodb_id desc
 ```
 
-* exportieren als GEO-JSON-Datei und lokal speichern als "**radlvorrangnetz_masterliste_V07.geojson**" (V06 ab 01.06.2023)
+* exportieren als GEO-JSON-Datei und lokal speichern als "radlvorrangnetz_**masterliste_V07**.geojson" (V06 ab 01.06.2023)
 
 ~~### Optional Kopien für ältere App-Versionen~~
 ~~* exportieren als GEO-JSON-Datei und lokal speichern als "**radlvorrangnetz_masterliste_V06.geojson**" (V06 01.05.2022 bis 30.05.2023)~~
@@ -130,7 +130,7 @@ order by rv.cartodb_id desc
 ~~Datei **V04** (Hauptdatei 03.2021 bis 04.2022)~~
 ~~* exportieren als GEO-JSON-Datei und lokal speichern als "**radlvorrangnetz_masterliste_V04.geojson**" (V04 ab 21.03.2021)~~
 
-### 3b: App-Datei (V07 abgespeckt)
+### 3b: App-Datei (**app_V07** abgespeckt)
 Nur die relevanten Felder für die App aus radlvorrangnetz_masterliste plus Geom aus radlvorrangnetz
 
 **App V07** plus neues Feld Strecken_Link
@@ -141,9 +141,9 @@ where rv.cartodb_id=rvm.cartodbid_in_liste and rvm.farbe <> 'grau'
 order by rv.cartodb_id desc
 ``` 
 
-* exportieren als GEO-JSON-Datei und lokal speichern als "**radlvorrangnetz_app_V07.geojson**". V07 ab 22.11.2022 mit App-Version 1.1.2(18)
+* exportieren als GEO-JSON-Datei und lokal speichern als "radlvorrangnetz_**app_V07**.geojson". V07 ab 22.11.2022 mit App-Version 1.1.2(18)
 
-Noch bis Ende 2022 für ältere App-Versionen V04 exportieren:
+~~Noch bis Ende 2022 für ältere App-Versionen V04 exportieren:~~
 
 ```SQL
 SELECT rv.cartodb_id, rv.the_geom, rvm.name, rvm.strecke, rvm.MW_RV_Strecke, rvm.ist_situation, rvm.happy_bike_level, rvm.soll_massnahmen, rvm.massnahmen_kategorie_link, rvm.beschreibung, rvm.munichways_id, rvm.status_umsetzung, rvm.links, rvm.farbe, rvm.mapillary_img_id, rvm.bezirk_nummer, rvm.bezirk_name, rvm.netztyp_id, now() last_updated
@@ -151,7 +151,7 @@ FROM radlvorrangnetz rv, radlvorrangnetz_masterliste rvm
 where rv.cartodb_id=rvm.cartodbid_in_liste and rvm.farbe <> 'grau'
 order by rv.cartodb_id desc
 ``` 
-* exportieren als GEO-JSON-Datei und lokal speichern als "**radlvorrangnetz_app_V04.geojson**" (V04 ab 21.03.2021 bereit, verwendet ab App-Version 0.0.9 bis V 1.1.1(17))
+~~* exportieren als GEO-JSON-Datei und lokal speichern als "**radlvorrangnetz_app_V04.geojson**" (V04 ab 21.03.2021 bereit, verwendet ab App-Version 0.0.9 bis V 1.1.1(17)~~
 
 
 ## 4. Upload auf Webserver und Download-Verzeichnis im Google-Drive
