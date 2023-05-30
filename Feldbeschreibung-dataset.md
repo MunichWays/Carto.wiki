@@ -1,16 +1,26 @@
-### radlvorrangnetz_masterliste_V06.geojson
-Änderung: ab 01.05.2022: Neue Felder: **Massnahmen_Blatt**, **Massnahmen_Index** (aus REM-Kriterien: https://drive.google.com/drive/folders/1G8e9e_gKU5WQS6M8YMnbAdzrb0AYcmkA )
+- Ablage Web: https://www.munichways.de//munways/2/App/radlvorrangnetz_masterliste_V06.geojson
+- Download Ordner Ablage Google-Drive: https://drive.google.com/drive/folders/1u4Q1dyMuB1n0j2_YgQxiK_xfLVC1VYE9?usp=sharing     
+
+## radlvorrangnetz_masterliste
+### radlvorrangnetz_masterliste_V07.geojson
+Änderung: ab 01.06.2023: Neue Felder: **, rvm.Restriktionen, rvm.Restriktionen_Bike_Level, rvm.Realisierung** 
 
 Relevante Felder aus radlvorrangnetz_masterliste plus Geom aus radlvorrangnetz:
 
 rv.cartodb_id, rv.the_geom, rvm.strassenansicht_klick_mich , rvm.name, rvm.strecke, rvm.MW_RV_Strecke, rvm.ist_situation, rvm.happy_bike_level, rvm.soll_massnahmen, rvm.massnahmen_kategorie_link, rvm.beschreibung, rvm.munichways_id , rvm.status_umsetzung, rvm.bezirk_link, rvm.links , rvm.netztyp, rvm.plan_netztyp_id, rvm.farbe, rvm.rsv_strecke, rvm.alternative, rvm.viel_Kfz , rvm.bild, rvm.mapillary_link, rvm.Mapillary_Img_ID , rvm.bezirk_region, rvm.bezirk_nummer, rvm.bezirk_name , rvm.massnahmen_kategorie
-, **rvm.Massnahmen_Blatt**, **rvm.Massnahmen_Index**, rvm.Prio_Gesamt, rvm.Neuralgischer_Punkt , rvm.kategorie_id, rvm.status_id, rvm.netztyp_id, rvm.Status_Netzplanung, rvm.rsv_boolean
+, rvm.Massnahmen_Blatt, rvm.Massnahmen_Index, rvm.Prio_Gesamt, rvm.Neuralgischer_Punkt , rvm.kategorie_id, rvm.status_id, rvm.netztyp_id, rvm.Status_Netzplanung, rvm.rsv_boolean
 , rvm.Netztyp_Plan, rvm.Netztyp_Plan_ID, rvm.Netztyp_Ziel, rvm.Netztyp_Ziel_ID
+**, rvm.Restriktionen, rvm.Restriktionen_Bike_Level, rvm.Realisierung**
 , now() last_updated 
 
-- Ablage Web: https://www.munichways.com//munways/2/App/radlvorrangnetz_masterliste_V06.geojson
-- Download Ordner Ablage Google-Drive: https://drive.google.com/drive/folders/1u4Q1dyMuB1n0j2_YgQxiK_xfLVC1VYE9?usp=sharing     
- 
+**in Matserliste aber nicht in radlvorrangnetz_masterliste_V07.geojson**
+
+rvm.Sortierung, rvm.cartodbid_in_liste, rvm.Neben_BAs, rvm.RSV_Nr, rvm.MW_RV_Nr, rvm.MW_RV_Zusatz, rvm.Kategorie_Gruppe, rvm.Status_Datum, rvm.Wer_trackt, rvm.Zeit_Horizont, rvm.Umfrage_2019, rvm.Prio_Sicherheit, rvm.Prio_Effizienz, rvm.Prio_Machbarkeit, rvm.Prio_Netz, rvm.interne_Vermerke, rvm.Status_Netzplanung, rvm.LHM_Hauptroute_2020 , rvm.Check_Cartodbid
+
+
+### radlvorrangnetz_masterliste_V06.geojson
+Änderung: ab 01.05.2022: Neue Felder: **Massnahmen_Blatt**, **Massnahmen_Index** (aus REM-Kriterien: https://drive.google.com/drive/folders/1G8e9e_gKU5WQS6M8YMnbAdzrb0AYcmkA ) 
+
 ### radlvorrangnetz_masterliste_V05.geojson
 
 Änderung: ab 18.04.2022: Neue Felder **Netztyp_Plan**, **Netztyp_Ziel**, **Netztyp_Plan_ID**, **Netztyp_Ziel_ID**
@@ -41,7 +51,8 @@ relevante Felder aus radlvorrangnetz_masterliste plus Geom aus radlvorrangnetz
 
 rv.cartodb_id, rv.the_geom, rvm.strassenansicht_klick_mich , rvm.name, rvm.strecke, **rvm.MW_RV_Strecke**, rvm.ist_situation, rvm.happy_bike_level, rvm.soll_massnahmen, rvm.massnahmen_kategorie_link, rvm.beschreibung, rvm.munichways_id , rvm.status_umsetzung, rvm.bezirk_link, rvm.links , rvm.netztyp, rvm.plan_netztyp_id, rvm.farbe, rvm.rsv_strecke, rvm.alternative, rvm.viel_Kfz , rvm.bild, rvm.mapillary_link , Mapillary_Img_ID , rvm.bezirk_region, rvm.bezirk_nummer, rvm.bezirk_name , rvm.massnahmen_kategorie, rvm.Prio_Gesamt, rvm.Neuralgischer_Punkt , rvm.kategorie_id, rvm.status_id, rvm.netztyp_id, rvm.rsv_boolean, now() last_updated
 
-### radlvorrangnetz_app_V03.geojson und radlvorrangnetz_app_V04.geojson
+## radlvorrangnetz_app
+### radlvorrangnetz_app_V04.geojson
 
 radlvorrangnetz_app_V04.geojson plus Feld **rvm.MW_RV_Strecke**  ab 21.03.2021 
 
@@ -58,20 +69,14 @@ Nicht enthalten:
 
 nicht benötigt, enthält 1:1 das dataset radlvorrangnetz mit den geodaten plus cartodb_id, name, farbe und netztyp_id
 
+## Carto
 Diese Daten sind direkt bei Carto erhältlich, weil das dataset radlvorrangnetz öffenlich (public) ist.
 
 - https://munichways.carto.com/datasets
 - https://munichways.carto.com/tables/radlvorrangnetz/public
 
-### Masterliste alle Felder aus der GoogleDrive Tabelle
-
-rvm.Sortierung, rvm.cartodbid_in_liste, rvm.MunichWays_ID, rvm.Name, rvm.IST_Situation, rvm.SOLL_Massnahmen, rvm.Massnahmen_Kategorie, rvm.Farbe, rvm.Happy_Bike_Level, rvm.Beschreibung, rvm.Bild, rvm.Mapillary_Link, rvm.Links, rvm.Bezirk_Nummer, rvm.Bezirk_Region, rvm.Bezirk_Name, rvm.Neben_BAs, rvm.Netztyp, rvm.Plan_Netztyp_ID, rvm.RSV_Strecke, rvm.RSV_Nr, rvm.Alternative, rvm.Strecke, rvm.MW_RV_Strecke, rvm.MW_RV_Nr, rvm.MW_RV_Zusatz, rvm.Kategorie_Gruppe, rvm.viel_Kfz, rvm.Status_Umsetzung, rvm.Status_Datum, rvm.Wer_trackt, rvm.Realisierung, rvm.Zeit_Horizont, rvm.Prio_Gesamt, rvm.Umfrage_2019, rvm.Prio_Sicherheit, rvm.Prio_Effizienz, rvm.Prio_Machbarkeit, rvm.Prio_Netz, rvm.Neuralgischer_Punkt, rvm.interne_Vermerke, rvm.Status_Netzplanung, rvm.LHM_Hauptroute_2020, rvm.Kategorie_ID, rvm.Status_ID, rvm.Netztyp_ID, rvm.Check_Cartodbid, rvm.Strassenansicht_klick_mich, Mapillary_Img_ID, rvm.Massnahmen_Kategorie_Link, rvm.Bezirk_Link, rvm.rsv_boolean
-
-**in Matserliste aber nicht in radlvorrangnetz_masterliste_V04.geojson**
-
-rvm.Sortierung, rvm.cartodbid_in_liste, rvm.Neben_BAs, rvm.RSV_Nr, rvm.MW_RV_Nr, rvm.MW_RV_Zusatz, rvm.Kategorie_Gruppe, rvm.Status_Datum, rvm.Wer_trackt, rvm.Realisierung, rvm.Zeit_Horizont, rvm.Umfrage_2019, rvm.Prio_Sicherheit, rvm.Prio_Effizienz, rvm.Prio_Machbarkeit, rvm.Prio_Netz, rvm.interne_Vermerke, rvm.Status_Netzplanung, rvm.LHM_Hauptroute_2020 **, Restriktionen, Restriktionen_Bike_Level** , rvm.Check_Cartodbid
-
 --------------------------------------
+## Historie
 
 ### 2021-01-13: Migration gesamtnetz V02 --> radlvorrangnetz / radlvorrangnetz_masterliste V03
 
