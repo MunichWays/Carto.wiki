@@ -107,8 +107,6 @@ Die SQL-Anweisung kopieren und einfügen. Dann auf "APPLY" unten rechts klicken.
 
 ### 3a: Datei **masterliste_V07** (Hauptdatei ab 06.2023)
 - Neu V07 (05.2023): Restriktionen, Restriktionen_Bike_Level, Realisierung (für Winterdienst) sowie Status 2019-2025 (Zeitverlauf Umsetzung)
-- Neu V06 (05.2022): Massnahmen_Blatt, Massnahmen_Index (aus REM-Kriterien:  https://drive.google.com/drive/folders/1G8e9e_gKU5WQS6M8YMnbAdzrb0AYcmkA )
-- Neu V05 (05.2022): Netztyp_Plan, Netztyp_Plan_ID, Netztyp_Ziel, Netztyp_Ziel_ID
 
 ```SQL
 SELECT rv.cartodb_id, rv.the_geom, rvm.strassenansicht_klick_mich , rvm.name, rvm.strecke, rvm.MW_RV_Strecke, rvm.ist_situation, rvm.happy_bike_level, rvm.soll_massnahmen, rvm.massnahmen_kategorie_link, rvm.beschreibung, rvm.munichways_id , rvm.status_umsetzung, rvm.bezirk_link, rvm.links , rvm.netztyp, rvm.plan_netztyp_id, rvm.farbe, rvm.rsv_strecke, rvm.alternative, rvm.viel_Kfz , rvm.bild, rvm.mapillary_link, rvm.Mapillary_Img_ID , rvm.bezirk_region, rvm.bezirk_nummer, rvm.bezirk_name , rvm.massnahmen_kategorie
@@ -124,8 +122,10 @@ order by rv.cartodb_id desc
 
 * exportieren als GEO-JSON-Datei und lokal speichern als "radlvorrangnetz_**masterliste_V07**.geojson" (V06 ab 01.06.2023)
 
-~~### Optional Kopien für ältere App-Versionen~~
+~~### Optional Kopien für ältere Versionen~~
 ~~* exportieren als GEO-JSON-Datei und lokal speichern als "**radlvorrangnetz_masterliste_V06.geojson**" (V06 01.05.2022 bis 30.05.2023)~~
+- Neu V06 (05.2022): Massnahmen_Blatt, Massnahmen_Index (aus REM-Kriterien:  https://drive.google.com/drive/folders/1G8e9e_gKU5WQS6M8YMnbAdzrb0AYcmkA )
+- Neu V05 (05.2022): Netztyp_Plan, Netztyp_Plan_ID, Netztyp_Ziel, Netztyp_Ziel_ID
 
 ~~Datei **V04** (Hauptdatei 03.2021 bis 04.2022)~~
 ~~* exportieren als GEO-JSON-Datei und lokal speichern als "**radlvorrangnetz_masterliste_V04.geojson**" (V04 ab 21.03.2021)~~
