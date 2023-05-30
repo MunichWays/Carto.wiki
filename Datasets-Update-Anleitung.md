@@ -106,7 +106,7 @@ Die SQL-Anweisung kopieren und einfügen. Dann auf "APPLY" unten rechts klicken.
 * Dataset radlvorrangnetz öffnen und unten mit dem Schalter von “METADATA” auf “SQL” wechseln. 
 
 ### 3a: Datei **V07** (Hauptdatei ab 06.2023)
-- Neu V07 (05.2023): Restriktionen, Restriktionen_Bike_Level, Realisierung (für Winterdienst)
+- Neu V07 (05.2023): Restriktionen, Restriktionen_Bike_Level, Realisierung (für Winterdienst) sowie Status 2019-2025 (Zeitverlauf Umsetzung)
 - Neu V06 (05.2022): Massnahmen_Blatt, Massnahmen_Index (aus REM-Kriterien:  https://drive.google.com/drive/folders/1G8e9e_gKU5WQS6M8YMnbAdzrb0AYcmkA )
 - Neu V05 (05.2022): Netztyp_Plan, Netztyp_Plan_ID, Netztyp_Ziel, Netztyp_Ziel_ID
 
@@ -122,9 +122,11 @@ where rv.cartodb_id=rvm.cartodbid_in_liste
 order by rv.cartodb_id desc
 ```
 
-* exportieren als GEO-JSON-Datei und lokal speichern als "**radlvorrangnetz_masterliste_V06.geojson**" (V06 ab 01.05.2022)
+* exportieren als GEO-JSON-Datei und lokal speichern als "**radlvorrangnetz_masterliste_V07.geojson**" (V06 ab 01.06.2023)
 
 ~~### Optional Kopien für ältere App-Versionen~~
+~~* exportieren als GEO-JSON-Datei und lokal speichern als "**radlvorrangnetz_masterliste_V06.geojson**" (V06 01.05.2022 bis 30.05.2023)~~
+
 ~~Datei **V04** (Hauptdatei 03.2021 bis 04.2022)~~
 ~~* exportieren als GEO-JSON-Datei und lokal speichern als "**radlvorrangnetz_masterliste_V04.geojson**" (V04 ab 21.03.2021)~~
 
