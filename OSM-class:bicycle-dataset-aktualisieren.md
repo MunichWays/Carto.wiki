@@ -50,3 +50,4 @@ FROM public.osm_class_bicycle_2023_04_10
 * öffne Enbene "OSM (class_bicycle)"
 * gehe zu "Legend"
 * ändere im Titel den aktuellen Stand, Beispiel: "Stand 12.06.2023"
+* klicke "Publish" > "Update"
