@@ -43,4 +43,10 @@ SELECT cartodb_id, the_geom, id, id_1, name, class_bicycle, smoothness, highway,
 FROM public.osm_class_bicycle_2023_04_10
 ;
 ```
-* Datum _FROM public.osm_class_bicycle_2023_04_10_ auf die zuvor aktuell hochgeladene Datei einstellen
+* Datum _FROM public.osm_class_bicycle_2023_04_10_ auf die zuvor aktuell hochgeladene Datei einstellen und ausführen
+
+### Karte Radnetzvergleich 
+* gehe zu Maps "Radnetzvergleich (Radnetzvergleich (OSM/REM/MunichWays)
+* öffne Enbene "OSM (class_bicycle)"
+* gehe zu "Legend"
+* ändere im Titel den aktuellen Stand, Beispiel: "Stand 12.06.2023"
