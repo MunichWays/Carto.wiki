@@ -1,6 +1,7 @@
 ## Overpass Turbo Export
+genutzt in https://t1p.de/Radnetzvergleich
 
-gehe zu http://overpass-turbo.eu/
+* gehe zu http://overpass-turbo.eu/
 
 ### Abfrage ausführen
 
@@ -51,3 +52,5 @@ FROM public.osm_class_bicycle_2023_04_10
 * gehe zu "Legend"
 * ändere im Titel den aktuellen Stand, Beispiel: "Stand 12.06.2023"
 * klicke "Publish" > "Update"
+
+Ergebnis prüfen in https://t1p.de/Radnetzvergleich
