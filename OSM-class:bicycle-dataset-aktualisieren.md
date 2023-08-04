@@ -21,16 +21,18 @@ out skel qt;
 ```
 * Auf die Frage "zuviele Daten" auf trotzdem ausführen klicken.
 
-#### Exportieren als geojson
+#### Exportieren als kml
 * Karte: Menü Exportieren > Aktuelle Kartenansicht
-* lokal speichern als _osm_class_bicycle_YYYY-MM-DD.geojson_
+* speichern als <**osm_class_bicycle_munich**> im Ordner Google Drive unter [\MunichWays_Dateien_geteilt\RadlVorrang-Netz\Download ](https://drive.google.com/drive/folders/1u4Q1dyMuB1n0j2_YgQxiK_xfLVC1VYE9?usp=sharing).
+* diese Datei wird automatisch in Carto alle 24 Stunden syncronisiert
 
-### geojson Datei in Carto importieren
+Alt nicht mehr nötig ab 04.08.2023
+~~### geojson Datei in Carto importieren~~
 
-* In Carto Dataset hochladen, Menü folgen Reiter "Data", Button "New Dataset", "From a new connection/file": geojson > lokal gespeicherte Datei auswählen > "Connect Dataset"
-* gehe zum Dataset _osm_class_bicycle_ und öffne das SQL-Fenster
+~~* In Carto Dataset hochladen, Menü folgen Reiter "Data", Button "New Dataset", "From a new connection/file": geojson > lokal gespeicherte Datei~~ auswählen > "Connect Dataset"~~
+~~* gehe zum Dataset _osm_class_bicycle_ und öffne das SQL-Fenster~~
 
-Insert von dataset _osm_class_bicycle_YYYY-MM-DD_ nach _osm_class_bicycle_ für die Karte
+~~Insert von dataset _osm_class_bicycle_YYYY-MM-DD_ nach _osm_class_bicycle_ für die Karte~~
 
 ```SQL
 truncate table osm_class_bicycle
@@ -46,11 +48,11 @@ FROM public.osm_class_bicycle_2023_04_10
 ```
 * Datum _FROM public.osm_class_bicycle_2023_04_10_ auf die zuvor aktuell hochgeladene Datei einstellen und ausführen
 
-### Karte Radnetzvergleich 
-* gehe zu Maps "Radnetzvergleich (Radnetzvergleich (OSM/REM/MunichWays)
-* öffne Enbene "OSM (class_bicycle)"
-* gehe zu "Legend"
-* ändere im Titel den aktuellen Stand, Beispiel: "Stand 12.06.2023"
-* klicke "Publish" > "Update"
+~~### Karte Radnetzvergleich~~ 
+~~* gehe zu Maps "Radnetzvergleich (Radnetzvergleich (OSM/REM/MunichWays)~~
+~~* öffne Enbene "OSM (class_bicycle)"~~
+~~* gehe zu "Legend"~~
+~~* ändere im Titel den aktuellen Stand, Beispiel: "Stand 12.06.2023"~~
+~~* klicke "Publish" > "Update"~~
 
 Ergebnis prüfen in https://t1p.de/Radnetzvergleich
