@@ -182,13 +182,44 @@ Zusätzlich die lokal exportierten Dateien, "**radlvorrangnetz_masterliste_V06.g
 
 * Download Ordner Ablage MunichWays Google-Drive \RadlVorrang-Netz\Download: https://drive.google.com/drive/folders/1u4Q1dyMuB1n0j2_YgQxiK_xfLVC1VYE9?usp=sharing
 
-## 5. In Slack veröffentlichen
+## 5. OSM class:bicycle exportieren
+genutzt in https://t1p.de/Radnetzvergleich
+
+* gehe zu http://overpass-turbo.eu/
+
+### Abfrage ausführen
+
+```python
+[out:json][timeout:25];
+// gather results
+(
+  // query part for: “"class:bicycle"=*”
+  node["class:bicycle"]({{bbox}});
+  way["class:bicycle"]({{bbox}});
+  relation["class:bicycle"]({{bbox}});
+);
+// print results
+out body;
+>;
+out skel qt;
+```
+* Auf die Frage "zuviele Daten" auf trotzdem ausführen klicken.
+
+### Exportieren als kml
+* Karte: Menü Exportieren > Aktuelle Kartenansicht
+* speichern als <**osm_class_bicycle_munich**> im Ordner Google Drive unter [\MunichWays_Dateien_geteilt\RadlVorrang-Netz\Download ](https://drive.google.com/drive/folders/1u4Q1dyMuB1n0j2_YgQxiK_xfLVC1VYE9?usp=sharing).
+* diese Datei wird automatisch in Carto alle 24 Stunden syncronisiert
+
+Das Ergebnis ist am nächsten Tag in der Carto-Karte OSM-Abgleich sichtbar in [https://t1p.de/Radnetzvergleich](https://t1p.de/Radnetzvergleich)
+
+
+## 6. In Slack veröffentlichen
 Im Channel 1-1_karten das erfolgte Update melden. … und feiern!
 [Slack Channel 1-1_karten](https://app.slack.com/client/TEEE4HJ83/CEDR3EVA4)
 
 ---------------------------------------------------------------------------------------------
 
-## 6. Umap optional
+## 7. Umap optional
 Für interaktive Karten mit Umaps.
 * https://umap.openstreetmap.de/de/map/radlvorrang-netz_33770
 * https://umap.openstreetmap.de/de/map/drangelgitter-umlaufgitter_33579
