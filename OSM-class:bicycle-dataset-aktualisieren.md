@@ -26,6 +26,8 @@ out skel qt;
 * speichern als <**osm_class_bicycle_munich**> im Ordner Google Drive unter [\MunichWays_Dateien_geteilt\RadlVorrang-Netz\Download ](https://drive.google.com/drive/folders/1u4Q1dyMuB1n0j2_YgQxiK_xfLVC1VYE9?usp=sharing).
 * diese Datei wird automatisch in Carto alle 24 Stunden syncronisiert
 
+Ergebnis prüfen in [https://t1p.de/Radnetzvergleich](https://t1p.de/Radnetzvergleich)
+
 Alt nicht mehr nötig ab 04.08.2023
 
 ~~### geojson Datei in Carto importieren~~
