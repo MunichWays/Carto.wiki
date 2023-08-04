@@ -27,6 +27,7 @@ out skel qt;
 * diese Datei wird automatisch in Carto alle 24 Stunden syncronisiert
 
 Alt nicht mehr nötig ab 04.08.2023
+
 ~~### geojson Datei in Carto importieren~~
 
 ~~* In Carto Dataset hochladen, Menü folgen Reiter "Data", Button "New Dataset", "From a new connection/file": geojson > lokal gespeicherte Datei~~ auswählen > "Connect Dataset"~~
@@ -34,19 +35,19 @@ Alt nicht mehr nötig ab 04.08.2023
 
 ~~Insert von dataset _osm_class_bicycle_YYYY-MM-DD_ nach _osm_class_bicycle_ für die Karte~~
 
-```SQL
-truncate table osm_class_bicycle
-```
+~~```SQL~~
+~~truncate table osm_class_bicycle~~
+~~```~~
 
-```SQL
+~~```SQL~~
 insert into osm_class_bicycle (
   cartodb_id, the_geom, id, id_1, name, class_bicycle, smoothness, highway, surface, bicycle, segregated, lit, oneway, cycleway, bicycle_road, oneway_bicycle, width, width_bicycle, cycleway_width
   )
 SELECT cartodb_id, the_geom, id, id_1, name, class_bicycle, smoothness, highway, surface, bicycle, segregated, lit, oneway, cycleway, bicycle_road, oneway_bicycle, width, width_bicycle, cycleway_width
 FROM public.osm_class_bicycle_2023_04_10
 ;
-```
-* Datum _FROM public.osm_class_bicycle_2023_04_10_ auf die zuvor aktuell hochgeladene Datei einstellen und ausführen
+~~```~~
+~~* Datum _FROM public.osm_class_bicycle_2023_04_10_ auf die zuvor aktuell hochgeladene Datei einstellen und ausführen~~
 
 ~~### Karte Radnetzvergleich~~ 
 ~~* gehe zu Maps "Radnetzvergleich (Radnetzvergleich (OSM/REM/MunichWays)~~
