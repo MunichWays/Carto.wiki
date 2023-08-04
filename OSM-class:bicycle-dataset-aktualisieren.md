@@ -21,12 +21,12 @@ out skel qt;
 ```
 * Auf die Frage "zuviele Daten" auf trotzdem ausführen klicken.
 
-#### Exportieren als kml
+### Exportieren als kml
 * Karte: Menü Exportieren > Aktuelle Kartenansicht
 * speichern als <**osm_class_bicycle_munich**> im Ordner Google Drive unter [\MunichWays_Dateien_geteilt\RadlVorrang-Netz\Download ](https://drive.google.com/drive/folders/1u4Q1dyMuB1n0j2_YgQxiK_xfLVC1VYE9?usp=sharing).
 * diese Datei wird automatisch in Carto alle 24 Stunden syncronisiert
 
-Ergebnis prüfen in [https://t1p.de/Radnetzvergleich](https://t1p.de/Radnetzvergleich)
+Das Ergebnis ist am nächsten Tag in der Carto-Karte OSM-Abgleich sichtbar in [https://t1p.de/Radnetzvergleich](https://t1p.de/Radnetzvergleich)
 
 Alt nicht mehr nötig ab 04.08.2023
 
@@ -57,5 +57,3 @@ FROM public.osm_class_bicycle_2023_04_10
 ~~* gehe zu "Legend"~~
 ~~* ändere im Titel den aktuellen Stand, Beispiel: "Stand 12.06.2023"~~
 ~~* klicke "Publish" > "Update"~~
-
-Ergebnis prüfen in https://t1p.de/Radnetzvergleich
