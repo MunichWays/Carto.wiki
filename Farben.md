@@ -19,15 +19,15 @@ Green City grün: #3AAA35, rgb(58, 170, 53)
 
 * grün=gemütlich: #298a63, CMYK 80/23/70/5 , RGB 41/138/99 (relativ dunkel, damit auch in Parks noch gut sichtbar) oder #11ff00, Status Dunkelgün: #298a63
 * gelb = akzeptabel: #fbba00, (helles Orange zur besseren Erkennbarkeit)
-* rot = stressig : #f44336
+* rot = stressig : #f44336, alternativ #ff7066: blasser
 * schwarz = sehr stressig  #000000
 * grau = Plan/Lücke: #828998, (MunichWays grau ist zu hell: #9c9d9f)
 
 #### OSM Abgleich -Cass:bicycle
 * grün = 2: #00d880: Neon leuchtend, auch Geschützter-Radweg 
 * gelb = 1: #eeff00: Neon leuchtend
-* rot = -1: #ff7066: blasser
-* schwarz = -2: 
+* rot = -1: f34bdc: pink
+* schwarz = -2: a26f56: dunkelbraun
 
 ### Plan Phase 1
 * gemütlich  blau: #4d8ecf
