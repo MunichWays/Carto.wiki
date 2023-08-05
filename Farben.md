@@ -15,12 +15,19 @@ Green City grün: #3AAA35, rgb(58, 170, 53)
 ## Carto Farben:
 
 ### Happy-Bike-Level
+#### MunichWays
 
-* gemütlich grün: #298a63, CMYK 80/23/70/5 , RGB 41/138/99 (relativ dunkel, damit auch in Parks noch gut sichtbar), alternativ Neon leuchtend: #00d880: (Geschützter-Radweg) oder #11ff00, Status Dunkelgün: #298a63
-* durchschnittlich gelb: #fbba00, (helles Orange zur besseren Erkennbarkeit), alternativ Neon leuchtend: #eeff00
-* stressig rot: #f44336, alternativ blasser: #ff7066
-* sehr stressig schwarz #000000
-* Plan/Lücke grau: #828998, (MunichWays grau ist zu hell: #9c9d9f)
+* grün=gemütlich: #298a63, CMYK 80/23/70/5 , RGB 41/138/99 (relativ dunkel, damit auch in Parks noch gut sichtbar) oder #11ff00, Status Dunkelgün: #298a63
+* gelb = akzeptabel: #fbba00, (helles Orange zur besseren Erkennbarkeit), alternativ Neon leuchtend: #eeff00
+* rot = stressig : #f44336, alternativ blasser: #ff7066
+* schwarz = sehr stressig  #000000
+* grau = Plan/Lücke: #828998, (MunichWays grau ist zu hell: #9c9d9f)
+
+#### OSM Abgleich -Cass:bicycle
+* grün = 2: #00d880: Neon leuchtend, auch Geschützter-Radweg 
+* gelb = 1: 
+* rot = -1: 
+* schwarz = -2: 
 
 ### Plan Phase 1
 * gemütlich  blau: #4d8ecf
