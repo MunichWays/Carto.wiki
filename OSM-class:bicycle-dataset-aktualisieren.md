@@ -21,6 +21,8 @@ out skel qt;
 ```
 * Auf die Frage "zuviele Daten" auf trotzdem ausführen klicken.
 
+siehe weitere overpass turbo abfragen im OSM Wiki: https://github.com/MunichWays/OSM/wiki/Overpass-turbo
+
 ### Exportieren als kml
 * Karte: Menü Exportieren > Aktuelle Kartenansicht
 * speichern als <**osm_class_bicycle_munich**> im Ordner Google Drive unter [\MunichWays_Dateien_geteilt\RadlVorrang-Netz\Download ](https://drive.google.com/drive/folders/1u4Q1dyMuB1n0j2_YgQxiK_xfLVC1VYE9?usp=sharing).
