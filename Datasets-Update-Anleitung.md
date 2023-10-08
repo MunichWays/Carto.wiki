@@ -189,6 +189,9 @@ genutzt in https://t1p.de/Radnetzvergleich
 
 ### Abfrage ausführen
 
+* stelle den Kartenausschnitt auf München mit Umgebung ein
+* kopieren die folgende Abfage in das Abfragefeld
+
 ```python
 [out:json][timeout:25];
 // gather results
@@ -203,10 +206,10 @@ out body;
 >;
 out skel qt;
 ```
-* Auf die Frage "zuviele Daten" auf trotzdem ausführen klicken.
+* klicke auf "Ausführen". Auf die Frage "zu viele Daten" auf trotzdem ausführen klicken.
 
-### Exportieren als kml
-* Karte: Menü Exportieren > Aktuelle Kartenansicht
+### Exportieren als geojson
+* Karte: Menü "Export" > Daten > GeoJSON > Download
 * speichern als <**osm_class_bicycle_munich**> im Ordner Google Drive unter [\MunichWays_Dateien_geteilt\RadlVorrang-Netz\Download ](https://drive.google.com/drive/folders/1u4Q1dyMuB1n0j2_YgQxiK_xfLVC1VYE9?usp=sharing).
 * diese Datei wird automatisch in Carto alle 24 Stunden syncronisiert
 
