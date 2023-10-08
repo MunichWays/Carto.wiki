@@ -60,6 +60,15 @@ MunichWays Farben oder OSM Abgleich class:bicycle
 * durchschnittlich: gelb: #fbba00
 * bereits OK: grün: #298a63
 ----------------
+### OSM Abgleich
+Zum Abgleich mit den Daten aus der Masterliste müssen die OSM-Farben etwas anders aussehen, um Lücken oder unterschiede zu erkennen.
+in der Karte https://t1p.de/Radnetzvergleich die beiden Layer an und ausschalten zum vergleichen.
+
+* grün=gemütlich: #298a63 (dunkelgrün)
+* gelb = akzeptabel: #fbba00 (dunkler, leicht beige)
+* rot = stressig: #ff7066 (dunkel orange)
+* schwarz = sehr stressig #772700 (heller, dunkelbraun)
+-----------------
 
 ### Straßenfarbe für Visualisierung von Radwegen:
 Radweg grün Holger:
