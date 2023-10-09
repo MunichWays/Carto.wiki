@@ -209,9 +209,9 @@ out skel qt;
 * klicke auf "Ausführen". Auf die Frage "zu viele Daten" auf trotzdem ausführen klicken.
 
 ### Exportieren als GeoJSON
-* Karte: Menü "Export" > Daten > GeoJSON > Download
-* speichern als <**osm_class_bicycle_munich**> im Ordner Google Drive unter [\MunichWays_Dateien_geteilt\RadlVorrang-Netz\Download ](https://drive.google.com/drive/folders/1u4Q1dyMuB1n0j2_YgQxiK_xfLVC1VYE9?usp=sharing).
-* diese Datei wird automatisch in Carto alle 24 Stunden syncronisiert
+* Karte: Menü "Export" > Daten > GeoJSON > Download und lokal speichern als <**osm_class_bicycle_munich_V01**>
+* im FTP Webspace Verzeichnis ablegen:  **/munways/2/App**. Diese Datei wird automatisch in Carto alle 24 Stunden syncronisiert
+* zusätzlich ablegen im Ordner **Google Drive** unter [\MunichWays_Dateien_geteilt\RadlVorrang-Netz\Download ](https://drive.google.com/drive/folders/1u4Q1dyMuB1n0j2_YgQxiK_xfLVC1VYE9?usp=sharing).
 
 Das Ergebnis ist am nächsten Tag in der Carto-Karte OSM-Abgleich sichtbar in [https://t1p.de/Radnetzvergleich](https://t1p.de/Radnetzvergleich).
 Mehr Beschreibungen und Beispiele zu overpass turbo in [github MunichWays OSM Wiki](https://github.com/MunichWays/OSM/wiki/Overpass-turbo). 
