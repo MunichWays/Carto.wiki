@@ -157,7 +157,7 @@ order by rv.cartodb_id desc
 genutzt in https://t1p.de/Radnetzvergleich
 
 * gehe zu http://overpass-turbo.eu/
-* und stelle den Kartenausschnitt auf München (Munich im Suchfekd) mit Umgebung ein (oder verwende diesen Link https://overpass-turbo.eu/s/1BKW)
+* und stelle den Kartenausschnitt auf München mit Umgebung ein - Munich im Suchfekd eigeben, oder verwende diesen Link https://overpass-turbo.eu/s/1BKW/)
 
 ### Abfrage ausführen
 
@@ -195,8 +195,9 @@ Mehr Beschreibungen und Beispiele zu overpass turbo in [github MunichWays OSM Wi
 
 * Per FTP-Client (FileZilla) am Webspace in hosteurope anmelden. 
   * FTP Webspace Verzeichnis auswählen:  **/munways/2/App**
-  * Die lokal exportierten Dateien, "**radlvorrangnetz_masterliste_V07.geojson**" und "**radlvorrangnetz_app_V07.geojson**", auswählen (Dateigröße prüfen, sollte ähnlich groß sein)
+  * Die lokal exportierten Dateien, "**radlvorrangnetz_masterliste_V07.geojson**", "**radlvorrangnetz_app_V07.geojson**" und **osm_class_bicycle_munich_V01.geojson**, auswählen (Dateigröße prüfen, sollte ähnlich groß sein)
   * GEO-JSON-Dateien übertragen (bestehende überschreiben)
+  * Die Datei **osm_class_bicycle_munich_V01** wird automatisch in Carto alle 24 Stunden syncronisiert
   * **App testen!** werden die Strecken geladen? Einstellungen "Radnetz neu laden"
 
 Diese Dateien werden werden von der MunichWays App und von GOAT automatisch geladen und angezeigt. Hinweis: Es kann einige Minuten dauern, bis die Anzeige in der App aktualisiert ist (zum testen App starten und unter Einstellungen im Hauptmenü auf "Karte neu laden" klicken.
@@ -213,7 +214,7 @@ Diese Dateien werden werden von der MunichWays App und von GOAT automatisch gela
 
 ### 5b: Im Google-Drive Download-Verzeichnis ablegen
 
-Zusätzlich die lokal exportierten Dateien, "**radlvorrangnetz_masterliste_V06.geojson**", "**radlvorrangnetz_app_V04.geojson**" und "**radlvorrangnetz_app_V07.geojson**" in unserem Download-Verzeichnis ablegen (Google Drive unter [\MunichWays_Dateien_geteilt\RadlVorrang-Netz\Download ](https://drive.google.com/drive/folders/1u4Q1dyMuB1n0j2_YgQxiK_xfLVC1VYE9?usp=sharing). Diese Datei verwendet Michael Hälsig für die Aktualisierung in QGIS https://radwegplanung-muenchen.de/ . Die App-Dateien sind als Backup gedacht, falls es mit den Dateien im ftp-Verzeichnis ein Problem gibt. 
+Zusätzlich die lokal exportierten Dateien, "**radlvorrangnetz_masterliste_V07.geojson**", "**radlvorrangnetz_app_V04.geojson**", "**radlvorrangnetz_app_V07.geojson**" und **osm_class_bicycle_munich_V01.geojson** in unserem Download-Verzeichnis ablegen (Google Drive unter [\MunichWays_Dateien_geteilt\RadlVorrang-Netz\Download ](https://drive.google.com/drive/folders/1u4Q1dyMuB1n0j2_YgQxiK_xfLVC1VYE9?usp=sharing). Die Datei verwendet Michael Hälsig für die Aktualisierung in QGIS https://radwegplanung-muenchen.de/ . Die App-Dateien sind als Backup gedacht, falls es mit den Dateien im ftp-Verzeichnis ein Problem gibt. 
 
 * Download Ordner Ablage MunichWays Google-Drive \RadlVorrang-Netz\Download: https://drive.google.com/drive/folders/1u4Q1dyMuB1n0j2_YgQxiK_xfLVC1VYE9?usp=sharing
 
