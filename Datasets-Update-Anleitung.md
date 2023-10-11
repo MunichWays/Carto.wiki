@@ -32,7 +32,7 @@ HAVING COUNT(*) > 1
 ORDER BY COUNT(*)
 ```
 
---> erwartet: nur x Fälle mit null (05.2023 37 Fälle) aber **keine cartodbid_in_liste** als Ergebnis
+--> erwartet: nur x Fälle mit null (10.2023 36 Fälle) aber **keine cartodbid_in_liste** als Ergebnis
 --> falls doch Behebung: mehrfache cartodbid_in_liste in der Masterliste löschen 
 
 ~~**1.3 Eintrag ohne Linie**~~
@@ -153,36 +153,7 @@ order by rv.cartodb_id desc
 ``` 
 * exportieren als GEO-JSON-Datei und lokal speichern als "**radlvorrangnetz_app_V04.geojson**" (V04 ab 21.03.2021 bereit, verwendet ab App-Version 0.0.9 bis V 1.1.1(17)
 
-
-## 4. Upload auf Webserver und Download-Verzeichnis im Google-Drive
-
-### 4a: FTP-Upload
-
-* Per FTP-Client (FileZilla) am Webspace in hosteurope anmelden. 
-  * FTP Webspace Verzeichnis auswählen:  **/munways/2/App**
-  * Die lokal exportierten Dateien, "**radlvorrangnetz_masterliste_V07.geojson**" und "**radlvorrangnetz_app_V07.geojson**", auswählen (Dateigröße prüfen, sollte ähnlich groß sein)
-  * GEO-JSON-Dateien übertragen (bestehende überschreiben)
-  * **App testen!** werden die Strecken geladen? Einstellungen "Radnetz neu laden"
-
-Diese Dateien werden werden von der MunichWays App und von GOAT automatisch geladen und angezeigt. Hinweis: Es kann einige Minuten dauern, bis die Anzeige in der App aktualisiert ist (zum testen App starten und unter Einstellungen im Hauptmenü auf "Karte neu laden" klicken.
-* Ablage Web: https://www.munichways.de/munways/2/App/ (nur per API, nicht per Browser aufrufbar)
-* App:
-  * [Google/Android](https://play.google.com/store/apps/details?id=com.munichways.app)
-  * [iPhone/iOS](https://apps.apple.com/us/app/munichways/id1534934984?ign-itsct=apps_box&ign-itscg=30200)
-* GOAT: Zur Karte: https://muenchen.open-accessibility.org/
-  * Klicke unten auf Layer und wähle „Street Level Quality“ – „Radwegequalität (MunichWays)“
-
-~~* zusätzlich neueste masterliste in LHM Ordner hochladen~~
-~~* Ablage Web: https://www.munichways.de/munways/lhm (ftp client: /www/munways/lhm)~~
-~~* nur die aktuelle Masterliste: "radlvorrangnetz_masterliste_V....geojson"~~
-
-### 4b: Im Google-Drive Download-Verzeichnis ablegen
-
-Zusätzlich die lokal exportierten Dateien, "**radlvorrangnetz_masterliste_V06.geojson**", "**radlvorrangnetz_app_V04.geojson**" und "**radlvorrangnetz_app_V07.geojson**" in unserem Download-Verzeichnis ablegen (Google Drive unter [\MunichWays_Dateien_geteilt\RadlVorrang-Netz\Download ](https://drive.google.com/drive/folders/1u4Q1dyMuB1n0j2_YgQxiK_xfLVC1VYE9?usp=sharing). Diese Datei verwendet Michael Hälsig für die Aktualisierung in QGIS https://radwegplanung-muenchen.de/ . Die App-Dateien sind als Backup gedacht, falls es mit den Dateien im ftp-Verzeichnis ein Problem gibt. 
-
-* Download Ordner Ablage MunichWays Google-Drive \RadlVorrang-Netz\Download: https://drive.google.com/drive/folders/1u4Q1dyMuB1n0j2_YgQxiK_xfLVC1VYE9?usp=sharing
-
-## 5. OSM class:bicycle exportieren
+## 4. OSM class:bicycle exportieren
 genutzt in https://t1p.de/Radnetzvergleich
 
 * gehe zu http://overpass-turbo.eu/
@@ -216,6 +187,35 @@ out skel qt;
 Das Ergebnis ist am nächsten Tag in der Carto-Karte OSM-Abgleich sichtbar in [https://t1p.de/Radnetzvergleich](https://t1p.de/Radnetzvergleich).
 Mehr Beschreibungen und Beispiele zu overpass turbo in [github MunichWays OSM Wiki](https://github.com/MunichWays/OSM/wiki/Overpass-turbo). 
 
+
+
+## 5. Upload auf Webserver und Download-Verzeichnis im Google-Drive
+
+### 5a: FTP-Upload
+
+* Per FTP-Client (FileZilla) am Webspace in hosteurope anmelden. 
+  * FTP Webspace Verzeichnis auswählen:  **/munways/2/App**
+  * Die lokal exportierten Dateien, "**radlvorrangnetz_masterliste_V07.geojson**" und "**radlvorrangnetz_app_V07.geojson**", auswählen (Dateigröße prüfen, sollte ähnlich groß sein)
+  * GEO-JSON-Dateien übertragen (bestehende überschreiben)
+  * **App testen!** werden die Strecken geladen? Einstellungen "Radnetz neu laden"
+
+Diese Dateien werden werden von der MunichWays App und von GOAT automatisch geladen und angezeigt. Hinweis: Es kann einige Minuten dauern, bis die Anzeige in der App aktualisiert ist (zum testen App starten und unter Einstellungen im Hauptmenü auf "Karte neu laden" klicken.
+* Ablage Web: https://www.munichways.de/munways/2/App/ (nur per API, nicht per Browser aufrufbar)
+* App:
+  * [Google/Android](https://play.google.com/store/apps/details?id=com.munichways.app)
+  * [iPhone/iOS](https://apps.apple.com/us/app/munichways/id1534934984?ign-itsct=apps_box&ign-itscg=30200)
+* GOAT: Zur Karte: https://muenchen.open-accessibility.org/
+  * Klicke unten auf Layer und wähle „Street Level Quality“ – „Radwegequalität (MunichWays)“
+
+~~* zusätzlich neueste masterliste in LHM Ordner hochladen~~
+~~* Ablage Web: https://www.munichways.de/munways/lhm (ftp client: /www/munways/lhm)~~
+~~* nur die aktuelle Masterliste: "radlvorrangnetz_masterliste_V....geojson"~~
+
+### 5b: Im Google-Drive Download-Verzeichnis ablegen
+
+Zusätzlich die lokal exportierten Dateien, "**radlvorrangnetz_masterliste_V06.geojson**", "**radlvorrangnetz_app_V04.geojson**" und "**radlvorrangnetz_app_V07.geojson**" in unserem Download-Verzeichnis ablegen (Google Drive unter [\MunichWays_Dateien_geteilt\RadlVorrang-Netz\Download ](https://drive.google.com/drive/folders/1u4Q1dyMuB1n0j2_YgQxiK_xfLVC1VYE9?usp=sharing). Diese Datei verwendet Michael Hälsig für die Aktualisierung in QGIS https://radwegplanung-muenchen.de/ . Die App-Dateien sind als Backup gedacht, falls es mit den Dateien im ftp-Verzeichnis ein Problem gibt. 
+
+* Download Ordner Ablage MunichWays Google-Drive \RadlVorrang-Netz\Download: https://drive.google.com/drive/folders/1u4Q1dyMuB1n0j2_YgQxiK_xfLVC1VYE9?usp=sharing
 
 ## 6. In Slack veröffentlichen
 Im Channel 1-1_karten das erfolgte Update melden. … und feiern!
