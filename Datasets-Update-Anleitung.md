@@ -194,7 +194,7 @@ out skel qt;
 * Per FTP-Client (FileZilla) am Webspace in hosteurope anmelden. 
   * FTP Webspace Verzeichnis auswählen:  **/munways/2/App**
   * Die lokal exportierten Dateien, "**radlvorrangnetz_masterliste_V07.geojson**", "**radlvorrangnetz_app_V04.geojson**", "**radlvorrangnetz_app_V07.geojson**" und "**osm_class_bicycle_munich_V01.geojson**", auswählen (Dateigröße prüfen, sollte ähnlich groß sein)
-  * GEO-JSON-Dateien übertragen (bestehende überschreiben)
+  * GEO-JSON-Dateien übertragen (bestehende in *_previous.geojson umbenennen).
 
 * Die notwendigen Dateien werden werden von der MunichWays App und von GOAT automatisch geladen und angezeigt.
 * Die Datei "**osm_class_bicycle_munich_V01**.goejson" wird automatisch in Carto alle 24 Stunden syncronisiert
