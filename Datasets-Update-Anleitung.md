@@ -157,10 +157,10 @@ order by rv.cartodb_id desc
 genutzt in https://t1p.de/Radnetzvergleich
 
 * gehe zu http://overpass-turbo.eu/
+* und stelle den Kartenausschnitt auf München (Munich im Suchfekd) mit Umgebung ein (oder verwende diesen Link https://overpass-turbo.eu/s/1BKW)
 
 ### Abfrage ausführen
 
-* stelle den Kartenausschnitt auf München mit Umgebung ein
 * kopieren die folgende Abfage in das Abfragefeld
 
 ```python
