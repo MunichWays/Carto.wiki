@@ -203,12 +203,13 @@ out skel qt;
 
 * **App testen!**
   * **Hinweis:** Es kann einige Minuten dauern, bis die Anzeige in der App aktualisiert ist. Zum testen App starten und unter Einstellungen im Hauptmenü auf "Karte neu laden" klicken.
-  * Ablage Web: https://www.munichways.de/munways/2/App/ (nur per API, nicht per Browser aufrufbar)
-  * App:
-    * [Google/Android](https://play.google.com/store/apps/details?id=com.munichways.app)
-    * [iPhone/iOS](https://apps.apple.com/us/app/munichways/id1534934984?ign-itsct=apps_box&ign-itscg=30200)
-  * GOAT: Zur Karte: https://muenchen.open-accessibility.org/
-    * Klicke unten auf Layer und wähle „Street Level Quality“ – „Radwegequalität (MunichWays)“
+
+* Ablage Web: https://www.munichways.de/munways/2/App/ (nur per API, nicht per Browser aufrufbar)
+* App:
+  * [Google/Android](https://play.google.com/store/apps/details?id=com.munichways.app)
+  * [iPhone/iOS](https://apps.apple.com/us/app/munichways/id1534934984?ign-itsct=apps_box&ign-itscg=30200)
+* GOAT: Zur Karte: https://muenchen.open-accessibility.org/
+  * Klicke unten auf Layer und wähle „Street Level Quality“ – „Radwegequalität (MunichWays)“
 
 ~~* zusätzlich neueste masterliste in LHM Ordner hochladen~~
 ~~* Ablage Web: https://www.munichways.de/munways/lhm (ftp client: /www/munways/lhm)~~
@@ -216,9 +217,9 @@ out skel qt;
 
 ### 5b: Im Google-Drive Download-Verzeichnis ablegen
 
-Zusätzlich die lokal exportierten Dateien, "**radlvorrangnetz_masterliste_V07.geojson**", "**radlvorrangnetz_app_V04.geojson**", "**radlvorrangnetz_app_V07.geojson**" und "**osm_class_bicycle_munich_V01.geojson**" in unserem Download-Verzeichnis ablegen (Google Drive unter [\MunichWays_Dateien_geteilt\RadlVorrang-Netz\Download ](https://drive.google.com/drive/folders/1u4Q1dyMuB1n0j2_YgQxiK_xfLVC1VYE9?usp=sharing). Die Datei verwendet Michael Hälsig für die Aktualisierung in QGIS https://radwegplanung-muenchen.de/ . Die App-Dateien sind als Backup gedacht, falls es mit den Dateien im ftp-Verzeichnis ein Problem gibt. 
-
-* Download Ordner Ablage MunichWays Google-Drive \RadlVorrang-Netz\Download: https://drive.google.com/drive/folders/1u4Q1dyMuB1n0j2_YgQxiK_xfLVC1VYE9?usp=sharing
+Zusätzlich die lokal exportierten Dateien, "**radlvorrangnetz_masterliste_V07.geojson**", "**radlvorrangnetz_app_V04.geojson**", "**radlvorrangnetz_app_V07.geojson**" und "**osm_class_bicycle_munich_V01.geojson**" in unserem "Google Drive" Download-Verzeichnis unter [\MunichWays_Dateien_geteilt\RadlVorrang-Netz\Download ](https://drive.google.com/drive/folders/1u4Q1dyMuB1n0j2_YgQxiK_xfLVC1VYE9?usp=sharing) ablegen.
+* Die Masterliste verwendet Michael Hälsig für die Aktualisierung in QGIS https://radwegplanung-muenchen.de/.
+* Die App-Dateien sind als Backup gedacht, falls es mit den Dateien im ftp-Verzeichnis ein Problem gibt. 
 
 
 ## 6. In Slack veröffentlichen
