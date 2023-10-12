@@ -197,7 +197,7 @@ out skel qt;
   * GEO-JSON-Dateien übertragen (bestehende in *_previous.geojson umbenennen).
 
 * Die notwendigen Dateien werden werden von der MunichWays App und von GOAT automatisch geladen und angezeigt.
-* Die Datei "**osm_class_bicycle_munich_V01**.goejson" wird automatisch in Carto alle 24 Stunden syncronisiert
+* Die Datei "**osm_class_bicycle_munich_V01**.geojson" wird automatisch in Carto alle 24 Stunden syncronisiert
   * Das Ergebnis ist am nächsten Tag in der Carto-Karte OSM-Abgleich sichtbar in [https://t1p.de/Radnetzvergleich](https://t1p.de/Radnetzvergleich).
   * Mehr Beschreibungen und Beispiele zu overpass turbo in [github MunichWays OSM Wiki](https://github.com/MunichWays/OSM/wiki/Overpass-turbo). 
 
