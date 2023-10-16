@@ -165,7 +165,7 @@ genutzt in https://t1p.de/Radnetzvergleich
 
 ### Abfrage ausführen
 
-* kopieren die folgende Abfage in das Abfragefeld
+* kopiere die folgende Abfage in das Abfragefeld
 
 ```python
 [out:json][timeout:25];
@@ -204,7 +204,7 @@ out skel qt;
 * **App testen!**
   * **Hinweis:** Es kann einige Minuten dauern, bis die Anzeige in der App aktualisiert ist. Zum testen App starten und unter Einstellungen im Hauptmenü auf "Karte neu laden" klicken.
 
-* Ablage Web: https://www.munichways.de/munways/2/App/ (nur per API, nicht per Browser aufrufbar)
+* Ablage Web: https://www.munichways.de/App/ (nur per API, nicht per Browser aufrufbar)
 * App:
   * [Google/Android](https://play.google.com/store/apps/details?id=com.munichways.app)
   * [iPhone/iOS](https://apps.apple.com/us/app/munichways/id1534934984?ign-itsct=apps_box&ign-itscg=30200)
