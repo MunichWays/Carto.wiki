@@ -229,9 +229,9 @@ Im Channel 1-1_karten das erfolgte Update melden. … und feiern!
 ---------------------------------------------------------------------------------------------
 
 ## 7. Umap optional
-Für interaktive Karten mit Umaps.
-* https://umap.openstreetmap.de/de/map/radlvorrang-netz_33770
-* https://umap.openstreetmap.de/de/map/drangelgitter-umlaufgitter_33579
+Für interaktive Karten mit Umaps nur bei Bedarf aktualisieren.
+* https://t1p.de/draengelgitter
+* https://t1p.de/fahrradparken
 
 RadlVorrang-Netz Ist/Plan/Ziel exportieren:
 
