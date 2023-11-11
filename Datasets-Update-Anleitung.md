@@ -161,21 +161,22 @@ order by rv.cartodb_id desc
 genutzt in https://t1p.de/Radnetzvergleich
 
 * gehe zu http://overpass-turbo.eu/
-* und stelle den Kartenausschnitt auf München mit Umgebung ein - Munich im Suchfekd eigeben, oder verwende diesen [Link](https://overpass-turbo.eu/s/1BKW)
+* und stelle den Kartenausschnitt auf München mit Umgebung ein - Munich im Suchfeld eingeben, oder verwende diesen [Link](https://overpass-turbo.eu/s/1DfP)
 
 ### Abfrage ausführen
 
-* kopiere die folgende Abfage in das Abfragefeld
+* kopiere die folgende Abfrage in das Abfragefeld
 
 ```python
 [out:json][timeout:25];
 // gather results
 (
+  area[admin_level=4]["name"="Bayern"]->.boundaryarea;
   // query part for: “"class:bicycle"=*”
-  node["class:bicycle"]({{bbox}});
-  way["class:bicycle"]({{bbox}});
-  relation["class:bicycle"]({{bbox}});
-);
+  node(area.boundaryarea)["class:bicycle"];
+  way(area.boundaryarea)["class:bicycle"];
+  relation(area.boundaryarea)["class:bicycle"];
+);    
 // print results
 out body;
 >;
