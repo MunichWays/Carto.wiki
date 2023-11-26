@@ -228,8 +228,13 @@ Im Channel 1-1_karten das erfolgte Update melden. … und feiern!
 [Slack Channel 1-1_karten](https://app.slack.com/client/TEEE4HJ83/CEDR3EVA4)
 
 ---------------------------------------------------------------------------------------------
+## 7. RadlNavi optional
+OSM Daten im Routing von RadlNavi aktualisieren. Die Aktualisierung vom RadlNavi ist automatisiert. Diese kann über GitHub getriggert werden. Dazu muss ein neues Release erstellt werden.
+* gehe zur Release Seite: https://github.com/MunichWays/radlnavi/releases
+* Ausführlich Anleitung unter https://github.com/MunichWays/radlnavi/wiki
 
-## 7. Umap optional
+
+## 8. Umap optional
 Für interaktive Karten mit Umaps nur bei Bedarf aktualisieren.
 * https://t1p.de/draengelgitter
 * https://t1p.de/fahrradparken
