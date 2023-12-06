@@ -158,14 +158,12 @@ order by rv.cartodb_id desc
 
 
 ## 4. OSM class:bicycle exportieren
-genutzt in https://t1p.de/Radnetzvergleich
-
-* gehe zu http://overpass-turbo.eu/
-* und stelle den Kartenausschnitt auf München mit Umgebung ein - Munich im Suchfeld eingeben, oder verwende diesen [Link](https://overpass-turbo.eu/s/1DfP)
+genutzt in https://t1p.de/Radnetzvergleich und in [IST RadlVorrang-Netz Karte](https://t1p.de/radlvorrangnetz)
 
 ### Abfrage ausführen
 
-* kopiere die folgende Abfrage in das Abfragefeld
+* die unten angegebene Abfrage ist bereits eingestellt in diesem [Link](https://overpass-turbo.eu/s/1DfP)
+* oder gehe zu http://overpass-turbo.eu/ und kopiere die folgende Abfrage in das Abfragefeld
 
 ```python
 [out:json][timeout:25];
