@@ -231,6 +231,12 @@ OSM Daten im Routing von RadlNavi aktualisieren. Die Aktualisierung vom RadlNavi
 * gehe zur Release Seite: https://github.com/MunichWays/radlnavi/releases
 * Ausführlich Anleitung unter https://github.com/MunichWays/radlnavi/wiki
 
+In Kurzform:
+* "Draft a new release" klicken
+* Dropdown "Choose a tag" klicken und Tag "Vnn" eingeben
+* Release Titel "vnn: Update OSM data"
+* "Publish release" klicken
+
 
 ## 8. Umap optional
 Für interaktive Karten mit Umaps nur bei Bedarf aktualisieren.
