@@ -8,25 +8,32 @@ Aktueller Arbeitsstand:
 /* Im Dataset radlvorrangnetz_masterliste unten mit dem Schalter von “METADATA” auf “SQL” wechseln.
 1.1 Linie (the_geom) in Carto rv, aber nicht in Masterliste (rvm)
 oder andersherum (z.B. Zeile wurde in Masterliste versehentlich gelöscht oder überschrieben) */
+```SQL
 select rv.cartodb_id, rv.name, rv.farbe from `carto-dw-ac-yq8go6t4.shared.radlvorrangnetz` rv 
 where rv.cartodb_id not in (select cartodbid_in_liste  from `carto-dw-ac-yq8go6t4.shared.RadlVorrangNetzMasterliste` where cartodbid_in_liste >0)
 order by rv.cartodb_id
 ;
+```
 --> erwartet: keine Datensätze gefunden
 
 /* Doppelte cartodbid_in_liste */
+```SQL
 SELECT cartodbid_in_liste, COUNT(*)
 FROM `carto-dw-ac-yq8go6t4.shared.RadlVorrangNetzMasterliste` rvm
 GROUP BY cartodbid_in_liste
 HAVING COUNT(*) > 1
 ORDER BY COUNT(*)
 ;
+```
 --> erwartet: nur x Fälle mit null (10.2023 35 Fälle) aber keine cartodbid_in_liste als Ergebnis --> falls doch Behebung: mehrfache cartodbid_in_liste in der Masterliste löschen
 
 -- 2. Update datasets
 -- 2a Update dataset radlvorrangnetz_visualisieren
+```SQL
 truncate table `carto-dw-ac-yq8go6t4.shared.radlvorrangnetz_visualisieren`;
+```
 -- Alle Datensätze in radlvorrangnetz_visualisieren einfügen
+```SQL
 insert into `carto-dw-ac-yq8go6t4.shared.radlvorrangnetz_visualisieren` ( 
   cartodb_id, geom, strassenansicht_klick_mich, name, strecke, ist_situation, happy_bike_level, soll_massnahmen, massnahmen_kategorie_link, massnahmen_kategorie, kategorie_id
   , beschreibung, munichways_id, status_umsetzung, bezirk_link, neuralgischer_punkt, links
@@ -48,9 +55,11 @@ FROM `carto-dw-ac-yq8go6t4.shared.radlvorrangnetz` rv, `carto-dw-ac-yq8go6t4.sha
 where rv.cartodb_id=rvm.cartodbid_in_liste
 order by rv.cartodb_id desc
 ;
+```
 --------------------------------------------------------
 -- 3a: Datei masterliste_V07 (Hauptdatei ab 06.2023)
 -- Neu V07 (06.2023): Restriktionen, Restriktionen_Bike_Level, Realisierung (für Winterdienst) sowie Status 2019-2025 (Zeitverlauf Umsetzung)
+```SQL
 SELECT rv.cartodb_id, rv.geom, ST_AsGeoJSON(rv.geom) AS geom_geojson, rvm.strassenansicht_klick_mich , rvm.name, rvm.strecke, rvm.MW_RV_Strecke, rvm.ist_situation, rvm.happy_bike_level, rvm.soll_massnahmen, rvm.massnahmen_kategorie_link, rvm.beschreibung, rvm.munichways_id , rvm.status_umsetzung, rvm.bezirk_link, rvm.links , rvm.netztyp, rvm.plan_netztyp_id, rvm.farbe, rvm.rsv_strecke, rvm.alternative, rvm.viel_Kfz , rvm.bild, rvm.mapillary_link, rvm.Mapillary_Img_ID , rvm.bezirk_region, rvm.bezirk_nummer, rvm.bezirk_name , rvm.massnahmen_kategorie
 , rvm.Massnahmen_Blatt, rvm.Massnahmen_Index, rvm.Prio_Gesamt, rvm.Neuralgischer_Punkt , rvm.kategorie_id, rvm.status_id, rvm.netztyp_id, rvm.Status_Netzplanung, rvm.rsv_boolean
 , rvm.Netztyp_Plan, rvm.Netztyp_Plan_ID, rvm.Netztyp_Ziel, rvm.Netztyp_Ziel_ID
@@ -61,6 +70,7 @@ FROM  `carto-dw-ac-yq8go6t4.shared.radlvorrangnetz` rv, `carto-dw-ac-yq8go6t4.sh
 where rv.cartodb_id=rvm.cartodbid_in_liste
 order by rv.cartodb_id desc
 ;
+```
 --> exportieren als GEO-JSON-Datei und lokal speichern als "radlvorrangnetz_masterliste_V08.geojson" (V08 ab 01.01.2024 per BigQuery)
 -----------------------------------------------------------
 -- SDK Google Cloud CLI installieren: https://cloud.google.com/sdk/docs/install-sdk?hl=de
