@@ -1,6 +1,8 @@
 ab 2024 wechseln wir schrittweise vom alten Carto account (https://munichways.carto.com, user munichways) zum neuen Carto mit Google BigQuery Integration.
 * https://pinea.app.carto.com/
 * User mail@munichways.de
+* BigQuery: gehe im Hauptmenü links zu "Connections" (Projekt: carto-dw-ac-yq8go6t4)
+* klicke auf den Button "Access console", verwende dazu deinen eigenen gmail Benutzer
 
 Aktueller Arbeitsstand:
 
