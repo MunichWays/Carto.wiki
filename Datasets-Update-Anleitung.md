@@ -138,7 +138,7 @@ Nur die relevanten Felder für die App aus radlvorrangnetz_masterliste plus Geom
 
 **App V07** plus neues Feld Strecken_Link
 
-2023-12-27 Workaround mapillary_img_id explicit als Text ausgeben bis zum Fix in der nächsten App Version. Bug in Version 2.0.0(24)
+2023-12-27 Workaround mapillary_img_id explizit als Text ausgeben bis zum Fix in der nächsten App Version. Bug in Version 2.0.0(24)
 ```SQL
 SELECT rv.cartodb_id, rv.the_geom, rvm.name, rvm.strecke, rvm.MW_RV_Strecke, rvm.ist_situation, rvm.happy_bike_level, rvm.soll_massnahmen, rvm.massnahmen_kategorie_link, rvm.beschreibung, rvm.munichways_id, rvm.status_umsetzung, rvm.links, rvm.farbe
 , rvm.mapillary_img_id::text as mapillary_img_id
