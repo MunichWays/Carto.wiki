@@ -82,14 +82,16 @@ order by rv.cartodb_id desc
 --> offen 2023-12-29: wie bekommen wir die alten geoJSON Dateien erzeugt. radlvorrangnetz_masterliste_Vnn.geojson", "radlvorrangnetz_app_Vnn.geojson"
 ```
 
-### Export als CSV
+### geoJSON Datei erstellen
+#### Export als CSV
 - https://pinea.app.carto.com/workflows "Export-Master-csv"
 - url der csv Datei ist zu finden in BigQuery unter "workflows..." als "WORKFLOW_...._result. Vorschau, Beispiel url https://storage.cloud.google.com/carto-tnt-gcp-europe-west1-export-storage/2a6840c3-ecd6-433b-ac2c-bd3dc6a52686-000000000000.csv
 - lokal speichern
-- geoJSON umwandeln, wie? test mit QGIS
+- geoJSON umwandeln, wie? 
+#### geoJSON umwandeln - test mit QGIS
 - QGIS (version 3.34.2-Prizren):
 - Strg+Umschlt+T = Menü "Layer" > "Layer hinzufügen" > "Getrennte Textdatei als Layer hinzufügen"
-- lokale csv Datei auswählen, (falls nicht vorausgefüllt "Geometrie-KBS" auswählen > Button unten "Hinzufügen"
+- lokale csv Datei auswählen, (falls nicht vorausgefüllt "Geometrie-KBS" auswählen) > Button unten "Hinzufügen"
 - importierten Layer mit rechter Maustaste anklicken
 - "Export" > "Objekt speichern als" wählen
 - Format GeoJSON ist voreingestellt
