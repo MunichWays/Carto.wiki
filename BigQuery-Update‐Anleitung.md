@@ -96,4 +96,20 @@ order by rv.cartodb_id desc
 - "Export" > "Objekt speichern als" wählen
 - Format GeoJSON ist voreingestellt
 - "Dateiname" samt Speicherort wählen
-- "Geometrietyp" Linie auswählen!  
+- "Geometrietyp" Linie auswählen!  und OK klicken
+
+Nächste Schritte:
+- in QGIS ist Gdal enthalten, damit soll die Umwandlung per console gehen: 
+
+`ogr2ogr -f "GeoJSON" output_file_name.geojson input_file_name.csv`
+
+Das ganze sollte am Ende viel viel einfacher gehen. Im Grunde haben wir 3 Quellen:
+- googleDrive Sheet "RadlVorrangNetz_Masterliste" mit den Metadaten
+- Carto Dataset Tabelle "radlvorranetz" mit den geo Koordinaten
+- OSM class:bicycle per overpass turbo Abfrage
+
+Und wir haben 3 Anwendungen:
+- Carto Maps: nutzt derzeit dataset "radlvorrangnetz_visualisieren"
+- App MunichWays: nutzt derzeit geoJSON Datei "radlvorrangnetz_app_V07.geojson" aus https://www.munichways.de/App/ 
+- radwegplanung-muenchen.de: nutzt derzeit "radlvorrangnetz_masterliste_V07.geojson" aus GoogleDrive Ordner "Downloads"
+
