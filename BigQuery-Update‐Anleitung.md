@@ -81,3 +81,9 @@ order by rv.cartodb_id desc
 --> radlvorrangnetz_master als Basis für den Export in Carto als Workflow oder in BigQuery
 --> offen 2023-12-29: wie bekommen wir die alten geoJSON Dateien erzeugt. radlvorrangnetz_masterliste_Vnn.geojson", "radlvorrangnetz_app_Vnn.geojson"
 ```
+
+### Export als CSV
+- https://pinea.app.carto.com/workflows "Export-Master-csv"
+- url der csv Datei ist zu finden in BigQuery unter "workflows..." als "WORKFLOW_...._result. Vorschau, Beispiel url https://storage.cloud.google.com/carto-tnt-gcp-europe-west1-export-storage/2a6840c3-ecd6-433b-ac2c-bd3dc6a52686-000000000000.csv
+- lokal speichern
+- geoJSON umwandeln, wie? test mit QGIS
