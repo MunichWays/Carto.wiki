@@ -68,20 +68,39 @@ truncate table `carto-dw-ac-yq8go6t4.shared.radlvorrangnetz_master`;
 
 -- Alle Datensätze in radlvorrangnetz_master einfügen
 insert into `carto-dw-ac-yq8go6t4.shared.radlvorrangnetz_master` ( 
-cartodb_id, geom, strassenansicht_klick_mich , name, strecke, MW_RV_Strecke, ist_situation, happy_bike_level, soll_massnahmen, massnahmen_kategorie_link, beschreibung, munichways_id , status_umsetzung, bezirk_link, links , netztyp, plan_netztyp_id
-, farbe
-, rsv_strecke, alternative, viel_Kfz , bild, mapillary_link, Mapillary_Img_ID , bezirk_region, bezirk_nummer, bezirk_name , massnahmen_kategorie
-, Massnahmen_Blatt, Massnahmen_Index, Prio_Gesamt, Neuralgischer_Punkt , kategorie_id, status_id, netztyp_id, Status_Netzplanung, rsv_boolean
-, Netztyp_Plan, Netztyp_Plan_ID, Netztyp_Ziel, Netztyp_Ziel_ID, Strecken_Link
-, Status_2019, Status_2020, Status_2021, Status_2022, Status_2023, Status_2024, Status_2025
-, Restriktionen, Restriktionen_Bike_Level, Realisierung
+cartodb_id, geom
+-- Anzeigereihenfolge Standard
+, strassenansicht_klick_mich , name, Strecken_Link, MW_RV_Strecke, Netztyp_Plan, Netztyp_Ziel, ist_situation, happy_bike_level, soll_massnahmen, massnahmen_kategorie_link, beschreibung, munichways_id , status_umsetzung, bezirk_link, Neuralgischer_Punkt, links
+-- Anzeige erweitert für Karten Plan/Forderungen/Status etc.
+, viel_Kfz 
+, Massnahmen_Blatt, Massnahmen_Index, Prio_Gesamt
+-- Filter
+, Netztyp_Plan_ID, Netztyp_Ziel_ID, kategorie_id, status_id
+-- sonstiges
+, Restriktionen, Restriktionen_Bike_Level
+, Realisierung, Status_2019, Status_2020, Status_2021, Status_2022, Status_2023, Status_2024, Status_2025
+, Status_Netzplanung
+, rsv_boolean, rsv_strecke, alternative
+, bild, mapillary_link, Mapillary_Img_ID , bezirk_region, bezirk_nummer, bezirk_name, strecke, massnahmen_kategorie
+-- alt löschen (wenn nicht in App verwendet)
+, netztyp, netztyp_id, plan_netztyp_id, farbe
 , last_updated
   ) 
-SELECT rv.cartodb_id, rv.geom, rvm.strassenansicht_klick_mich , rvm.name, rvm.strecke, rvm.MW_RV_Strecke, rvm.ist_situation, rvm.happy_bike_level, rvm.soll_massnahmen, rvm.massnahmen_kategorie_link, rvm.beschreibung, rvm.munichways_id , rvm.status_umsetzung, rvm.bezirk_link, rvm.links , rvm.netztyp, rvm.plan_netztyp_id, rvm.farbe, rvm.rsv_strecke, rvm.alternative, rvm.viel_Kfz , rvm.bild, rvm.mapillary_link, rvm.Mapillary_Img_ID , rvm.bezirk_region, rvm.bezirk_nummer, rvm.bezirk_name , rvm.massnahmen_kategorie
-, rvm.Massnahmen_Blatt, rvm.Massnahmen_Index, rvm.Prio_Gesamt, rvm.Neuralgischer_Punkt , rvm.kategorie_id, rvm.status_id, rvm.netztyp_id, rvm.Status_Netzplanung, rvm.rsv_boolean
-, rvm.Netztyp_Plan, rvm.Netztyp_Plan_ID, rvm.Netztyp_Ziel, rvm.Netztyp_Ziel_ID, rvm.Strecken_Link
-, rvm.Status_2019, rvm.Status_2020, rvm.Status_2021, rvm.Status_2022, rvm.Status_2023, rvm.Status_2024, rvm.Status_2025
-, rvm.Restriktionen, rvm.Restriktionen_Bike_Level, rvm.Realisierung
+SELECT rv.cartodb_id, rv.geom
+
+, rvm.strassenansicht_klick_mich , rvm.name, rvm.Strecken_Link, rvm.MW_RV_Strecke, rvm.Netztyp_Plan, rvm.Netztyp_Ziel, rvm.ist_situation, rvm.happy_bike_level, rvm.soll_massnahmen, rvm.massnahmen_kategorie_link, rvm.beschreibung, rvm.munichways_id , rvm.status_umsetzung, rvm.bezirk_link, rvm.Neuralgischer_Punkt, rvm.links
+
+, rvm.viel_Kfz 
+, rvm.Massnahmen_Blatt, rvm.Massnahmen_Index, rvm.Prio_Gesamt
+
+, rvm.Netztyp_Plan_ID, rvm.Netztyp_Ziel_ID, rvm.kategorie_id, rvm.status_id
+
+, rvm.Restriktionen, rvm.Restriktionen_Bike_Level
+, rvm.Realisierung, rvm.Status_2019, rvm.Status_2020, rvm.Status_2021, rvm.Status_2022, rvm.Status_2023, rvm.Status_2024, rvm.Status_2025
+, rvm.Status_Netzplanung
+, rvm.rsv_boolean, rvm.rsv_strecke, rvm.alternative
+, rvm.bild, rvm.mapillary_link, rvm.Mapillary_Img_ID , rvm.bezirk_region, rvm.bezirk_nummer, rvm.bezirk_name, rvm.strecke, rvm.massnahmen_kategorie
+, rvm.netztyp, rvm.netztyp_id, rvm.plan_netztyp_id, rvm.farbe
 , FORMAT_TIMESTAMP('%Y-%m-%dT%H:%M:%SZ', CURRENT_DATETIME()) AS last_updated 
 FROM  `carto-dw-ac-yq8go6t4.shared.radlvorrangnetz` rv, `carto-dw-ac-yq8go6t4.shared.Masterliste_GoogleDrive_Sync` rvm 
 where rv.cartodb_id=rvm.cartodbid_in_liste
