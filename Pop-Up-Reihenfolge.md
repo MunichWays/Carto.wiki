@@ -31,7 +31,7 @@ wie Standard plus:
 1.  Massnahmen_Index
 1.  Prio_Gesamt
 
---> 18 Felder
+--> 21 Felder
 
 ### Für Filter
 * Netztyp_Plan_ID
