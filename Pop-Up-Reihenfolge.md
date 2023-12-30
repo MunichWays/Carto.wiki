@@ -25,7 +25,6 @@ Genaue Bezeichnung und Reihenfolge:
 ### Erweitert Karte Ziel/Plan/Forderungen, etc
 wie Standard plus:
 
-1. rsv_strecke
 1. viel_kfz
 1.  Massnahmen_Blatt
 1.  Massnahmen_Index
@@ -40,3 +39,10 @@ wie Standard plus:
 * status_id
 
 -> **25 Felder gesamt**
+
+### sonstige
+, Restriktionen, Restriktionen_Bike_Level
+, Realisierung, Status_2019, Status_2020, Status_2021, Status_2022, Status_2023, Status_2024, Status_2025
+, Status_Netzplanung
+, rsv_boolean, rsv_strecke, alternative
+, bild, mapillary_link, Mapillary_Img_ID , bezirk_region, bezirk_nummer, bezirk_name, strecke, massnahmen_kategorie
