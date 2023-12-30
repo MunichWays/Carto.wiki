@@ -3,8 +3,8 @@ Genaue Bezeichnung und Reihenfolge:
 
 ### Standard Karte RadlVorrang-Netz
 
-1. strassenansicht_klick_mich
 1. name
+1. strassenansicht_klick_mich
 1. Strecken_Link as Strecke
 1. MW_RV_Strecke as IST_RadlVorrangNetz (ungleich '-' = Filter IST RadlVorrang-Netz)
 1. Netztyp_Plan
