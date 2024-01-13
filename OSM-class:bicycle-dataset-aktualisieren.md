@@ -1,3 +1,6 @@
+## OSM Wiki
+OSM und nützliche Infos zum RadlVorrang Netz München
+* https://github.com/MunichWays/OSM/wiki/OSM-RadlVorrang-Netz-f%C3%BCr-M%C3%BCnchen
 ## Overpass Turbo Export
 genutzt in https://t1p.de/Radnetzvergleich
 
