@@ -23,10 +23,10 @@ out skel qt;
 
 siehe weitere overpass turbo abfragen im OSM Wiki: https://github.com/MunichWays/OSM/wiki/Overpass-turbo
 
-### Exportieren als kml
+### Exportieren als GeoJSON
+* aktuellste Anleitung siehe [Carto Datasets-Update-Anleitung osm](https://github.com/MunichWays/Carto/wiki/Datasets-Update-Anleitung#4-osm-classbicycle-exportieren)
 * Karte: Menü Exportieren > Aktuelle Kartenansicht
-* speichern als <**osm_class_bicycle_munich**> im Ordner Google Drive unter [\MunichWays_Dateien_geteilt\RadlVorrang-Netz\Download ](https://drive.google.com/drive/folders/1u4Q1dyMuB1n0j2_YgQxiK_xfLVC1VYE9?usp=sharing).
-* diese Datei wird automatisch in Carto alle 24 Stunden syncronisiert
+* Die Datei "osm_class_bicycle_munich_V01.geojson" wird per ftp im munichways.de Webspace gespeichert und automatisch in Carto alle 24 Stunden syncronisiert
 
 Das Ergebnis ist am nächsten Tag in der Carto-Karte OSM-Abgleich sichtbar in [https://t1p.de/Radnetzvergleich](https://t1p.de/Radnetzvergleich)
 
