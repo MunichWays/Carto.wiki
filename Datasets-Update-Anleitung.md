@@ -166,14 +166,14 @@ genutzt in https://t1p.de/Radnetzvergleich und in [IST RadlVorrang-Netz Karte](h
 
 ### Abfrage ausführen
 
-* die unten angegebene Abfrage ist bereits eingestellt in diesem [Link](https://overpass-turbo.eu/s/1DfP)
+* die unten angegebene Abfrage ist bereits eingestellt in diesem [Link](https://overpass-turbo.eu/s/1FVj)
 * oder gehe zu http://overpass-turbo.eu/ und kopiere die folgende Abfrage in das Abfragefeld
 
 ```python
 [out:json][timeout:25];
 // gather results
 (
-  area[admin_level=4]["name"="Bayern"]->.boundaryarea;
+  area[admin_level=5]["name"="Oberbayern"]->.boundaryarea;
   // query part for: “"class:bicycle"=*”
   node(area.boundaryarea)["class:bicycle"];
   way(area.boundaryarea)["class:bicycle"];
