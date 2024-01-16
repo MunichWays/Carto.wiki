@@ -17,7 +17,7 @@ FROM public.radlvorrangnetz
 * Die SQL-Anweisung kopieren und einfügen. Dann auf "APPLY" unten rechts klicken. Es erscheint keine positiv Bestätigung. Wenn unten links kein Fehler angezeigt wird, wurde der SQl-Befehl ausgeführt.   
 * exportieren als CSV-Datei und lokal speichern
 * In Excel öffnen und alles kopieren
-* [Masterliste in Google Drive](https://docs.google.com/spreadsheets/d/1PZ_4oEh7ycMILtyvlzan2lax4qjPPQeQLvmxTJbDpds/edit?usp=sharing) öffnen und alles im Reiter "geom_carto" überschreiben.
+* [Masterliste in Google Drive](https://docs.google.com/spreadsheets/d/1PZ_4oEh7ycMILtyvlzan2lax4qjPPQeQLvmxTJbDpds/edit?usp=sharing) öffnen und alles im Reiter "geom_carto" einfügen (alles überschreiben, dauert ein bisschen).
 Das geom wird per Formel im Hauptreiter "Maßnahmen" übernommen und ist so sofort im neuen Carto sichtbar. dataset shared/"Masterliste_GoogleDrive_Sync" 
 
 # Carto alt
