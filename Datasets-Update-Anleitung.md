@@ -1,5 +1,29 @@
+# Carto neu
+Wir ziehen im laufe 2024 zum neuen Carto um.
+* altes Caro bis 2023: https://munichways.carto.com/
+* neues Carto ab 2024: https://pinea.app.carto.com/
+
+Derzeit ist das alte Carto 2023 noch führend, d.h. neue und geänderte Linien/Strecken werden im Dataset radlvorrangnetz eingegeben. 
+
+## Parallelbetrieb geom altes Carto 2023 nach Carto neu 
+Im neuen Carto wird die Masterliste auch automatisch syncronisiert, hier in Echtzeit. Deshalb übertragen wir das geom aus dem alten Carto in die Masterliste
+* Im Dataset radlvorrangnetz unten mit dem Schalter von “METADATA” auf “SQL” wechseln.
+
+SQL-Anweisung:
+```SQL
+SELECT cartodb_id, the_geom geom_carto, name, now() last_updated
+FROM public.radlvorrangnetz
+```
+* Die SQL-Anweisung kopieren und einfügen. Dann auf "APPLY" unten rechts klicken. Es erscheint keine positiv Bestätigung. Wenn unten links kein Fehler angezeigt wird, wurde der SQl-Befehl ausgeführt.   
+* exportieren als CSV-Datei und lokal speichern
+* In Excel öffnen und alles kopieren
+* [Masterliste in Google Drive](https://docs.google.com/spreadsheets/d/1PZ_4oEh7ycMILtyvlzan2lax4qjPPQeQLvmxTJbDpds/edit?usp=sharing) öffnen und alles im Reiter "geom_carto" überschreiben.
+Das geom wird per Formel im Hauptreiter "Maßnahmen" übernommen und ist so sofort im neuen Carto sichtbar. dataset shared/"Masterliste_GoogleDrive_Sync" 
+
+# Carto alt
 ## 0. Dataset radlvorrangnetz_masterliste synchronisieren
-- In Carto anmelden
+Das Dataset "radlvorrangnetz_masterliste" wird automatisch alle 24 Stunden mit der Masterliste in Google Drive synchronisiert.
+- Manuell aktualisieren/syncronisieren: In Carto anmelden
 - im Reiter oben "Data" radlvorrangnetz_masterliste öffnen
 - synchronisieren klicken: unscheinbarer Link oben über den Spaltennamen in blau "sync now" (kann zwischen wenigen Sekunden und einigen Minuten dauern)
 - danach ist der synchronisieren Link für 15 Minuten deaktivert. Falls Wiederholung nötig, Karte schließen und nach 15 Minuten wieder öffnen.
