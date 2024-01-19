@@ -1,18 +1,15 @@
 # Wie kann ich die MunichWays Karten lesen und gut nutzen?
 
 * Zur Homepage RadlVorrang-Netz: [https://www.munichways.de/radlvorrangnetz/](https://www.munichways.de/radlvorrangnetz/)
-* Link zur Karte: [https://t1p.de/radlvorrangnetz](https://t1p.de/radlvorrangnetz)
-* Weiter Karten: [https://munichways.carto.com/maps](https://munichways.carto.com/maps)
 
 # Orientieren
 * Sucht euch auf der Karte markante Orientierungspunkte, wie den Schlosspark Nymphenburg, den Altstadt-Radlring oder die Theresienwiese.
 * mit + und - unten links könnt ihr den Kartenausschnitt vergrößern oder verkleinern.
+* Beschreibung ausblenden: auf das Infosymbol um die Beschreibung auszublenden ![image](https://www.munichways.de/img/Info-Symbol.png)
 
 # Details zu Strecken ansehen
 * mit der Maus langsam über eine Strecke fahren bis das Handsymbol erscheint und klicken.
 * Es erscheint ein Fenster mit vielen Details zur Strecke und weiterführende Links.
-
-<img width="224" alt="image" src="https://user-images.githubusercontent.com/46649582/155388367-003d5b9f-31bb-44ec-b525-58379dbc666d.png">
 
 * Straßenansicht: auf das Bild klicken, es führt zur [Mapillary-Karte](https://www.mapillary.com/app/?focus=photo&pKey=7s05w_MddTHB3f5JFhaa0Q&lat=48.14467901446281&lng=11.5153234&z=1.9404727802709352) . Dort haben wir viele Strecken aus der Fahrradperspektive aufgezeichnet.
 * [Maßnahmen-Kategorie](https://www.munichways.de/infrastruktur-elemente/): Unser Wiki mit Beschreibungen und Bildern aller Infrastrukturelemente, wie Fahrradstraßen oder geschützte Radwege
@@ -21,12 +18,9 @@
 
 # Ebenen ein- und ausblenden
 
-<p align="left">
-<a href="https://munichways.carto.com/builder/6a281201-8c34-4753-9234-bf0b9c01beb8/embed" target="_blank">
-<img src="https://www.munichways.de/img/Legende_Ist-RadlVorrang-Netz.png"></a>
+![image](https://www.munichways.de/img/Layer-Symbol.png)
 
-* Die Häkchen oben links aktivieren/deaktivieren, um Kartenbereiche (Layer) ein- oder auszublenden. Zum Beispiel die "Stadtbezirke" oder "Alle Strecken"
+* Kartenebenen (Layer) ein- oder auszublenden. Zum Beispiel die "Stadtbezirke" oder "Alle Strecken"
 
 # Suchen
-![image](https://user-images.githubusercontent.com/46649582/155081456-bd8e85dc-46d9-4ba5-8c09-47665cc2664e.png)
-* unten links auf die Lupe klicken, Straßenname plus **"München"** eingeben und Eingabetaste drücken. 
+* auf die Lupe klicken bzw. direkt im Suchfeld Straßenname plus **"München"** eingeben und Eingabetaste drücken. 
