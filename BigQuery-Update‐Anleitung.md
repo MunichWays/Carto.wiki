@@ -3,14 +3,95 @@ ab 2024 wechseln wir schrittweise vom alten Carto account (https://munichways.ca
 * User mail@munichways.de
 * BigQuery: gehe im Hauptmenü links zu "Connections" (Projekt: carto-dw-ac-yq8go6t4)
 * klicke auf den Button "Access console", verwende dazu deinen eigenen gmail Benutzer
+* ein besserer Ansatz könnte sein anstatt BigQuery von Carto zu benutzen unser eigenes BigQuery zu verwenden:
+* [BigQuery MunichWays](https://console.cloud.google.com/bigquery?project=munichways-409611&ws=!1m0) : To Do: Datasets umziehen und in den neuen Carto Maps umswitchen.
 
 Aktueller Arbeitsstand:
 
-Folgende SQL Abfragen und Updates sind in BigQuery als geplante Abfrage "Datasets-Update" automatisiert:
-
+Folgende SQL Abfragen und Updates sind in BigQuery als **geplante Abfrage "Update_Tables"** automatisiert:
+* Stand 2024-01-20
 ```SQL
 --> mehr Infos und Anleitungen im Wiki: https://github.com/MunichWays/Carto/wiki/BigQuery-Update%E2%80%90Anleitung
+--> workaround Carto Strecken von Carto 2023 nach Carto neu 2024 über radlvorrangnetz_app_V07. Voraussetzung:
+-- 0. radlvorrangnetz_app_V07 im neuen Carto importieren, bestehende Tabelle überschreiben
 
+-- 2. Update datasets
+-- 2a Update dataset radlvorrangnetz_visualisieren
+truncate table `carto-dw-ac-yq8go6t4.shared.radlvorrangnetz_visualisieren`;
+-- Alle Datensätze in radlvorrangnetz_visualisieren einfügen
+insert into `carto-dw-ac-yq8go6t4.shared.radlvorrangnetz_visualisieren` ( 
+  cartodb_id, geom, strassenansicht_klick_mich, name, strecke, ist_situation, happy_bike_level, soll_massnahmen, massnahmen_kategorie_link, massnahmen_kategorie, kategorie_id
+  , beschreibung, munichways_id, status_umsetzung, bezirk_link, neuralgischer_punkt, links
+  , mw_rv_strecke, rsv_strecke, viel_kfz, netztyp_id, status_id
+  , Status_2019, Status_2020, Status_2021, Status_2022, Status_2023, Status_2024, Status_2025
+  , restriktionen, restriktionen_bike_level, realisierung
+  , Massnahmen_Blatt, Massnahmen_Index, prio_gesamt, status_netzplanung
+  , lhm_routen, Netztyp_Plan, Netztyp_Plan_ID, Netztyp_Ziel, Netztyp_Ziel_ID, Strecken_Link
+  ) 
+select 
+  rv.cartodb_id, rv.geom, rvm.strassenansicht_klick_mich, rvm.name, rvm.strecke, rvm.ist_situation, rvm.happy_bike_level, rvm.soll_massnahmen, rvm.massnahmen_kategorie_link, rvm.massnahmen_kategorie, rvm.kategorie_id
+  , rvm.beschreibung, rvm.munichways_id, rvm.status_umsetzung, rvm.bezirk_link, rvm.neuralgischer_punkt, rvm.links
+  , rvm.mw_rv_strecke, rvm.rsv_strecke, rvm.viel_kfz, rvm.netztyp_id, rvm.status_id
+  , rvm.Status_2019, rvm.Status_2020, rvm.Status_2021, rvm.Status_2022, rvm.Status_2023, rvm.Status_2024, rvm.Status_2025
+  , rvm.restriktionen, rvm.restriktionen_bike_level, rvm.realisierung
+  , rvm.Massnahmen_Blatt, rvm.Massnahmen_Index, rvm.prio_gesamt, rvm.status_netzplanung
+  , rvm.lhm_routen, rvm.Netztyp_Plan, rvm.Netztyp_Plan_ID, rvm.Netztyp_Ziel, rvm.Netztyp_Ziel_ID, rvm.Strecken_Link
+FROM `carto-dw-ac-yq8go6t4.shared.radlvorrangnetz_app_V07` rv, `carto-dw-ac-yq8go6t4.shared.Masterliste_GoogleDrive_Sync` rvm 
+where rv.cartodb_id=rvm.cartodbid_in_liste
+order by rv.cartodb_id desc
+;
+--> verwendet in den Carto Maps 
+------------
+-- 2b Update dataset radlvorrangnetz_master
+/* neuer Ansatz um im neuen Carto Workflow automatisiert exportieren zu können. Vielleicht ist das Workflow Tool in Carto nicht der richtige Ansatz, dann könnte doch direkt in BigQuery mit dem SQL unten in 3a exportiert werden. So oder so geht es wohl nur als JSON oder csv und dann müssten wir mit dem tool ogr2ogr in geoJSON umwandeln. */
+truncate table `carto-dw-ac-yq8go6t4.shared.radlvorrangnetz_master`;
+
+-- Alle Datensätze in radlvorrangnetz_master einfügen
+insert into `carto-dw-ac-yq8go6t4.shared.radlvorrangnetz_master` ( 
+cartodb_id, geom
+-- Anzeigereihenfolge Standard
+, name, strassenansicht_klick_mich, strecken_link, mw_rv_strecke, netztyp_plan, netztyp_ziel, ist_situation, happy_bike_level, soll_massnahmen, massnahmen_kategorie_link, beschreibung, munichways_id , status_umsetzung, bezirk_link, neuralgischer_punkt, links
+-- Anzeige erweitert für Karten Plan/Forderungen/Status etc.
+, viel_kfz 
+, massnahmen_blatt, massnahmen_index, prio_gesamt
+-- Filter
+, netztyp_plan_id, netztyp_ziel_id, kategorie_id, status_id
+-- sonstiges
+, restriktionen, restriktionen_bike_level
+, realisierung, status_2019, status_2020, status_2021, status_2022, status_2023, status_2024, status_2025
+, status_netzplanung
+, rsv_boolean, rsv_strecke, alternative
+, bild, mapillary_link, mapillary_img_id , bezirk_region, bezirk_nummer, bezirk_name, strecke, massnahmen_kategorie
+-- alt löschen (wenn nicht in App verwendet)
+, netztyp, netztyp_id, plan_netztyp_id, farbe
+, last_updated
+  ) 
+SELECT rv.cartodb_id, rv.geom
+-- Anzeigereihenfolge Standard
+, rvm.name, rvm.strassenansicht_klick_mich, rvm.strecken_link, rvm.mw_rv_strecke, rvm.netztyp_plan, rvm.netztyp_ziel, rvm.ist_situation, rvm.happy_bike_level, rvm.soll_massnahmen, rvm.massnahmen_kategorie_link, rvm.beschreibung, rvm.munichways_id , rvm.status_umsetzung, rvm.bezirk_link, rvm.neuralgischer_punkt, rvm.links
+-- Anzeige erweitert für Karten Plan/Forderungen/Status etc.
+, rvm.viel_kfz 
+, rvm.massnahmen_blatt, rvm.massnahmen_index, rvm.prio_gesamt
+-- Filter
+, rvm.netztyp_plan_id, rvm.netztyp_ziel_id, rvm.kategorie_id, rvm.status_id
+-- sonstiges
+, rvm.restriktionen, rvm.restriktionen_bike_level
+, rvm.realisierung, rvm.status_2019, rvm.status_2020, rvm.status_2021, rvm.status_2022, rvm.status_2023, rvm.status_2024, rvm.status_2025
+, rvm.status_netzplanung
+, rvm.rsv_boolean, rvm.rsv_strecke, rvm.alternative
+, rvm.bild, rvm.mapillary_link, rvm.mapillary_img_id , rvm.bezirk_region, rvm.bezirk_nummer, rvm.bezirk_name, rvm.strecke, rvm.massnahmen_kategorie
+, rvm.netztyp, rvm.netztyp_id, rvm.plan_netztyp_id, rvm.farbe
+, FORMAT_TIMESTAMP('%Y-%m-%dT%H:%M:%SZ', CURRENT_DATETIME()) AS last_updated 
+FROM  `carto-dw-ac-yq8go6t4.shared.radlvorrangnetz_app_V07` rv, `carto-dw-ac-yq8go6t4.shared.Masterliste_GoogleDrive_Sync` rvm 
+where rv.cartodb_id=rvm.cartodbid_in_liste
+order by rv.cartodb_id desc
+;
+--> radlvorrangnetz_master als Basis für den Export in Carto als Workflow oder in BigQuery
+--> offen 2023-12-29: wie bekommen wir die alten geoJSON Dateien erzeugt. radlvorrangnetz_masterliste_Vnn.geojson", "radlvorrangnetz_app_Vnn.geojson"
+-------------------------------------------------------------
+```
+Save for later:
+```SQL
 /* 1. Optionale Checks */
 /* 1.1 Linie (the_geom) in Carto rv, aber nicht in Masterliste (rvm) (z.B. Zeile wurde in Masterliste versehentlich gelöscht oder überschrieben) */
 select rv.cartodb_id, rv.name, rv.farbe from `carto-dw-ac-yq8go6t4.shared.radlvorrangnetz` rv 
@@ -34,80 +115,6 @@ HAVING COUNT(*) > 1
 ORDER BY COUNT(*)
 ;
 --> erwartet: nur x Fälle mit null (10.2023 35 Fälle) aber keine cartodbid_in_liste als Ergebnis --> falls doch Behebung: mehrfache cartodbid_in_liste in der Masterliste löschen
-
--- 2. Update datasets
--- 2a Update dataset radlvorrangnetz_visualisieren
-truncate table `carto-dw-ac-yq8go6t4.shared.radlvorrangnetz_visualisieren`;
--- Alle Datensätze in radlvorrangnetz_visualisieren einfügen
-insert into `carto-dw-ac-yq8go6t4.shared.radlvorrangnetz_visualisieren` ( 
-  cartodb_id, geom, strassenansicht_klick_mich, name, strecke, ist_situation, happy_bike_level, soll_massnahmen, massnahmen_kategorie_link, massnahmen_kategorie, kategorie_id
-  , beschreibung, munichways_id, status_umsetzung, bezirk_link, neuralgischer_punkt, links
-  , mw_rv_strecke, rsv_strecke, viel_kfz, netztyp_id, status_id
-  , Status_2019, Status_2020, Status_2021, Status_2022, Status_2023, Status_2024, Status_2025
-  , restriktionen, restriktionen_bike_level, realisierung
-  , Massnahmen_Blatt, Massnahmen_Index, prio_gesamt, status_netzplanung
-  , lhm_routen, Netztyp_Plan, Netztyp_Plan_ID, Netztyp_Ziel, Netztyp_Ziel_ID, Strecken_Link
-  ) 
-select 
-  rv.cartodb_id, rv.geom, rvm.strassenansicht_klick_mich, rvm.name, rvm.strecke, rvm.ist_situation, rvm.happy_bike_level, rvm.soll_massnahmen, rvm.massnahmen_kategorie_link, rvm.massnahmen_kategorie, rvm.kategorie_id
-  , rvm.beschreibung, rvm.munichways_id, rvm.status_umsetzung, rvm.bezirk_link, rvm.neuralgischer_punkt, rvm.links
-  , rvm.mw_rv_strecke, rvm.rsv_strecke, rvm.viel_kfz, rvm.netztyp_id, rvm.status_id
-  , rvm.Status_2019, rvm.Status_2020, rvm.Status_2021, rvm.Status_2022, rvm.Status_2023, rvm.Status_2024, rvm.Status_2025
-  , rvm.restriktionen, rvm.restriktionen_bike_level, rvm.realisierung
-  , rvm.Massnahmen_Blatt, rvm.Massnahmen_Index, rvm.prio_gesamt, rvm.status_netzplanung
-  , rvm.lhm_routen, rvm.Netztyp_Plan, rvm.Netztyp_Plan_ID, rvm.Netztyp_Ziel, rvm.Netztyp_Ziel_ID, rvm.Strecken_Link
-FROM `carto-dw-ac-yq8go6t4.shared.radlvorrangnetz` rv, `carto-dw-ac-yq8go6t4.shared.Masterliste_GoogleDrive_Sync` rvm 
-where rv.cartodb_id=rvm.cartodbid_in_liste
-order by rv.cartodb_id desc
-;
---> verwendet in den Carto Maps 
-------------
--- 2b Update dataset radlvorrangnetz_master
-/* neuer Ansatz um im neuen Carto Workflow automatisiert exportieren zu können. Vielleicht ist das Workflow Tool in Carto nicht der richtige Ansatz, dann könnte doch direkt in BigQuery mit dem SQL unten in 3a exportiert werden. So oder so geht es wohl nur als JSON oder csv und dann müssten wir mit dem tool ogr2ogr in geoJSON umwandeln. */
-truncate table `carto-dw-ac-yq8go6t4.shared.radlvorrangnetz_master`;
-
--- Alle Datensätze in radlvorrangnetz_master einfügen
-insert into `carto-dw-ac-yq8go6t4.shared.radlvorrangnetz_master` ( 
-cartodb_id, geom
--- Anzeigereihenfolge Standard
-, strassenansicht_klick_mich , name, Strecken_Link, MW_RV_Strecke, Netztyp_Plan, Netztyp_Ziel, ist_situation, happy_bike_level, soll_massnahmen, massnahmen_kategorie_link, beschreibung, munichways_id , status_umsetzung, bezirk_link, Neuralgischer_Punkt, links
--- Anzeige erweitert für Karten Plan/Forderungen/Status etc.
-, viel_Kfz 
-, Massnahmen_Blatt, Massnahmen_Index, Prio_Gesamt
--- Filter
-, Netztyp_Plan_ID, Netztyp_Ziel_ID, kategorie_id, status_id
--- sonstiges
-, Restriktionen, Restriktionen_Bike_Level
-, Realisierung, Status_2019, Status_2020, Status_2021, Status_2022, Status_2023, Status_2024, Status_2025
-, Status_Netzplanung
-, rsv_boolean, rsv_strecke, alternative
-, bild, mapillary_link, Mapillary_Img_ID , bezirk_region, bezirk_nummer, bezirk_name, strecke, massnahmen_kategorie
--- alt löschen (wenn nicht in App verwendet)
-, netztyp, netztyp_id, plan_netztyp_id, farbe
-, last_updated
-  ) 
-SELECT rv.cartodb_id, rv.geom
-
-, rvm.strassenansicht_klick_mich , rvm.name, rvm.Strecken_Link, rvm.MW_RV_Strecke, rvm.Netztyp_Plan, rvm.Netztyp_Ziel, rvm.ist_situation, rvm.happy_bike_level, rvm.soll_massnahmen, rvm.massnahmen_kategorie_link, rvm.beschreibung, rvm.munichways_id , rvm.status_umsetzung, rvm.bezirk_link, rvm.Neuralgischer_Punkt, rvm.links
-
-, rvm.viel_Kfz 
-, rvm.Massnahmen_Blatt, rvm.Massnahmen_Index, rvm.Prio_Gesamt
-
-, rvm.Netztyp_Plan_ID, rvm.Netztyp_Ziel_ID, rvm.kategorie_id, rvm.status_id
-
-, rvm.Restriktionen, rvm.Restriktionen_Bike_Level
-, rvm.Realisierung, rvm.Status_2019, rvm.Status_2020, rvm.Status_2021, rvm.Status_2022, rvm.Status_2023, rvm.Status_2024, rvm.Status_2025
-, rvm.Status_Netzplanung
-, rvm.rsv_boolean, rvm.rsv_strecke, rvm.alternative
-, rvm.bild, rvm.mapillary_link, rvm.Mapillary_Img_ID , rvm.bezirk_region, rvm.bezirk_nummer, rvm.bezirk_name, rvm.strecke, rvm.massnahmen_kategorie
-, rvm.netztyp, rvm.netztyp_id, rvm.plan_netztyp_id, rvm.farbe
-, FORMAT_TIMESTAMP('%Y-%m-%dT%H:%M:%SZ', CURRENT_DATETIME()) AS last_updated 
-FROM  `carto-dw-ac-yq8go6t4.shared.radlvorrangnetz` rv, `carto-dw-ac-yq8go6t4.shared.Masterliste_GoogleDrive_Sync` rvm 
-where rv.cartodb_id=rvm.cartodbid_in_liste
-order by rv.cartodb_id desc
-;
---> radlvorrangnetz_master als Basis für den Export in Carto als Workflow oder in BigQuery
---> offen 2023-12-29: wie bekommen wir die alten geoJSON Dateien erzeugt. radlvorrangnetz_masterliste_Vnn.geojson", "radlvorrangnetz_app_Vnn.geojson"
 ```
 
 ### geoJSON Datei erstellen
