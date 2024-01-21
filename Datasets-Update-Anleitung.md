@@ -227,9 +227,9 @@ out skel qt;
 
 ## 5. Upload auf Webserver und Download-Verzeichnis im Google-Drive
 
-### 5a: FTP-Upload
+### 5a: FTP-Upload - **ACHTUNG:** 'normaler ftp funktioniert nicht mehr, da jetzt eine SSL/TLS Verbindung benötigt wird. Unter Linux geht lftp!
 
-* Per FTP-Client (FileZilla) am Webspace in hosteurope anmelden. 
+* Per LFTP-Client (Linux - Windows FileZilla?) am Webspace in hosteurope anmelden. 
   * FTP Webspace Verzeichnis auswählen:  **/munways/2/App**
   * Die lokal exportierten Dateien, "**radlvorrangnetz_masterliste_V07.geojson**", "**radlvorrangnetz_app_V04.geojson**", "**radlvorrangnetz_app_V07.geojson**" und "**osm_class_bicycle_munich_V01.geojson**", auswählen (Dateigröße prüfen, sollte ähnlich groß sein)
   * GEO-JSON-Dateien übertragen (bestehende in *_previous.geojson umbenennen).
