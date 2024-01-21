@@ -227,7 +227,7 @@ out skel qt;
 
 ## 5. Upload auf Webserver und Download-Verzeichnis im Google-Drive
 
-### 5a: FTP-Upload - **ACHTUNG:** 'normaler ftp funktioniert nicht mehr, da jetzt eine SSL/TLS Verbindung benötigt wird. Unter Linux geht lftp!
+### 5a: FTP-Upload - **ACHTUNG:** 'normaler' ftp funktioniert nicht mehr, da jetzt eine SSL/TLS Verbindung benötigt wird. Unter Linux geht lftp!
 
 * Per LFTP-Client (Linux - Windows FileZilla?) am Webspace in hosteurope anmelden. 
   * FTP Webspace Verzeichnis auswählen:  **/munways/2/App** (?) -> dieses Verzeichnis existiert auf dem Server wp1023962.server-he.de nicht ... Bitte prüfen.
