@@ -230,7 +230,7 @@ out skel qt;
 ### 5a: FTP-Upload - **ACHTUNG:** 'normaler ftp funktioniert nicht mehr, da jetzt eine SSL/TLS Verbindung benötigt wird. Unter Linux geht lftp!
 
 * Per LFTP-Client (Linux - Windows FileZilla?) am Webspace in hosteurope anmelden. 
-  * FTP Webspace Verzeichnis auswählen:  **/munways/2/App**
+  * FTP Webspace Verzeichnis auswählen:  **/munways/2/App** (?) -> dieses Verzeichnis existiert auf dem Server wp1023962.server-he.de nicht ... Bitte prüfen.
   * Die lokal exportierten Dateien, "**radlvorrangnetz_masterliste_V07.geojson**", "**radlvorrangnetz_app_V04.geojson**", "**radlvorrangnetz_app_V07.geojson**" und "**osm_class_bicycle_munich_V01.geojson**", auswählen (Dateigröße prüfen, sollte ähnlich groß sein)
   * GEO-JSON-Dateien übertragen (bestehende in *_previous.geojson umbenennen).
 
