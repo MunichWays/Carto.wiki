@@ -8,6 +8,7 @@ ab 2024 wechseln wir schrittweise vom alten Carto account (https://munichways.ca
 
 Aktueller Arbeitsstand:
 
+### geplante Abfrage "Update_Tables"
 Folgende SQL Abfragen und Updates sind in BigQuery als **geplante Abfrage "Update_Tables"** automatisiert:
 * Stand 2024-01-20
 ```SQL
@@ -118,12 +119,14 @@ ORDER BY COUNT(*)
 ```
 
 ### geoJSON Datei erstellen
-#### Export als CSV
+#### Export als CSV per Carto Workflow
+Das ist leider viel zu umständlich!
 - https://pinea.app.carto.com/workflows "Export-Master-csv"
 - url der csv Datei ist zu finden in BigQuery unter "workflows..." als "WORKFLOW_...._result. Vorschau, Beispiel url https://storage.cloud.google.com/carto-tnt-gcp-europe-west1-export-storage/2a6840c3-ecd6-433b-ac2c-bd3dc6a52686-000000000000.csv
 - lokal speichern
 - geoJSON umwandeln, wie? 
-#### geoJSON umwandeln - test mit QGIS
+
+#### CSV in geoJSON umwandeln - manuell mit QGIS
 - QGIS (version 3.34.2-Prizren):
 - Strg+Umschlt+T = Menü "Layer" > "Layer hinzufügen" > "Getrennte Textdatei als Layer hinzufügen"
 - lokale csv Datei auswählen, (falls nicht vorausgefüllt "Geometrie-KBS" auswählen) > Button unten "Hinzufügen"
@@ -133,7 +136,7 @@ ORDER BY COUNT(*)
 - "Dateiname" samt Speicherort wählen
 - "Geometrietyp" Linie auswählen!  und OK klicken
 
-Nächste Schritte:
+#### Nächste Schritte:
 - in QGIS ist Gdal enthalten, damit soll die Umwandlung per console gehen: 
 
 `ogr2ogr -f "GeoJSON" output_file_name.geojson input_file_name.csv`
@@ -147,4 +150,11 @@ Und wir haben 3 Anwendungen:
 - Carto Maps: nutzt derzeit dataset "radlvorrangnetz_visualisieren"
 - App MunichWays: nutzt derzeit geoJSON Datei "radlvorrangnetz_app_V07.geojson" aus https://www.munichways.de/App/ 
 - radwegplanung-muenchen.de: nutzt derzeit "radlvorrangnetz_masterliste_V07.geojson" aus GoogleDrive Ordner "Downloads"
+
+#### Ziel
+* Alles ist in der Masterliste enthalten: geodaten aus OSM + OSM Tags + unsere Daten: [Masterliste Reiter "https://docs.google.com/spreadsheets/d/1PZ_4oEh7ycMILtyvlzan2lax4qjPPQeQLvmxTJbDpds/edit?usp=sharing
+* automatisiert als geopJSON in Download und im Web / ftp Verzeichnis ablegen.
+* Idee 1: als csv per Script in der MunichWays GoogleCloud/BigQuery erzeugen (Björn) und im QGIS radwegplanung-muenchen.de geoJSON erzeugen (Michael) 
+* Idee 2: neue Webanwendung macht alles: Masterliste aktualisieren: OSM-Daten + Link zu unseren Daten per MunichWays_ID und geoJSON erzeugen (Florian) 
+
 
