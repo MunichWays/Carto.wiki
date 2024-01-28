@@ -119,10 +119,10 @@ ORDER BY COUNT(*)
 ```
 
 ### geoJSON Datei erstellen
-#### Export als CSV per Carto Workflow
-Das ist leider viel zu umständlich!
-- https://pinea.app.carto.com/workflows "Export-Master-csv"
-- url der csv Datei ist zu finden in BigQuery unter "workflows..." als "WORKFLOW_...._result. Vorschau, Beispiel url https://storage.cloud.google.com/carto-tnt-gcp-europe-west1-export-storage/2a6840c3-ecd6-433b-ac2c-bd3dc6a52686-000000000000.csv
+
+siehe https://github.com/MunichWays/masterliste/wiki
+
+#### Export als CSV 
 - lokal speichern
 - geoJSON umwandeln, wie? 
 
@@ -132,9 +132,9 @@ Das ist leider viel zu umständlich!
 - lokale csv Datei auswählen, (falls nicht vorausgefüllt "Geometrie-KBS" auswählen) > Button unten "Hinzufügen"
 - importierten Layer mit rechter Maustaste anklicken
 - "Export" > "Objekt speichern als" wählen
-- Format GeoJSON ist voreingestellt
+- Format "GeoJSON" bzw. "GeoJSON - Umbruch getrennt" (.geojsonl) für BigQuery
 - "Dateiname" samt Speicherort wählen
-- "Geometrietyp" Linie auswählen!  und OK klicken
+- "Geometrietyp" automatisch
 
 #### Nächste Schritte:
 - in QGIS ist Gdal enthalten, damit soll die Umwandlung per console gehen: 
