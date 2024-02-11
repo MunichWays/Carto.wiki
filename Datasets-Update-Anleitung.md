@@ -3,33 +3,24 @@ Wir ziehen im laufe 2024 zum neuen Carto um.
 * altes Carto bis 2023: https://munichways.carto.com/
 * neues Carto ab 2024: https://pinea.app.carto.com/
 
-Derzeit ist das alte Carto 2023 noch führend, d.h. neue und geänderte Linien/Strecken werden im Dataset radlvorrangnetz eingegeben. 
+Mit Einführung der [Webanwendung Masterliste](https://github.com/MunichWays/masterliste/wiki) im Februar 2024 pflegen wir Strecken nur noch in OSM mit dem Tag [`class:bicycle`](https://www.munichways.de/osm/) und nicht mehr in Carto, d.h. neue und geänderte Linien/Strecken werden in OSM geändert und ggf. mit den zusätzlichen Informationen in der Masterliste gemapped/verknüpft. 
+* siehe [Wiki Webanwendung Masterliste](https://github.com/MunichWays/masterliste/wiki)
 
-## Parallelbetrieb geom altes Carto 2023 nach Carto neu 
+## Parallelbetrieb 2024
+Wir werden die alten Karten in Carto 2023 noch eine Weile aktualisieren.
 
-Ziel ist es alles über die Masterliste zu machen, das geht aber noch nicht.
-* workaround Carto Strecken von Carto 2023 nach Carto neu 2024 über radlvorrangnetz_app_V07. 
-* 0. radlvorrangnetz_app_V07 im neuen Carto importieren, bestehende Tabelle überschreiben
-* 1 alles andere läuft Montag morgen um 09:00 Uhr automatisch mit der geplanten Abfrage "Udpdate_Tables" in BigQuery
+Ziel ist es alles über die Masterliste zu machen.
+### Workaround Carto Strecken von Carto 2023 nach Carto neu 2024 über radlvorrangnetz_app_V07. 
+* 1 radlvorrangnetz_app_V07 im neuen Carto importieren, bestehende Tabelle überschreiben
+* 2 geplanten Abfrage "Udpdate_Tables" in BigQuery laufen lassen
 
 --> mehr Infos und Anleitungen im Wiki: [BigQuery Update‐Anleitung](https://github.com/MunichWays/Carto/wiki/BigQuery-Update%E2%80%90Anleitung)
 
 Fehlversuch:
-~~Im neuen Carto wird die Masterliste auch automatisch syncronisiert, hier in Echtzeit. Deshalb übertragen wir das geom aus dem alten Carto in die Masterliste~~
-~~* Im Dataset radlvorrangnetz unten mit dem Schalter von “METADATA” auf “SQL” wechseln.~~
+BigQuery im neuen Carto kann zwar die Masterliste automatisch syncronisieren aber keinbe geoJSON Dateien. Das kann nur in Carto neu manuell importiert werden. Export als geoJSON geht auch nicht. 
 
-~~SQL-Anweisung:~~
-
-```SQL
-SELECT cartodb_id, the_geom geom_carto, name, now() last_updated
-FROM public.radlvorrangnetz
-```
-
-~~* Die SQL-Anweisung kopieren und einfügen. Dann auf "APPLY" unten rechts klicken. Es erscheint keine positiv Bestätigung. Wenn unten links kein Fehler angezeigt wird, wurde der SQl-Befehl ausgeführt.~~
-~~* exportieren als CSV-Datei und lokal speichern~~
-~~* In Excel öffnen und alles kopieren~~
-* [Masterliste in Google Drive](https://docs.google.com/spreadsheets/d/1PZ_4oEh7ycMILtyvlzan2lax4qjPPQeQLvmxTJbDpds/edit?usp=sharing) öffnen und alles ~~im Reiter "geom_carto" einfügen (alles überschreiben, dauert ein bisschen).~~
-~~Das geom wird per Formel im Hauptreiter "Maßnahmen" übernommen und ist so sofort im neuen Carto sichtbar. dataset shared/"Masterliste_GoogleDrive_Sync"~~
+## IST_RadlVorrangNetz_MunichWays_V20.geojson bereitstellen
+* siehe https://github.com/MunichWays/masterliste/wiki/GeoJSON-Datei-erstellen
 
 # Carto alt
 ## 0. Dataset radlvorrangnetz_masterliste synchronisieren
