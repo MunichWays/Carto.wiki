@@ -10,7 +10,7 @@ Mit Einführung der [Webanwendung Masterliste](https://github.com/MunichWays/mas
 Wir werden die alten Karten in Carto 2023 noch eine Weile aktualisieren.
 
 Ziel ist es alles über die Masterliste zu machen.
-### Workaround Carto Strecken von Carto 2023 nach Carto neu 2024 über radlvorrangnetz_app_V07. 
+### Workaround von Carto 2023 nach Carto neu 2024 
 * 1 radlvorrangnetz_app_V07 im neuen Carto importieren, bestehende Tabelle überschreiben
 * 2 geplanten Abfrage "Udpdate_Tables" in BigQuery laufen lassen
 
