@@ -174,7 +174,7 @@ where rv.cartodb_id=rvm.cartodbid_in_liste and rvm.farbe <> 'grau'
 order by rv.cartodb_id desc
 ``` 
 
-* exportieren als GEO-JSON-Datei und lokal speichern als "radlvorrangnetz_**app_V07**.geojson". V07 ab 22.11.2022 mit App-Version 1.1.2(18)
+* exportieren als GEO-JSON-Datei und lokal speichern als "radlvorrangnetz_**app_V07_new**.geojson". V07 ab 22.11.2022 mit App-Version 1.1.2(18)
 
 Für Apple iOS war App-Versionen V04 bis 11.2023 erforderlich:
 
@@ -184,7 +184,7 @@ FROM radlvorrangnetz rv, radlvorrangnetz_masterliste rvm
 where rv.cartodb_id=rvm.cartodbid_in_liste and rvm.farbe <> 'grau'
 order by rv.cartodb_id desc
 ``` 
-* exportieren als GEO-JSON-Datei und lokal speichern als "**radlvorrangnetz_app_V04.geojson**" (V04 ab 21.03.2021 bereit, verwendet ab App-Version 0.0.9 bis V 1.1.1(17)
+* exportieren als GEO-JSON-Datei und lokal speichern als "**radlvorrangnetz_app_V04_new.geojson**" (V04 ab 21.03.2021 bereit, verwendet ab App-Version 0.0.9 bis V 1.1.1(17)
 
 
 ## 4. OSM class:bicycle exportieren
@@ -222,10 +222,10 @@ out skel qt;
 
 * Per LFTP-Client (Linux - Windows FileZilla?) am Webspace in hosteurope anmelden. 
   * FTP Webspace Verzeichnis auswählen:  **/munways/2/App**
-  * Die lokal exportierten Dateien, "**radlvorrangnetz_masterliste_V07.geojson**", "**radlvorrangnetz_app_V04.geojson**", "**radlvorrangnetz_app_V07.geojson**" und "**osm_class_bicycle_munich_V01.geojson**", auswählen (Dateigröße prüfen, sollte ähnlich groß sein)
+  * Die lokal exportierten Dateien, "**radlvorrangnetz_masterliste_V07.geojson**", "**radlvorrangnetz_app_V04_new.geojson**", "**radlvorrangnetz_app_V07_new.geojson**" und "**osm_class_bicycle_munich_V01.geojson**", auswählen (Dateigröße prüfen, sollte ähnlich groß sein)
   * GEO-JSON-Dateien übertragen (bestehende in *_previous.geojson umbenennen).
 
-* Die notwendigen Dateien werden werden von der MunichWays App und von GOAT automatisch geladen und angezeigt.
+* Die notwendigen Dateien werden werden von der MunichWays App und von GOAT nach Prüfung umbenannt (_new) wird gelöscht) und dann automatisch geladen und angezeigt.
 * Die Datei "**osm_class_bicycle_munich_V01**.geojson" wird automatisch in Carto alle 24 Stunden syncronisiert
   * Das Ergebnis ist am nächsten Tag in der Carto-Karte OSM-Abgleich sichtbar in [https://t1p.de/Radnetzvergleich](https://t1p.de/Radnetzvergleich).
   * Mehr Beschreibungen und Beispiele zu overpass turbo in [github MunichWays OSM Wiki](https://github.com/MunichWays/OSM/wiki/Overpass-turbo). 
@@ -246,7 +246,7 @@ out skel qt;
 
 ### 5b: Im Google-Drive Download-Verzeichnis ablegen
 
-Zusätzlich die lokal exportierten Dateien, "**radlvorrangnetz_masterliste_V07.geojson**", "**radlvorrangnetz_app_V04.geojson**", "**radlvorrangnetz_app_V07.geojson**" und "**osm_class_bicycle_munich_V01.geojson**" in unserem "Google Drive" Download-Verzeichnis unter [\MunichWays_Dateien_geteilt\RadlVorrang-Netz\Download ](https://drive.google.com/drive/folders/1u4Q1dyMuB1n0j2_YgQxiK_xfLVC1VYE9?usp=sharing) ablegen.
+Zusätzlich die lokal exportierten Dateien, "**radlvorrangnetz_masterliste_V07.geojson**", "**radlvorrangnetz_app_V04_new.geojson**", "**radlvorrangnetz_app_V07_new.geojson**" und "**osm_class_bicycle_munich_V01.geojson**" in unserem "Google Drive" Download-Verzeichnis unter [\MunichWays_Dateien_geteilt\RadlVorrang-Netz\Download ](https://drive.google.com/drive/folders/1u4Q1dyMuB1n0j2_YgQxiK_xfLVC1VYE9?usp=sharing) ablegen.
 * Die Masterliste verwendet Michael Hälsig für die Aktualisierung in QGIS https://radwegplanung-muenchen.de/.
 * Die App-Dateien sind als Backup gedacht, falls es mit den Dateien im ftp-Verzeichnis ein Problem gibt. 
 
