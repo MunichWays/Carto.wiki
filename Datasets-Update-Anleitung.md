@@ -184,7 +184,7 @@ FROM radlvorrangnetz rv, radlvorrangnetz_masterliste rvm
 where rv.cartodb_id=rvm.cartodbid_in_liste and rvm.farbe <> 'grau'
 order by rv.cartodb_id desc
 ``` 
-* exportieren als GEO-JSON-Datei und lokal speichern als "radlvorrangnetz_**app_V04_new.geojson**" (V04 ab 21.03.2021 bereit, verwendet ab App-Version 0.0.9 bis V 1.1.1(17)
+* exportieren als GEO-JSON-Datei und lokal speichern als "radlvorrangnetz_**app_V04_new**.geojson" (V04 ab 21.03.2021 bereit, verwendet ab App-Version 0.0.9 bis V 1.1.1(17)
 
 
 ## 4. OSM class:bicycle exportieren
