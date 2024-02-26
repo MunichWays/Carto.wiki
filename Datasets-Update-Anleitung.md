@@ -3,8 +3,11 @@ Wir ziehen im laufe 2024 zum neuen Carto um.
 * altes Carto bis 2023: https://munichways.carto.com/
 * neues Carto ab 2024: https://pinea.app.carto.com/
 
+## Daten aus OSM + Masterliste aktualisieren
+**IST_RadlVorrangNetz_MunichWays_V20.geojson**
+* siehe https://github.com/MunichWays/masterliste/wiki/GeoJSON-Datei-erstellen
+
 Mit Einführung der [Webanwendung Masterliste](https://github.com/MunichWays/masterliste/wiki) im Februar 2024 pflegen wir Strecken nur noch in OSM mit dem Tag [`class:bicycle`](https://www.munichways.de/osm/) und nicht mehr in Carto, d.h. neue und geänderte Linien/Strecken werden in OSM geändert und ggf. mit den zusätzlichen Informationen in der Masterliste gemapped/verknüpft. 
-* siehe [Wiki Webanwendung Masterliste](https://github.com/MunichWays/masterliste/wiki)
 
 ## Parallelbetrieb 2024
 Wir werden die alten Karten in Carto 2023 noch eine Weile aktualisieren.
