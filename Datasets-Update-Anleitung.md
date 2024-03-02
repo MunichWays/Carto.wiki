@@ -3,24 +3,36 @@ Wir ziehen im laufe 2024 zum neuen Carto um.
 * altes Carto bis 2023: https://munichways.carto.com/
 * neues Carto ab 2024: https://pinea.app.carto.com/
 
-## Daten aus OSM + Masterliste aktualisieren
-**IST_RadlVorrangNetz_MunichWays_V20.geojson**
-* siehe https://github.com/MunichWays/masterliste/wiki/GeoJSON-Datei-erstellen
-
 Mit Einführung der [Webanwendung Masterliste](https://github.com/MunichWays/masterliste/wiki) im Februar 2024 pflegen wir Strecken nur noch in OSM mit dem Tag [`class:bicycle`](https://www.munichways.de/osm/) und nicht mehr in Carto, d.h. neue und geänderte Linien/Strecken werden in OSM geändert und ggf. mit den zusätzlichen Informationen in der Masterliste gemapped/verknüpft. 
 
-## Parallelbetrieb 2024
-Wir werden die alten Karten in Carto 2023 noch eine Weile aktualisieren.
+## Daten aus OSM + Masterliste aktualisieren
+### IST_RadlVorrangNetz_MunichWays_V20.geojson
+* siehe https://github.com/MunichWays/masterliste/wiki/GeoJSON-Datei-erstellen
 
-Ziel ist es alles über die Masterliste zu machen.
+### Carto neu aktualisieren
+* gehe zu neues Carto ab 2024: https://pinea.app.carto.com/
+* gehe zu Menü **"Data explorer"**
+* klicke auf den blauen Button oben rechts **"Import Data"**
+* lade die zuvor erstellte Datei **"IST_RadlVorrangNetz_MunichWays_V20.geojson"**
+* wähle Verzeichnis "organization data" > **"shared"**
+* folge den Anweisungen, die bestehende Datei wird überschrieben
+
+### RadlNavi: OSM-Daten aktualisieren
+siehe: https://github.com/MunichWays/radlnavi/wiki#osm-daten-aktualisieren
+
+## Parallelbetrieb 2024
+Wir werden die alten Karten in Carto 2023 noch eine Weile aktualisieren. Ziel ist es alles über OSM und die Masterliste zu machen. 
+
+Stand 03.2024: Im neuen Carto sind die neuen Daten aus OSM plus Masterliste bereits mit dem Layer "Alle Strecken" vorhanden. Vor allem für die alten Netzansichten (Ist-/Plan-/Zielnetz) werden noch die alten Carto basierten Daten angezeigt. 
 ### Workaround von Carto 2023 nach Carto neu 2024 
+* bei Bedarf können die alten Carto Linien und Änderungen der Texte aus der Masterliste für die alten Carto basierten Layer aktualisiert werden.
 * 1 radlvorrangnetz_app_V07 im neuen Carto importieren, bestehende Tabelle überschreiben
 * 2 geplanten Abfrage "Udpdate_Tables" in BigQuery laufen lassen
 
 --> mehr Infos und Anleitungen im Wiki: [BigQuery Update‐Anleitung](https://github.com/MunichWays/Carto/wiki/BigQuery-Update%E2%80%90Anleitung)
 
-Fehlversuch:
-BigQuery im neuen Carto kann zwar die Masterliste automatisch syncronisieren aber keinbe geoJSON Dateien. Das kann nur in Carto neu manuell importiert werden. Export als geoJSON geht auch nicht. 
+Was nicht geht:
+BigQuery im neuen Carto kann zwar die Masterliste automatisch syncronisieren aber keine geoJSON Dateien syncronisieren. Das kann nur in Carto neu manuell importiert werden. Export als geoJSON geht auch nicht. 
 
 ## IST_RadlVorrangNetz_MunichWays_V20.geojson bereitstellen
 * siehe https://github.com/MunichWays/masterliste/wiki/GeoJSON-Datei-erstellen
