@@ -1,4 +1,4 @@
-# Carto neu
+# Carto neu: jeden Sonntag ca. 20:00 Uhr
 Wir ziehen im laufe 2024 zum neuen Carto um.
 * altes Carto bis 2023: https://munichways.carto.com/
 * neues Carto ab 2024: https://pinea.app.carto.com/
@@ -34,7 +34,7 @@ Stand 03.2024: Im neuen Carto sind die neuen Daten aus OSM plus Masterliste bere
 Was nicht geht:
 BigQuery im neuen Carto kann zwar die Masterliste automatisch syncronisieren aber keine geoJSON Dateien syncronisieren. Das kann nur in Carto neu manuell importiert werden. Export als geoJSON geht auch nicht. 
 
-# Carto alt
+# Carto alt: jeden 1. Sonntag im Monat
 ## 0. Dataset radlvorrangnetz_masterliste synchronisieren
 Das Dataset "radlvorrangnetz_masterliste" wird automatisch alle 24 Stunden mit der Masterliste in Google Drive synchronisiert.
 - Manuell aktualisieren/syncronisieren: In Carto anmelden
