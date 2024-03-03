@@ -34,9 +34,6 @@ Stand 03.2024: Im neuen Carto sind die neuen Daten aus OSM plus Masterliste bere
 Was nicht geht:
 BigQuery im neuen Carto kann zwar die Masterliste automatisch syncronisieren aber keine geoJSON Dateien syncronisieren. Das kann nur in Carto neu manuell importiert werden. Export als geoJSON geht auch nicht. 
 
-## IST_RadlVorrangNetz_MunichWays_V20.geojson bereitstellen
-* siehe https://github.com/MunichWays/masterliste/wiki/GeoJSON-Datei-erstellen
-
 # Carto alt
 ## 0. Dataset radlvorrangnetz_masterliste synchronisieren
 Das Dataset "radlvorrangnetz_masterliste" wird automatisch alle 24 Stunden mit der Masterliste in Google Drive synchronisiert.
