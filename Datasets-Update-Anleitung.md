@@ -235,9 +235,10 @@ out skel qt;
 * Per LFTP-Client (Linux - Windows FileZilla?) am Webspace in hosteurope anmelden. 
   * FTP Webspace Verzeichnis auswählen:  **/munways/2/App**
   * Die lokal exportierten Dateien, "**radlvorrangnetz_masterliste_V07.geojson**", "**radlvorrangnetz_app_V04_new.geojson**", "**radlvorrangnetz_app_V07_new.geojson**" und "**osm_class_bicycle_munich_V01.geojson**", auswählen (Dateigröße prüfen, sollte ähnlich groß sein)
-  * Die vorhandenen radlvorrangnetz_masterliste_V07 und osm_class_bicycle_munich_V01 Dateien werden in *_previous.geojson umbenannt. Dann sind alle vier Dateien hochzuladen.
+  * Die vorhandenen radlvorrangnetz_masterliste_V07 und osm_class_bicycle_munich_V01 Dateien werden in *_previous.geojson umbenannt.
+  * Die vorhandenen radlvorrangnetz_app_V04.geojson und radlvorrangnetz_app_V07.geojson werden mit *_previous.geojson kopiert. Dann sind alle vier Dateien hochzuladen.
 
-* Die notwendigen app Dateien müssenvor dem testen der MunichWays App und von GOAT umbenannt (_new) wird gelöscht) werden und dann automatisch geladen und angezeigt. **Wichtig:** Der vorherige Stand geht verloren, wenn die alten Dateien überschrieben werden!   
+* Die notwendigen app Dateien müssenvor dem testen der MunichWays App und von GOAT umbenannt (_new) wird gelöscht) werden und dann automatisch geladen und angezeigt.   
 * Die Datei "**osm_class_bicycle_munich_V01**.geojson" wird automatisch in Carto alle 24 Stunden syncronisiert
   * Das Ergebnis ist am nächsten Tag in der Carto-Karte OSM-Abgleich sichtbar in [https://t1p.de/Radnetzvergleich](https://t1p.de/Radnetzvergleich).
   * Mehr Beschreibungen und Beispiele zu overpass turbo in [github MunichWays OSM Wiki](https://github.com/MunichWays/OSM/wiki/Overpass-turbo). 
