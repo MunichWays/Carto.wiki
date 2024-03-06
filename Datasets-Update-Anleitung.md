@@ -181,47 +181,44 @@ Nur die relevanten Felder für die App aus radlvorrangnetz_masterliste plus Geom
 
 ```SQL
 SELECT 
-    0 as cartodb_id, 
-    m20.the_geom, 
-    COALESCE(m20.osm_name, m20.munichways_name, m20.osm_surface, NULL) AS name, 
-    NULL as strecke, 
-    COALESCE(m20.munichways_mw_rv_route, '-') as MW_RV_Strecke, 
-    COALESCE(m20.munichways_current, CONCAT('Oberfläche: ', CONCAT_WS(', ', 
-            m20.osm_surface,
-            CONCAT('Ebenheit: ', m20.osm_smoothness),
-            CONCAT('Straßentyp: ', m20.osm_highway)
-    ))) AS ist_situation
-,
-    -- COALESCE(m20.munichways_current, CONCAT('Oberfläche: ', CONCAT_WS(', ', m20.osm_surface, m20.osm_smoothness, m20.osm_highway))) AS ist_situation,
-    case when m20.osm_class_bicycle='3' then '3 = hervorragend = grün'
-       when m20.osm_class_bicycle='2' then '2 = gemütlich = grün'
-       when m20.osm_class_bicycle='1' then '1 = durchschnittlich = gelb'
-       when m20.osm_class_bicycle='0' then '0 = keine Aussage'
-       when osm_class_bicycle='-1' then '-1 = stressig = rot'
-       when m20.osm_class_bicycle='-2' then '-2 = sehr stressig = schwarz'
-       when m20.osm_class_bicycle='-3' then '-3 = Unter allen Umständen vermeiden = schwarz'
-       when m20.osm_class_bicycle is null then ''
-  else 'ungültiger Wert'
-  End happy_bike_level,
-    m20.munichways_target as soll_massnahmen, 
-    m20.munichways_measure_category_link as massnahmen_kategorie_link, 
-    m20.munichways_description as beschreibung, 
-    m20.munichways_id, 
-    m20.munichways_status_implementation as status_umsetzung,
-    m20.munichways_links as links, 
-    CASE 
-        WHEN m20.color = 'green' THEN 'grün'
-        WHEN m20.color = 'yellow' THEN 'gelb'
-        WHEN m20.color = 'red' THEN 'rot'
-		WHEN m20.color = 'black' THEN 'schwarz'
-        ELSE '-'
-	END as farbe,
-    COALESCE(substring(m20.munichways_mapillary_link from 'pKey=([0-9]+)'), '211265577336913')::text as mapillary_img_id,
-    NULL as bezirk_nummer, 
-    NULL as bezirk_name, 
-    4 as netztyp_id, 
-    m20.munichways_route_link as strecken_link, 
-    now() last_updated
+0 as cartodb_id, 
+m20.the_geom, 
+COALESCE(m20.osm_name, m20.munichways_name, m20.osm_surface, NULL) AS name, 
+  NULL as strecke, 
+COALESCE(m20.munichways_mw_rv_route, '-') as MW_RV_Strecke, 
+COALESCE(m20.munichways_current, CONCAT('Oberfläche: ', CONCAT_WS(', ', 
+         m20.osm_surface,
+         CONCAT('Ebenheit: ', m20.osm_smoothness),
+         CONCAT('Straßentyp: ', m20.osm_highway)
+))) AS ist_situation,
+case when m20.osm_class_bicycle='3' then '3 = hervorragend = grün'
+     when m20.osm_class_bicycle='2' then '2 = gemütlich = grün'
+     when m20.osm_class_bicycle='1' then '1 = durchschnittlich = gelb'
+     when m20.osm_class_bicycle='0' then '0 = keine Aussage'
+     when osm_class_bicycle='-1' then '-1 = stressig = rot'
+     when m20.osm_class_bicycle='-2' then '-2 = sehr stressig = schwarz'
+     when m20.osm_class_bicycle='-3' then '-3 = Unter allen Umständen vermeiden = schwarz'
+     when m20.osm_class_bicycle is null then ''
+     else 'ungültiger Wert'
+End happy_bike_level,
+m20.munichways_target as soll_massnahmen, 
+COALESCE(m20.munichways_measure_category_link, '<a href="https://www.munichways.de/infrastruktur-elemente/" target="_blank">alle Infrastruktur-Elemente </a>') as massnahmen_kategorie_link, 
+m20.munichways_description as beschreibung, 
+m20.munichways_id, 
+m20.munichways_status_implementation as status_umsetzung,
+m20.munichways_links as links, 
+CASE WHEN m20.color = 'green' THEN 'grün'
+     WHEN m20.color = 'yellow' THEN 'gelb'
+     WHEN m20.color = 'red' THEN 'rot'
+	 WHEN m20.color = 'black' THEN 'schwarz'
+     ELSE '-'
+END as farbe,
+COALESCE(substring(m20.munichways_mapillary_link from 'pKey=([0-9]+)'), '211265577336913')::text as mapillary_img_id,
+NULL as bezirk_nummer, 
+NULL as bezirk_name, 
+4 as netztyp_id, 
+COALESCE(m20.munichways_route_link, '<a href="https://www.munichways.de/unsere-radlvorrang-strecken/" target="_blank">-n/a-Alle-Wege </a>') as strecken_link, 
+now() last_updated
 FROM 
     public.ist_radlvorrangnetz_munichways_v20 m20
 UNION ALL
