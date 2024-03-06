@@ -186,14 +186,17 @@ SELECT
     COALESCE(m20.osm_name, m20.munichways_name, m20.osm_surface, NULL) AS name, 
     NULL as strecke, 
     COALESCE(m20.munichways_mw_rv_route, '-') as MW_RV_Strecke, 
-    m20.munichways_current as ist_situation, 
-    CASE 
-        WHEN m20.color = 'green' THEN 'gemütlich'
-        WHEN m20.color = 'yellow' THEN 'durchschnittlich'
-        WHEN m20.color = 'red' THEN 'stressig'
-		WHEN m20.color = 'black' THEN 'sehr stressig'
-        ELSE '-'
-    END as happy_bike_level,
+    COALESCE(m20.munichways_current, CONCAT_WS(', ', m20.osm_surface, m20.osm_smoothness, m20.osm_highway)) as ist_situation, 
+    case when m20.osm_class_bicycle='3' then '3 = hervorragend = grün'
+       when m20.osm_class_bicycle='2' then '2 = gemütlich = grün'
+       when m20.osm_class_bicycle='1' then '1 = durchschnittlich = gelb'
+       when m20.osm_class_bicycle='0' then '0 = keine Aussage'
+       when osm_class_bicycle='-1' then '-1 = stressig = rot'
+       when m20.osm_class_bicycle='-2' then '-2 = sehr stressig = schwarz'
+       when m20.osm_class_bicycle='-3' then '-3 = Unter allen Umständen vermeiden = schwarz'
+       when m20.osm_class_bicycle is null then ''
+  else 'ungültiger Wert'
+  End happy_bike_level,
     m20.munichways_target as soll_massnahmen, 
     m20.munichways_measure_category_link as massnahmen_kategorie_link, 
     m20.munichways_description as beschreibung, 
@@ -215,7 +218,6 @@ SELECT
     now() last_updated
 FROM 
     public.ist_radlvorrangnetz_munichways_v20 m20
-
 UNION ALL
 
 SELECT 
