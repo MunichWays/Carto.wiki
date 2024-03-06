@@ -1,4 +1,72 @@
-## Pop-Up Carto:
+## Side Panel Caro neu
+
+```html
+<div class="CDB-SidePanelContent">
+  <div>{{munichways_name}}</div>
+  <dl>
+    <div>
+    <dt>Straßenansicht klick mich</dt>
+      <a href="{{munichways_mapillary_link}}" target="_blank"> <img src="https://www.munichways.de/img/Mapillary_Split_Odeonsplatz.png" width="175"></a>
+    </div>
+    <div>
+      <dt>OSM ID:</dt>
+      <dd>{{osm_id}}</dd>
+      <dt>class_bicycle (Happy Bike Level):</dt>
+      <dd>{{class_bicycle}}</dd>
+      <dt>OSM  Name:</dt>
+      <dd>{{osm_name}}</dd>
+      <dt>OSM  Smoothness (Ebenheit):</dt>
+      <dd>{{osm_smoothness}}</dd>
+      <dt>OSM Surface (Oberfläche):</dt>
+      <dd>{{osm_surface}}</dd>
+      <dt>OSM bicycle (Erlaubnis):</dt>
+      <dd>{{osm_bicycle}}</dd>
+      <dt>OSM Highway (Straßentyp):</dt>
+      <dd>{{osm_highway}}</dd>
+      <dt>OSM Lit (beleuchtet):</dt>
+      <dd>{{osm_lit}}</dd>
+      <dt>OSM Width (Breite):</dt>
+      <dd>{{osm_width}}</dd>
+      <dt>OSM Access (Zugang):</dt>
+      <dd>{{osm_access}}</dd>
+    </div>
+    <div>
+      <dt>MunichWays ID:</dt>
+      <dd>{{munichways_id}}</dd>
+      <dt>MunichWays Name:</dt>
+      <dd>{{munichways_name}}</dd>
+      <dt>Strecken Link:</dt>
+      <dd>{{munichways_route_link}}</dd>
+      <dt>Ist Radlvorrang Netz:</dt>
+      <dd>{{munichways_mw_rv_route}}</dd>
+      <dt>Ist Situation:</dt>
+      <dd>{{munichways_current}}</dd>
+      <dt>Mapillary Link:</dt>
+      <dd><a href="{{munichways_mapillary_link}}" target="_blank">Mapillary Straßenansicht</a></dd>
+      <dt>Beschreibung:</dt>
+      <dd>{{munichways_description}}</dd>
+      <dt>Soll Massahmen:</dt>
+      <dd>{{munichways_target}}</dd>
+      <dt>Massnahmen Kategorie Link:</dt>
+      <dd>{{munichways_measure_category_link}}</dd>
+      <dt>Netztyp Plan:</dt>
+      <dd>{{munichways_net_type_plan}}</dd>
+      <dt>Netztyp Ziel:</dt>
+      <dd>{{munichways_net_type_target}}</dd>
+      <dt>Status Umsetzung:</dt>
+      <dd>{{munichways_status_implementation}}</dd>
+      <dt>Bezirk Link:</dt>
+      <dd>{{munichways_district_link}}</dd>
+      <dt>Neuralgischer Punkt:</dt>
+      <dd>{{munichways_neuralgic_point}}</dd>
+      <dt>Links:</dt>
+      <dd>{{munichways_links}}</dd>
+    </div>
+  </dl>
+</div>
+```
+
+## Pop-Up Carto alt bis 2023:
 Genaue Bezeichnung und Reihenfolge:
 
 ### Standard Karte RadlVorrang-Netz
