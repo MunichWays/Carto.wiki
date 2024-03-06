@@ -186,7 +186,13 @@ SELECT
     COALESCE(m20.osm_name, m20.munichways_name, m20.osm_surface, NULL) AS name, 
     NULL as strecke, 
     COALESCE(m20.munichways_mw_rv_route, '-') as MW_RV_Strecke, 
-    COALESCE(m20.munichways_current, CONCAT_WS(', ', m20.osm_surface, m20.osm_smoothness, m20.osm_highway)) as ist_situation, 
+    COALESCE(m20.munichways_current, CONCAT('Oberfläche: ', CONCAT_WS(', ', 
+            m20.osm_surface,
+            CONCAT('Ebenheit: ', m20.osm_smoothness),
+            CONCAT('Straßentyp: ', m20.osm_highway)
+    ))) AS ist_situation
+,
+    -- COALESCE(m20.munichways_current, CONCAT('Oberfläche: ', CONCAT_WS(', ', m20.osm_surface, m20.osm_smoothness, m20.osm_highway))) AS ist_situation,
     case when m20.osm_class_bicycle='3' then '3 = hervorragend = grün'
        when m20.osm_class_bicycle='2' then '2 = gemütlich = grün'
        when m20.osm_class_bicycle='1' then '1 = durchschnittlich = gelb'
