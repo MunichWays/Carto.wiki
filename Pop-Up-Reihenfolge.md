@@ -2,7 +2,7 @@
 
 ```html
 <div class="CDB-SidePanelContent">
-  <div>{{munichways_name}}</div>
+  <div>{{name}}</div>
   <dl>
     <div>
     <dt>Straßenansicht klick mich</dt>
