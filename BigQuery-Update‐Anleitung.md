@@ -96,24 +96,30 @@ ORDER BY COUNT(*)
 `ogr2ogr -f "GeoJSON" output_file_name.geojson input_file_name.csv`
 
 ## Ergebnis
-* die Webanwendung Masterliste macht alles: OSM-Daten + Link zu unseren Daten per MunichWays_ID und geoJSON erzeugen.
-siehe https://github.com/MunichWays/Carto/wiki/Datasets-Update-Anleitung
-darin enthalten: **IST_RadlVorrangNetz_MunichWays_V20.geojson**, siehe https://github.com/MunichWays/masterliste/wiki/GeoJSON-Datei-erstellen
+* die Webanwendung Masterliste macht alles
+  * OSM-Daten + Link zu unseren Daten per MunichWays_ID
+  * geoJSON erzeugen, siehe https://github.com/MunichWays/Carto/wiki/Datasets-Update-Anleitung
+  * darin enthalten: **IST_RadlVorrangNetz_MunichWays_V20.geojson**, siehe https://github.com/MunichWays/masterliste/wiki/GeoJSON-Datei-erstellen
 
 ## Nächste Schritte:
-* alle unsere MunichWays Strecken sind durch die Webapp Masterliste im neuen GeoJson vorhanden: **IST_RadlVorrangNetz_MunichWays_V20**. 
+* alle unsere **MunichWays Strecken** sind durch die Webapp Masterliste im neuen GeoJson vorhanden: **IST_RadlVorrangNetz_MunichWays_V20**. 
   * To do Reste in App Masterliste mappen
   * siehe https://github.com/MunichWays/masterliste/wiki
-* alle unsere MunichWays Bewertungen sind in OSM eingepflegt. To do Reste in OSM mappen
+* alle unsere **MunichWays Bewertungen** sind in **OSM **eingepflegt. To do Reste in OSM mappen
   * siehe https://github.com/MunichWays/OSM/wiki/How-To-OSM-Erg%C3%A4nzen
   * OSM-Daten (OSM class:bicycle per overpass turbo Abfrage wird nicht mehr benötigt)
 
 ### Wir haben 3 Anwendungen:
-* Carto Maps
+* **Carto Maps**
   * nutzt IST_RadlVorrangNetz_MunichWays_V20 und weiterhin dataset "radlvorrangnetz_visualisieren"
   * Carto alt Dataset Tabelle "radlvorranetz" mit den geo Koordinaten (nicht umziehen, weil in Carto neu nicht als geoJson exportiert werden kann)
-* App MunichWays: nutzt derzeit geoJSON Datei "radlvorrangnetz_app_V07.geojson" aus https://www.munichways.de/App/ (wird schon mit OSM-Daten aus V20 angereichert)
-* radwegplanung-muenchen.de: nutzt derzeit "radlvorrangnetz_masterliste_V07.geojson" aus GoogleDrive Ordner "Downloads". --> Michael müsste auf V20 umsteigen und die Plandaten nicht mehr von MunichWays nehmen, sondern von der Stadt. 
+* **App MunichWays**
+  * nutzt derzeit geoJSON Datei "radlvorrangnetz_app_V07.geojson" aus https://www.munichways.de/App/
+  * wird schon mit OSM-Daten aus V20 angereichert
+* **radwegplanung-muenchen.de**
+  * nutzt derzeit "radlvorrangnetz_masterliste_V07.geojson" aus GoogleDrive Ordner "Downloads". 
+  * --> Michael müsste auf V20 umsteigen für die Ist-Daten von MunichWays und OSM.
+  * die Plandaten nicht mehr von MunichWays nehmen, sondern von der Stadt. 
 
 ### Ziel
 * Alle Ist-Daten sind in **IST_RadlVorrangNetz_MunichWays_V20** enthalten und Plandaten werden in radwegplanung-muenchen gepflegt.
