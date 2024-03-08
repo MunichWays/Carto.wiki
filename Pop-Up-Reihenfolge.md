@@ -13,7 +13,7 @@
       <dd>{{osm_id}}</dd>
       <dt>class_bicycle (Happy Bike Level):</dt>
       <dd>{{class_bicycle}}</dd>
-      <dt>OSM  Name:</dt>
+      <dt>OSM Name:</dt>
       <dd>{{osm_name}}</dd>
       <dt>OSM  Smoothness (Ebenheit):</dt>
       <dd>{{osm_smoothness}}</dd>
