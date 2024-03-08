@@ -1,1 +1,0 @@
-to do: Übersichtlichere Sidebar manuell erstellen und pflegen
