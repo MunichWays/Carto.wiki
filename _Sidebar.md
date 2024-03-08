@@ -1,1 +1,1 @@
-??? wozu ist das gut
+to do: Übersichtlichere Sidebar manuell erstellen und pflegen
