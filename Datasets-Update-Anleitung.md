@@ -210,7 +210,8 @@ m20.munichways_links as links,
 CASE WHEN m20.color = 'green' THEN 'grün'
      WHEN m20.color = 'yellow' THEN 'gelb'
      WHEN m20.color = 'red' THEN 'rot'
-	 WHEN m20.color = 'black' THEN 'schwarz'
+     WHEN m20.color = 'black' THEN 'schwarz'
+     WHEN m20.color = 'blue' THEN 'grau' -- class:bicycle=0
      ELSE '-'
 END as farbe,
 COALESCE(substring(m20.munichways_mapillary_link from 'pKey=([0-9]+)'), '211265577336913')::text as mapillary_img_id,
@@ -221,6 +222,7 @@ COALESCE(m20.munichways_route_link, '<a href="https://www.munichways.de/unsere-r
 now() last_updated
 FROM 
     public.ist_radlvorrangnetz_munichways_v20 m20
+where m20.color <> 'blue' -- class:bicycle=0
 UNION ALL
 
 SELECT 
