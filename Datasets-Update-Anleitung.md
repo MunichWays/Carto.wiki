@@ -176,7 +176,7 @@ Nur die relevanten Felder für die App aus radlvorrangnetz_masterliste plus Geom
 
 **App V07** plus neues Feld Strecken_Link
 
-2023-12-27 Workaround mapillary_img_id explizit als Text ausgeben bis zum Fix in der nächsten App Version. Bug in Version 2.0.0(24)
+~~2023-12-27 Workaround mapillary_img_id explizit als Text ausgeben bis zum Fix in der App Version 2.0.1(25). Bug in Version 2.0.0(24)~~
 * neu mit OSM Daten angereichert ab 05.03.2024
 
 ```SQL
@@ -254,7 +254,7 @@ WHERE
     )
 ```
 
-* Alt nur Carto bis 04.03.2024:
+* ~~Alt nur Carto bis 04.03.2024:~~
 
 
 ```SQL
@@ -268,7 +268,7 @@ order by rv.cartodb_id desc
 
 * exportieren als GEO-JSON-Datei und lokal speichern als "radlvorrangnetz_**app_V07**.geojson". V07 ab 22.11.2022 mit App-Version 1.1.2(18)
 
-Für Apple iOS war App-Versionen V04 bis 11.2023 erforderlich:
+~~Für Apple iOS war App-Versionen V04 bis 11.2023 erforderlich:~~
 
 ```SQL
 SELECT rv.cartodb_id, rv.the_geom, rvm.name, rvm.strecke, rvm.MW_RV_Strecke, rvm.ist_situation, rvm.happy_bike_level, rvm.soll_massnahmen, rvm.massnahmen_kategorie_link, rvm.beschreibung, rvm.munichways_id, rvm.status_umsetzung, rvm.links, rvm.farbe, rvm.mapillary_img_id, rvm.bezirk_nummer, rvm.bezirk_name, rvm.netztyp_id, now() last_updated
@@ -276,7 +276,7 @@ FROM radlvorrangnetz rv, radlvorrangnetz_masterliste rvm
 where rv.cartodb_id=rvm.cartodbid_in_liste and rvm.farbe <> 'grau'
 order by rv.cartodb_id desc
 ``` 
-* exportieren als GEO-JSON-Datei und lokal speichern als "radlvorrangnetz_**app_V04**.geojson" (V04 ab 21.03.2021 bereit, verwendet ab App-Version 0.0.9 bis V 1.1.1(17)
+* ~~exportieren als GEO-JSON-Datei und lokal speichern als "radlvorrangnetz_**app_V04**.geojson" (V04 ab 21.03.2021 bereit, verwendet ab App-Version 0.0.9 bis V 1.1.1(17)~~
 
 
 ## 4. OSM class:bicycle exportieren
