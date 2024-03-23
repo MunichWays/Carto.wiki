@@ -177,7 +177,7 @@ Nur die relevanten Felder für die App aus radlvorrangnetz_masterliste plus Geom
 **App V07** plus neues Feld Strecken_Link
 
 ~~2023-12-27 Workaround mapillary_img_id explizit als Text ausgeben bis zum Fix in der App Version 2.0.1(25). Bug in Version 2.0.0(24)~~
-* neu mit OSM Daten angereichert ab 05.03.2024
+* neu mit OSM Daten angereichert ab 05.03.2024 und ab 23.03.2024 plus Regierungsbezirk Köln
 
 ```SQL
 SELECT 
@@ -252,6 +252,50 @@ WHERE
         WHERE 
             m20.munichways_id = rvm.munichways_id
     )
+	
+UNION ALL
+
+SELECT 
+0 as cartodb_id, 
+rk.the_geom, 
+rk.name AS name, 
+NULL as strecke, 
+NULL as MW_RV_Strecke, 
+COALESCE(CONCAT('Oberfläche: ', CONCAT_WS(', ', 
+         rk.surface,
+         CONCAT('Ebenheit: ', rk.smoothness),
+         CONCAT('Straßentyp: ', rk.highway)
+))) AS ist_situation,
+case when rk.class_bicycle='3' then '3 = hervorragend = grün'
+     when rk.class_bicycle='2' then '2 = gemütlich = grün'
+     when rk.class_bicycle='1' then '1 = durchschnittlich = gelb'
+     when rk.class_bicycle='0' then '0 = keine Aussage'
+     when rk.class_bicycle='-1' then '-1 = stressig = rot'
+     when rk.class_bicycle='-2' then '-2 = sehr stressig = schwarz'
+     when rk.class_bicycle='-3' then '-3 = Unter allen Umständen vermeiden = schwarz'
+     when rk.class_bicycle is null then ''
+     else 'ungültiger Wert'
+End happy_bike_level,
+NULL as soll_massnahmen, 
+'<a href="https://www.munichways.de/infrastruktur-elemente/" target="_blank">alle Infrastruktur-Elemente </a>' as massnahmen_kategorie_link, 
+rk.note as beschreibung, 
+NULL as munichways_id, 
+NULL as status_umsetzung,
+NULL as links, 
+CASE WHEN rk.class_bicycle in ('2', '3') THEN 'grün'
+     WHEN rk.class_bicycle='1' THEN 'gelb'
+     WHEN rk.class_bicycle='-1' THEN 'rot'
+     WHEN rk.class_bicycle in ('-2', '-3') THEN 'schwarz'
+     ELSE '-'
+END as farbe,
+NULL as mapillary_img_id,
+NULL as bezirk_nummer, 
+NULL as bezirk_name, 
+4 as netztyp_id, 
+NULL as strecken_link, 
+now() last_updated
+FROM 
+    public.osm_class_bicycle_regierungsb_koeln_V01 rk
 ```
 
 * ~~Alt nur Carto bis 04.03.2024:~~
