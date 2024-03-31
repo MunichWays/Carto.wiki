@@ -14,7 +14,7 @@ Mit Einführung der [Webanwendung Masterliste](https://github.com/MunichWays/mas
 * gehe zu Menü **"Data explorer"**
 * klicke auf den blauen Button oben rechts **"Import Data"**
 * lade die zuvor erstellte Datei **"IST_RadlVorrangNetz_MunichWays_V20.geojson"**
-* wähle Verzeichnis "organization data" > **"shared"**
+* wähle Verzeichnis "CARTO Data Warewhouse " > "organization data" > **"shared"**
 * folge den Anweisungen, die bestehende Datei wird überschrieben
 
 ### RadlNavi: OSM-Daten aktualisieren
