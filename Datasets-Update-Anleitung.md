@@ -35,9 +35,9 @@ Was nicht geht:
 BigQuery im neuen Carto kann zwar die Masterliste automatisch syncronisieren aber keine geoJSON Dateien syncronisieren. Das kann nur in Carto neu manuell importiert werden. Export als geoJSON geht auch nicht. 
 
 # Carto alt: jeden 1. Sonntag im Monat
-## 0. Dataset radlvorrangnetz_masterliste synchronisieren
-Das Dataset "radlvorrangnetz_masterliste" wird automatisch alle 24 Stunden mit der Masterliste in Google Drive synchronisiert.
-- Manuell aktualisieren/syncronisieren: In Carto anmelden
+## 0. Datasets synchronisieren (optional)
+Mehrere Datasets wie "radlvorrangnetz_masterliste" oder "ist_radlvorrangnetz_munichways_v20" werden automatisch alle 24 Stunden vom Google Drive synchronisiert.
+- optional manuell aktualisieren/syncronisieren: In Carto anmelden
 - im Reiter oben "Data" radlvorrangnetz_masterliste öffnen
 - synchronisieren klicken: unscheinbarer Link oben über den Spaltennamen in blau "sync now" (kann zwischen wenigen Sekunden und einigen Minuten dauern)
 - danach ist der synchronisieren Link für 15 Minuten deaktivert. Falls Wiederholung nötig, Karte schließen und nach 15 Minuten wieder öffnen.
@@ -143,10 +143,65 @@ where radlvorrangnetz.cartodb_id=rvm.cartodbid_in_liste
 Die SQL-Anweisung kopieren und einfügen. Dann auf "APPLY" unten rechts klicken. Es erscheint keine positiv Bestätigung. Wenn unten links kein Fehler angezeigt wird, wurde der SQl-Befehl ausgeführt.
 
 
-## 3. GEO-JSON-Dateien für die App, QGIS von Michael und für GOAT exportieren
+## 3. OSM class:bicycle exportieren
+### 3a Köln
+genutzt in der App.
+
+* die unten angegebene Abfrage ist bereits eingestellt in diesem [Link](https://overpass-turbo.eu/s/1J0x). Regierungsbezirk Köln: area[admin_level=5]["name"="Regierungsbezirk Köln"]->.boundaryarea; https://overpass-turbo.eu/s/1J0x
+* oder gehe zu http://overpass-turbo.eu/ und kopiere die folgende Abfrage in das Abfragefeld
+
+```python
+[out:json][timeout:25];
+// gather results
+(
+  area[admin_level=5]["name"="Regierungsbezirk Köln"]->.boundaryarea;
+  // query part for: “"class:bicycle"=*”
+  node(area.boundaryarea)["class:bicycle"];
+  way(area.boundaryarea)["class:bicycle"];
+  relation(area.boundaryarea)["class:bicycle"];
+);    
+// print results
+out body;
+>;
+out skel qt;
+```
+* klicke auf "Ausführen". Auf die Frage "zu viele Daten" auf trotzdem ausführen klicken.
+
+#### Exportieren als GeoJSON
+* Karte: Menü "Export" > Daten > GeoJSON > Download und lokal speichern als "**osm_class_bicycle_regierungsb_koeln_V01.geojson**"
+* In Carto alt als Dataset importieren, vorhandene vorher umbenennen.
+
+### 3b Bayern
+genutzt in https://t1p.de/Radnetzvergleich und in [IST RadlVorrang-Netz Karte](https://t1p.de/radlvorrangnetz)
+
+* die unten angegebene Abfrage ist bereits eingestellt in diesem [Link](https://overpass-turbo.eu/s/1FVj)
+* oder gehe zu http://overpass-turbo.eu/ und kopiere die folgende Abfrage in das Abfragefeld
+
+```python
+[out:json][timeout:25];
+// gather results
+(
+  area[admin_level=5]["name"="Oberbayern"]->.boundaryarea;
+  // query part for: “"class:bicycle"=*”
+  node(area.boundaryarea)["class:bicycle"];
+  way(area.boundaryarea)["class:bicycle"];
+  relation(area.boundaryarea)["class:bicycle"];
+);    
+// print results
+out body;
+>;
+out skel qt;
+```
+* klicke auf "Ausführen". Auf die Frage "zu viele Daten" auf trotzdem ausführen klicken.
+
+#### Exportieren als GeoJSON
+* Karte: Menü "Export" > Daten > GeoJSON > Download und lokal speichern als "**osm_class_bicycle_munich_V01**.geojson"
+
+
+## 4. GEO-JSON-Dateien für die App, QGIS usw. exportieren
 * Dataset radlvorrangnetz öffnen und unten mit dem Schalter von “METADATA” auf “SQL” wechseln. 
 
-### 3a: Datei **masterliste_V07** (Hauptdatei ab 06.2023)
+### 4a: Datei **masterliste_V07** (Hauptdatei ab 06.2023)
 - Neu V07 (06.2023): Restriktionen, Restriktionen_Bike_Level, Realisierung (für Winterdienst) sowie Status 2019-2025 (Zeitverlauf Umsetzung)
 
 ```SQL
@@ -165,13 +220,13 @@ order by rv.cartodb_id desc
 
 ~~### Optional Kopien für ältere Versionen~~
 ~~* exportieren als GEO-JSON-Datei und lokal speichern als "**radlvorrangnetz_masterliste_V06.geojson**" (V06 01.05.2022 bis 30.05.2023)~~
-- Neu V06 (05.2022): Massnahmen_Blatt, Massnahmen_Index (aus REM-Kriterien:  https://drive.google.com/drive/folders/1G8e9e_gKU5WQS6M8YMnbAdzrb0AYcmkA )
-- Neu V05 (05.2022): Netztyp_Plan, Netztyp_Plan_ID, Netztyp_Ziel, Netztyp_Ziel_ID
+~~- Neu V06 (05.2022): Massnahmen_Blatt, Massnahmen_Index (aus REM-Kriterien:  https://drive.google.com/drive/folders/1G8e9e_gKU5WQS6M8YMnbAdzrb0AYcmkA )~~
+~~- Neu V05 (05.2022): Netztyp_Plan, Netztyp_Plan_ID, Netztyp_Ziel, Netztyp_Ziel_ID~~
 
 ~~Datei **V04** (Hauptdatei 03.2021 bis 04.2022)~~
 ~~* exportieren als GEO-JSON-Datei und lokal speichern als "**radlvorrangnetz_masterliste_V04.geojson**" (V04 ab 21.03.2021)~~
 
-### 3b: App-Datei (**app_V07** abgespeckt)
+### 4b: App-Datei (**app_V07** abgespeckt)
 Nur die relevanten Felder für die App aus radlvorrangnetz_masterliste plus Geom aus radlvorrangnetz
 
 **App V07** plus neues Feld Strecken_Link
@@ -297,9 +352,9 @@ now() last_updated
 FROM 
     public.osm_class_bicycle_regierungsb_koeln_V01 rk
 ```
+* exportieren als GEO-JSON-Datei und lokal speichern als "radlvorrangnetz_**app_V07**.geojson". (V07 ab 22.11.2022 ab App-Version 1.1.2(18))
 
 * ~~Alt nur Carto bis 04.03.2024:~~
-
 
 ```SQL
 SELECT rv.cartodb_id, rv.the_geom, rvm.name, rvm.strecke, rvm.MW_RV_Strecke, rvm.ist_situation, rvm.happy_bike_level, rvm.soll_massnahmen, rvm.massnahmen_kategorie_link, rvm.beschreibung, rvm.munichways_id, rvm.status_umsetzung, rvm.links, rvm.farbe
@@ -310,8 +365,6 @@ where rv.cartodb_id=rvm.cartodbid_in_liste and rvm.farbe <> 'grau'
 order by rv.cartodb_id desc
 ``` 
 
-* exportieren als GEO-JSON-Datei und lokal speichern als "radlvorrangnetz_**app_V07**.geojson". V07 ab 22.11.2022 mit App-Version 1.1.2(18)
-
 ~~Für Apple iOS war App-Versionen V04 bis 11.2023 erforderlich:~~
 
 ```SQL
@@ -321,36 +374,6 @@ where rv.cartodb_id=rvm.cartodbid_in_liste and rvm.farbe <> 'grau'
 order by rv.cartodb_id desc
 ``` 
 * ~~exportieren als GEO-JSON-Datei und lokal speichern als "radlvorrangnetz_**app_V04**.geojson" (V04 ab 21.03.2021 bereit, verwendet ab App-Version 0.0.9 bis V 1.1.1(17)~~
-
-
-## 4. OSM class:bicycle exportieren
-genutzt in https://t1p.de/Radnetzvergleich und in [IST RadlVorrang-Netz Karte](https://t1p.de/radlvorrangnetz)
-
-### Abfrage ausführen
-
-* die unten angegebene Abfrage ist bereits eingestellt in diesem [Link](https://overpass-turbo.eu/s/1FVj)
-* oder gehe zu http://overpass-turbo.eu/ und kopiere die folgende Abfrage in das Abfragefeld
-
-```python
-[out:json][timeout:25];
-// gather results
-(
-  area[admin_level=5]["name"="Oberbayern"]->.boundaryarea;
-  // query part for: “"class:bicycle"=*”
-  node(area.boundaryarea)["class:bicycle"];
-  way(area.boundaryarea)["class:bicycle"];
-  relation(area.boundaryarea)["class:bicycle"];
-);    
-// print results
-out body;
->;
-out skel qt;
-```
-* klicke auf "Ausführen". Auf die Frage "zu viele Daten" auf trotzdem ausführen klicken.
-
-### Exportieren als GeoJSON
-* Karte: Menü "Export" > Daten > GeoJSON > Download und lokal speichern als "**osm_class_bicycle_munich_V01**.geojson"
-
 
 ## 5. Upload auf Webserver und Download-Verzeichnis im Google-Drive
 
@@ -382,7 +405,7 @@ out skel qt;
 
 ### 5b: Im Google-Drive Download-Verzeichnis ablegen
 
-Zusätzlich die lokal exportierten Dateien, "**radlvorrangnetz_masterliste_V07.geojson**", "**radlvorrangnetz_app_V04_new.geojson**", "**radlvorrangnetz_app_V07_new.geojson**" und "**osm_class_bicycle_munich_V01.geojson**" in unserem "Google Drive" Download-Verzeichnis unter [\MunichWays_Dateien_geteilt\RadlVorrang-Netz\Download ](https://drive.google.com/drive/folders/1u4Q1dyMuB1n0j2_YgQxiK_xfLVC1VYE9?usp=sharing) ablegen.
+Zusätzlich die lokal exportierten Dateien, "**radlvorrangnetz_masterliste_V07.geojson**", "**radlvorrangnetz_app_V04_new.geojson**", "**radlvorrangnetz_app_V07_new.geojson**", "**osm_class_bicycle_regierungsb_koeln_V01.geojson**" und "**osm_class_bicycle_munich_V01.geojson**" in unserem "Google Drive" Download-Verzeichnis unter [\MunichWays_Dateien_geteilt\RadlVorrang-Netz\Download ](https://drive.google.com/drive/folders/1u4Q1dyMuB1n0j2_YgQxiK_xfLVC1VYE9?usp=sharing) ablegen.
 * Die Masterliste verwendet Michael Hälsig für die Aktualisierung in QGIS https://radwegplanung-muenchen.de/.
 * Die App-Dateien sind als Backup gedacht, falls es mit den Dateien im ftp-Verzeichnis ein Problem gibt. 
 
