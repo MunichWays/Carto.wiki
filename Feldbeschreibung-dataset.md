@@ -2,6 +2,9 @@
 - Download Ordner Ablage Google-Drive: https://drive.google.com/drive/folders/1u4Q1dyMuB1n0j2_YgQxiK_xfLVC1VYE9?usp=sharing     
 
 ## radlvorrangnetz_masterliste
+### IST_RadlVorrangNetz_MunichWays_V20.geojson
+siehe https://github.com/MunichWays/masterliste/wiki/Feldreihenfolge
+
 ### radlvorrangnetz_masterliste_V07.geojson
 Änderung: ab 01.06.2023: Felder aufnehmen für Winterdienst: **, rvm.Restriktionen, rvm.Restriktionen_Bike_Level, rvm.Realisierung** sowie Status 2019-2025 (Zeitverlauf Umsetzung)
 
