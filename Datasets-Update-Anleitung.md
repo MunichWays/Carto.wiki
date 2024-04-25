@@ -306,6 +306,7 @@ WHERE
             public.ist_radlvorrangnetz_munichways_v20 m20 
         WHERE 
             m20.munichways_id = rvm.munichways_id
+        or m20.munichways_id like '%,%' -- 2 munichways_id doppelt gemappt
     )
 	
 UNION ALL
