@@ -20,6 +20,18 @@ Mit Einführung der [Webanwendung Masterliste](https://github.com/MunichWays/mas
 ### RadlNavi: OSM-Daten aktualisieren
 siehe: https://github.com/MunichWays/radlnavi/wiki#osm-daten-aktualisieren
 
+### Optionale Checks
+#### doppelt gemappt OSM<>Masterliste
+Jede OSM ID darf nur geau einer MunichWays_ID zugeordnet sein. Sonst wird es auf unseren Karten evtl. falsch angezeigt (falsche Farbe, falsche Netzkategorie, etc.).
+```SQL
+SELECT count(*)
+FROM `carto-dw-ac-yq8go6t4.shared.IST_RadlVorrangNetz_MunichWays_V20`
+where munichways_id like '%,%';
+--> 2024-04-26: 402 doppelte
+--> 2024-04-29: 275 doppelte
+```
+Sollte Null sein. Sonst identifizieren und mi der Masterlisten App korrigieren
+
 ## Parallelbetrieb 2024
 Wir werden die alten Karten in Carto 2023 noch eine Weile aktualisieren. Ziel ist es alles über OSM und die Masterliste zu machen. 
 
