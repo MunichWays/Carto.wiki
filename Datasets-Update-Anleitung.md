@@ -22,7 +22,7 @@ siehe: https://github.com/MunichWays/radlnavi/wiki#osm-daten-aktualisieren
 
 ### Optionale Checks
 #### doppelt gemappt OSM<>Masterliste
-Jede OSM ID darf nur geau einer MunichWays_ID zugeordnet sein. Sonst wird es auf unseren Karten evtl. falsch angezeigt (falsche Farbe, falsche Netzkategorie, etc.).
+Jede OSM ID darf nur genau einer MunichWays_ID zugeordnet sein. Sonst wird es auf unseren Karten evtl. falsch angezeigt (falsche Farbe, falsche Netzkategorie, etc.).
 ```SQL
 SELECT count(*)
 FROM `carto-dw-ac-yq8go6t4.shared.IST_RadlVorrangNetz_MunichWays_V20`
