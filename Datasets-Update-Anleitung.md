@@ -30,7 +30,7 @@ where munichways_id like '%,%';
 --> 2024-04-26: 402 doppelte
 --> 2024-04-29: 275 doppelte
 ```
-Sollte Null sein. Sonst identifizieren und mi der Masterlisten App korrigieren
+Sollte Null sein. Sonst identifizieren und mit der Masterlisten App korrigieren
 
 ## Parallelbetrieb 2024
 Wir werden die alten Karten in Carto 2023 noch eine Weile aktualisieren. Ziel ist es alles über OSM und die Masterliste zu machen. 
