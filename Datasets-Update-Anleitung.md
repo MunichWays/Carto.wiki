@@ -35,11 +35,10 @@ Sollte Null sein. Sonst identifizieren und mit der Masterlisten App korrigieren
 ## Parallelbetrieb 2024
 Wir werden die alten Karten in Carto 2023 noch eine Weile aktualisieren. Ziel ist es alles über OSM und die Masterliste zu machen. 
 
-Stand 03.2024: Im neuen Carto sind die neuen Daten aus OSM plus Masterliste bereits mit dem Layer "Alle Strecken" vorhanden. Vor allem für die alten Netzansichten (Ist-/Plan-/Zielnetz) werden noch die alten Carto basierten Daten angezeigt. 
-### Workaround von Carto 2023 nach Carto neu 2024 
-* bei Bedarf können die alten Carto Linien und Änderungen der Texte aus der Masterliste für die alten Carto basierten Layer aktualisiert werden.
-* 1 radlvorrangnetz_app_V07 im neuen Carto importieren, bestehende Tabelle überschreiben
-* 2 geplanten Abfrage "Udpdate_Tables" in BigQuery laufen lassen
+Stand 05.2024: Im neuen Carto sind die neuen Daten aus OSM plus Masterliste bereits mit dem Layer "Alle Strecken" vorhanden. Vor allem für die alten Netzansichten (Ist-/Plan-/Zielnetz) werden noch die alten Carto basierten Daten angezeigt. 
+### von Carto 2023 nach Carto neu 2024 
+* für die Karte OSM-Abgleich bei Bedarf die alten Carto Linien und Änderungen der Texte aus der Masterliste für die alten Carto basierten Layer aktualisiert werden.
+* radlvorrangnetz_visualisieren in Caro alt 1:1 als geojson exportien und im neuen Carto importieren, bestehende Tabelle überschreiben
 
 --> mehr Infos und Anleitungen im Wiki: [BigQuery Update‐Anleitung](https://github.com/MunichWays/Carto/wiki/BigQuery-Update%E2%80%90Anleitung)
 
