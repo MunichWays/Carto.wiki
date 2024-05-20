@@ -15,67 +15,8 @@ siehe https://github.com/MunichWays/Carto/wiki/Datasets-Update-Anleitung
 noch zu übertragen, wenn ausgereift:
 ### Carto-Linien aktualisieren (optional)
 * ggf. falls doch mal Änderungen der alten Carto-Linien gemacht werden: gehe zu Carto alt und exportiere alles aus dataset radlvorrangnetz als geojson und importiere im neuen Carto. 
-### radlvorrangnetz_visualisieren aktualisieren
-radlvorrangnetz_visualisieren wird mit den aktuellen Daten aus der Masterliste aktualisiert und in Maps verwendet. Das brauchen wir noch um die Radentscheid-Karten mit den Plandaten wie bisher anzuzeigen.
-* gehe zu [BigQuery MunichWays](https://console.cloud.google.com/bigquery?project=munichways-409611&ws=!1m0)
-```SQL
---> mehr Infos und Anleitungen im Wiki: https://github.com/MunichWays/Carto/wiki/BigQuery-Update%E2%80%90Anleitung
---> auch als geplante Abfrage möglich
 
--- 1. Update datasets radlvorrangnetz_visualisieren
-truncate table `carto-dw-ac-yq8go6t4.shared.radlvorrangnetz_visualisieren`;
--- Alle Datensätze in radlvorrangnetz_visualisieren einfügen
-insert into `carto-dw-ac-yq8go6t4.shared.radlvorrangnetz_visualisieren` ( 
-  cartodb_id, geom, strassenansicht_klick_mich, name, strecke, ist_situation, happy_bike_level, soll_massnahmen, massnahmen_kategorie_link, massnahmen_kategorie, kategorie_id
-  , beschreibung, munichways_id, status_umsetzung, bezirk_link, neuralgischer_punkt, links
-  , mw_rv_strecke, rsv_strecke, viel_kfz, netztyp_id, status_id
-  , Status_2019, Status_2020, Status_2021, Status_2022, Status_2023, Status_2024, Status_2025
-  , restriktionen, restriktionen_bike_level, realisierung
-  , Massnahmen_Blatt, Massnahmen_Index, prio_gesamt, status_netzplanung
-  , lhm_routen, Netztyp_Plan, Netztyp_Plan_ID, Netztyp_Ziel, Netztyp_Ziel_ID, Strecken_Link
-  ) 
-select 
-  rv.cartodb_id, rv.geom, rvm.strassenansicht_klick_mich, rvm.name, rvm.strecke, rvm.ist_situation, rvm.happy_bike_level, rvm.soll_massnahmen, rvm.massnahmen_kategorie_link, rvm.massnahmen_kategorie, rvm.kategorie_id
-  , rvm.beschreibung, rvm.munichways_id, rvm.status_umsetzung, rvm.bezirk_link, rvm.neuralgischer_punkt, rvm.links
-  , rvm.mw_rv_strecke, rvm.rsv_strecke, rvm.viel_kfz, rvm.netztyp_id, rvm.status_id
-  , rvm.Status_2019, rvm.Status_2020, rvm.Status_2021, rvm.Status_2022, rvm.Status_2023, rvm.Status_2024, rvm.Status_2025
-  , rvm.restriktionen, rvm.restriktionen_bike_level, rvm.realisierung
-  , rvm.Massnahmen_Blatt, rvm.Massnahmen_Index, rvm.prio_gesamt, rvm.status_netzplanung
-  , rvm.lhm_routen, rvm.Netztyp_Plan, rvm.Netztyp_Plan_ID, rvm.Netztyp_Ziel, rvm.Netztyp_Ziel_ID, rvm.Strecken_Link
-FROM `carto-dw-ac-yq8go6t4.shared.radlvorrangnetz` rv, `carto-dw-ac-yq8go6t4.shared.Masterliste_GoogleDrive_Sync` rvm 
-where rv.cartodb_id=rvm.cartodbid_in_liste
-order by rv.cartodb_id desc
-;
---> verwendet in den Carto Maps 
-------------
-```
 
-## Alte und optionale Schritte:
-```SQL
-/* 1. Optionale Checks */
-/* 1.1 Linie (the_geom) in Carto rv, aber nicht in Masterliste (rvm) (z.B. Zeile wurde in Masterliste versehentlich gelöscht oder überschrieben) */
-select rv.cartodb_id, rv.name, rv.farbe from `carto-dw-ac-yq8go6t4.shared.radlvorrangnetz` rv 
-where rv.cartodb_id not in (select cartodbid_in_liste  from `carto-dw-ac-yq8go6t4.shared.Masterliste_GoogleDrive_Sync` where cartodbid_in_liste >0)
-order by rv.cartodb_id
-;
---> erwartet: keine Datensätze gefunden. Sonst recherchieren ob es in der Masterliste ergänzt oder korregiert werden muss.
-
-/* 1.3 id in Masterliste (rvm) aber nicht in Carto rv (z.B. Typo oder tatsächlich in Carto gelöscht */
-select rvm.cartodbid_in_liste, rvm.name, rvm.farbe, rvm.MunichWays_ID from `carto-dw-ac-yq8go6t4.shared.Masterliste_GoogleDrive_Sync` rvm 
-where rvm.cartodbid_in_liste not in (select cartodb_id  from `carto-dw-ac-yq8go6t4.shared.radlvorrangnetz`)
-order by rvm.cartodbid_in_liste
-;
---> erwartet: keine Datensätze gefunden. Sonst recherchieren ob es in der Masterliste gelöscht oder korregiert werden muss.
-
-/* 1.4 Doppelte cartodbid_in_liste */
-SELECT cartodbid_in_liste, COUNT(*)
-FROM `carto-dw-ac-yq8go6t4.shared.Masterliste_GoogleDrive_Sync` rvm
-GROUP BY cartodbid_in_liste
-HAVING COUNT(*) > 1
-ORDER BY COUNT(*)
-;
---> erwartet: nur x Fälle mit null (10.2023 35 Fälle) aber keine cartodbid_in_liste als Ergebnis --> falls doch Behebung: mehrfache cartodbid_in_liste in der Masterliste löschen
-```
 
 ### Export als CSV 
 - lokal speichern
