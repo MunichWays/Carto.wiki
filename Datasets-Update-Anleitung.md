@@ -244,7 +244,7 @@ Nur die relevanten Felder für die App aus radlvorrangnetz_masterliste plus Geom
 **App V07** plus neues Feld Strecken_Link
 
 ~~2023-12-27 Workaround mapillary_img_id explizit als Text ausgeben bis zum Fix in der App Version 2.0.1(25). Bug in Version 2.0.0(24)~~
-* neu mit OSM Daten angereichert ab 05.03.2024 und ab 23.03.2024 plus Regierungsbezirk Köln
+* neu mit OSM Daten angereichert ab 05.03.2024 und ab 23.03.2024 plus Regierungsbezirk Köln, ohne alte Carto Daten ab 20.05.2024
 
 ```SQL
 SELECT 
@@ -290,6 +290,8 @@ now() last_updated
 FROM 
     public.ist_radlvorrangnetz_munichways_v20 m20
 where m20.color <> 'blue' -- class:bicycle=0
+
+/* ohne alte Carto Daten, weil mapping komplett
 UNION ALL
 
 SELECT 
@@ -320,7 +322,8 @@ WHERE
             m20.munichways_id = rvm.munichways_id
         or m20.munichways_id like '%,%' -- 2 munichways_id doppelt gemappt
     )
-	
+ende deaktivierung alte Carto Daten */	
+
 UNION ALL
 
 SELECT 
