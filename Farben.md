@@ -80,6 +80,6 @@ Radweg grün Holger:
 * pink: #f34bdc: Nachbarschaftsviertel - OSM admin_level 11
 * braun: #a62100, Stadtteil - OSM admin_level 10
 * violett: #9a4ec0, Stadtbezirk - OSM admin_level 9
-* blau: #0500ff, Nachbarschaftstreff
+* dunkelblau: #0500ff, Nachbarschaftstreff
 
 
