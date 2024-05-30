@@ -75,4 +75,11 @@ Radweg grün Holger:
 * #61993b = rgb(97, 153, 59); = RAL 6018
 * alternativ: RGB (111,175,88), CMYK (58,5,77,3)
 
+----------------
+### Grenzen Nachbarschaftsviertel
+* pink: #f34bdc: Nachbarschaftsviertel - OSM admin_level 11
+* braun: #a62100, Stadtteil - OSM admin_level 10
+* violett: #9a4ec0, Stadtbezirk - OSM admin_level 9
+* blau: #0500ff, Nachbarschaftstreff
+
 
