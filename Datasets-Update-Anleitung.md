@@ -420,7 +420,7 @@ order by rv.cartodb_id desc
 
 ### 5b: Im Google-Drive Download-Verzeichnis ablegen
 
-Zusätzlich die lokal exportierten Dateien, "**radlvorrangnetz_masterliste_V07.geojson**", "**radlvorrangnetz_app_V04_new.geojson**", "**radlvorrangnetz_app_V07_new.geojson**", "**osm_class_bicycle_regierungsb_koeln_V01.geojson**" und "**osm_class_bicycle_munich_V01.geojson**" in unserem "Google Drive" Download-Verzeichnis unter [\MunichWays_Dateien_geteilt\RadlVorrang-Netz\Download ](https://drive.google.com/drive/folders/1u4Q1dyMuB1n0j2_YgQxiK_xfLVC1VYE9?usp=sharing) ablegen.
+Zusätzlich die lokal exportierten Dateien, "**radlvorrangnetz_masterliste_V07.geojson**", "**radlvorrangnetz_app_V07_new.geojson**", "**osm_class_bicycle_regierungsb_koeln_V01.geojson**" und "**osm_class_bicycle_munich_V01.geojson**" in unserem "Google Drive" Download-Verzeichnis unter [\MunichWays_Dateien_geteilt\RadlVorrang-Netz\Download ](https://drive.google.com/drive/folders/1u4Q1dyMuB1n0j2_YgQxiK_xfLVC1VYE9?usp=sharing) ablegen.
 * Die Masterliste verwendet Michael Hälsig für die Aktualisierung in QGIS https://radwegplanung-muenchen.de/.
 * Die App-Dateien sind als Backup gedacht, falls es mit den Dateien im ftp-Verzeichnis ein Problem gibt. 
 
