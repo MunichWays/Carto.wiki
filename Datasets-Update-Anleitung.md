@@ -82,7 +82,7 @@ HAVING COUNT(*) > 1
 ORDER BY COUNT(*)
 ```
 
---> erwartet: nur x Fälle mit null (03.2024 33 Fälle) aber **keine cartodbid_in_liste** als Ergebnis
+--> erwartet: nur x Fälle mit null (06.2024 47 Fälle) aber **keine cartodbid_in_liste** als Ergebnis
 --> falls doch Behebung: mehrfache cartodbid_in_liste in der Masterliste löschen 
 
 ~~**1.3 Eintrag ohne Linie**~~
