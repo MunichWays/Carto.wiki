@@ -46,12 +46,13 @@ Was nicht geht:
 BigQuery im neuen Carto kann zwar die Masterliste automatisch syncronisieren aber keine geoJSON Dateien syncronisieren. Das kann nur in Carto neu manuell importiert werden. Export als geoJSON geht auch nicht. 
 
 # Carto alt: jeden 1. Sonntag im Monat
-## 0. Datasets synchronisieren (optional)
+## 0. Datasets synchronisieren
 Mehrere Datasets wie "radlvorrangnetz_masterliste" oder "ist_radlvorrangnetz_munichways_v20" werden automatisch alle 24 Stunden vom Google Drive synchronisiert.
-- optional manuell aktualisieren/syncronisieren: In Carto anmelden
-- im Reiter oben "Data" radlvorrangnetz_masterliste öffnen
+- manuell aktualisieren/syncronisieren: In Carto anmelden
+- im Reiter oben "Data" **radlvorrangnetz_masterliste **öffnen
 - synchronisieren klicken: unscheinbarer Link oben über den Spaltennamen in blau "sync now" (kann zwischen wenigen Sekunden und einigen Minuten dauern)
 - danach ist der synchronisieren Link für 15 Minuten deaktivert. Falls Wiederholung nötig, Karte schließen und nach 15 Minuten wieder öffnen.
+-  das gleiche auch für **ist_radlvorrangnetz_munichways_v20** durchführen
 
 
 ## 1. Optionale Checks
@@ -85,16 +86,6 @@ ORDER BY COUNT(*)
 --> erwartet: nur x Fälle mit null (06.2024 47 Fälle) aber **keine cartodbid_in_liste** als Ergebnis
 --> falls doch Behebung: mehrfache cartodbid_in_liste in der Masterliste löschen 
 
-~~**1.3 Eintrag ohne Linie**~~
-
-~~(nur einmal passiert am 11.01.2021)
-
-~~```SQL~~
-~~SELECT * FROM radlvorrangnetz where the_geom is null~~
-~~```~~
-
-~~--> erwartet:  keine Datensätze gefunden~~ 
-
 **1.4 Nach evtl. Korrekturen erneut synchronisieren**
 
 Falls Wiederholung nötig, Karte schließen und nach 15 Minuten wieder öffnen. Der Link "sync now" kann nur alle 15 Minuten durchgeführt werden. Masterliste synchronisieren (unscheinbarer Link in blau "sync now") 
@@ -102,7 +93,7 @@ Falls Wiederholung nötig, Karte schließen und nach 15 Minuten wieder öffnen. 
 
 ## 2. Update datasets
 
-**2a Update dataset radlvorrangnetz_visualisieren**
+~~**2a Update dataset radlvorrangnetz_visualisieren**~~
 
 Für einfachere Visualisierungen in Carto wird dieser Layer in vielen Karten verwendet. Er enthält genau die Felder, die für die Layer und deren Pop-Ups in dieser Reihenfolge benötigt werden.
 
@@ -139,7 +130,8 @@ where rv.cartodb_id=rvm.cartodbid_in_liste
 order by rv.cartodb_id desc
 ;
 ```
-**2b Optional: Update dataset radlvorrangnetz (farbe und netztyp_id)**
+
+~~**2b Optional: Update dataset radlvorrangnetz (farbe und netztyp_id)**~~
 
 für korrekte Anzeige beim Editieren (falls die Farbe in der Masterliste mal geändert wurde)
 
@@ -154,7 +146,7 @@ where radlvorrangnetz.cartodb_id=rvm.cartodbid_in_liste
 Die SQL-Anweisung kopieren und einfügen. Dann auf "APPLY" unten rechts klicken. Es erscheint keine positiv Bestätigung. Wenn unten links kein Fehler angezeigt wird, wurde der SQl-Befehl ausgeführt.
 
 
-## 3. OSM class:bicycle exportieren
+~~## 3. OSM class:bicycle exportieren~~
 ### 3a Köln
 genutzt in der App.
 
@@ -182,7 +174,7 @@ out skel qt;
 * Karte: Menü "Export" > Daten > GeoJSON > Download und lokal speichern als "**osm_class_bicycle_regierungsb_koeln_V01.geojson**"
 * In Carto alt als Dataset importieren, vorhandene vorher umbenennen.
 
-### 3b Bayern
+~~### 3b Bayern~~
 genutzt in https://t1p.de/Radnetzvergleich und in [IST RadlVorrang-Netz Karte](https://t1p.de/radlvorrangnetz)
 
 * die unten angegebene Abfrage ist bereits eingestellt in diesem [Link](https://overpass-turbo.eu/s/1FVj)
@@ -212,7 +204,7 @@ out skel qt;
 ## 4. GEO-JSON-Dateien für die App, QGIS usw. exportieren
 * Dataset radlvorrangnetz öffnen und unten mit dem Schalter von “METADATA” auf “SQL” wechseln. 
 
-### 4a: Datei **masterliste_V07** (Hauptdatei ab 06.2023)
+~~### 4a: Datei **masterliste_V07** (Hauptdatei ab 06.2023)~~
 - Neu V07 (06.2023): Restriktionen, Restriktionen_Bike_Level, Realisierung (für Winterdienst) sowie Status 2019-2025 (Zeitverlauf Umsetzung)
 
 ```SQL
