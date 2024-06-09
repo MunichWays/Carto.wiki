@@ -52,7 +52,7 @@ Mehrere Datasets wie "radlvorrangnetz_masterliste" oder "ist_radlvorrangnetz_mun
 - im Reiter oben "Data" **radlvorrangnetz_masterliste** öffnen
 - synchronisieren klicken: unscheinbarer Link oben über den Spaltennamen in blau "sync now" (kann zwischen wenigen Sekunden und einigen Minuten dauern)
 - danach ist der synchronisieren Link für 15 Minuten deaktivert. Falls Wiederholung nötig, Karte schließen und nach 15 Minuten wieder öffnen.
--  das gleiche auch für **ist_radlvorrangnetz_munichways_v20** durchführen
+-  das gleiche auch für **IST_radlvorrangnetz_munichways_v20** durchführen
 
 
 ## 1. Optionale Checks
