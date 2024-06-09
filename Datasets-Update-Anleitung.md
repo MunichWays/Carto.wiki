@@ -49,7 +49,7 @@ BigQuery im neuen Carto kann zwar die Masterliste automatisch syncronisieren abe
 ## 0. Datasets synchronisieren
 Mehrere Datasets wie "radlvorrangnetz_masterliste" oder "ist_radlvorrangnetz_munichways_v20" werden automatisch alle 24 Stunden vom Google Drive synchronisiert.
 - manuell aktualisieren/syncronisieren: In Carto anmelden
-- im Reiter oben "Data" **radlvorrangnetz_masterliste **öffnen
+- im Reiter oben "Data" **radlvorrangnetz_masterliste** öffnen
 - synchronisieren klicken: unscheinbarer Link oben über den Spaltennamen in blau "sync now" (kann zwischen wenigen Sekunden und einigen Minuten dauern)
 - danach ist der synchronisieren Link für 15 Minuten deaktivert. Falls Wiederholung nötig, Karte schließen und nach 15 Minuten wieder öffnen.
 -  das gleiche auch für **ist_radlvorrangnetz_munichways_v20** durchführen
