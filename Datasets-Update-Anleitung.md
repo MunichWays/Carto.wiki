@@ -20,6 +20,14 @@ Mit Einführung der [Webanwendung Masterliste](https://github.com/MunichWays/mas
 ### RadlNavi: OSM-Daten aktualisieren
 siehe: https://github.com/MunichWays/radlnavi/wiki#osm-daten-aktualisieren
 
+### In Slack veröffentlichen
+Im Channel 1-1_karten das erfolgte Update melden. … und feiern!
+[Slack Channel 1-1_karten](https://app.slack.com/client/TEEE4HJ83/CEDR3EVA4)
+
+--------------------------------
+***
+
+
 ### Optionale Checks
 - [Karte OSM-Carto-Abgleich](https://pinea.app.carto.com/map/18d68cf1-e4cf-454d-8fcc-c24b37e2f438)
 #### doppelt gemappt OSM<>Masterliste
