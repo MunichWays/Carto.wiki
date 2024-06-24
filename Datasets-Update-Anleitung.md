@@ -24,13 +24,20 @@ siehe: https://github.com/MunichWays/radlnavi/wiki#osm-daten-aktualisieren
 #### doppelt gemappt OSM<>Masterliste
 Jede OSM ID darf nur genau einer MunichWays_ID zugeordnet sein. Sonst wird es auf unseren Karten evtl. falsch angezeigt (falsche Farbe, falsche Netzkategorie, etc.).
 ```SQL
-SELECT count(*)
-FROM `carto-dw-ac-yq8go6t4.shared.IST_RadlVorrangNetz_MunichWays_V20`
+SELECT count(1) FROM `carto-dw-ac-yq8go6t4.shared.IST_RadlVorrangNetz_MunichWays_V20`
 where munichways_id like '%,%';
 --> 2024-04-26: 402 doppelte
 --> 2024-04-29: 275 doppelte
+--> 2024-04-30:  98 doppelte
+--> 2024-05-03:  12 doppelte
+--> 2024-05-03:  6 doppelte
+SELECT munichways_id, osm_id, osm_name, munichways_name, munichways_happy_bike_level FROM `carto-dw-ac-yq8go6t4.shared.IST_RadlVorrangNetz_MunichWays_V20`
+where munichways_id like '%,%';
+--> OSM 340783841 Paul-Gerhardt-Allee und 80819304 Kaiserstraße wollen sich nicht bereinigen lassen.   
 ```
-Sollte Null sein. Sonst identifizieren und mit der Masterlisten App korrigieren
+Sollte nahe Null sein. Sonst identifizieren und mit der Masterlisten App korrigieren.
+- gehe zu [BigQuery](https://github.com/MunichWays/Carto/wiki/BigQuery-Update%E2%80%90Anleitung)
+- [direkter Link zur Abfrage](https://console.cloud.google.com/bigquery?sq=672509287015:cb7bb12e932f4d53aa3a00e6f46f2ce2)
 
 ## Parallelbetrieb 2024
 Wir werden die alten Karten in Carto 2023 noch eine Weile aktualisieren. Ziel ist es alles über OSM und die Masterliste zu machen. 
