@@ -21,6 +21,7 @@ Mit Einführung der [Webanwendung Masterliste](https://github.com/MunichWays/mas
 siehe: https://github.com/MunichWays/radlnavi/wiki#osm-daten-aktualisieren
 
 ### Optionale Checks
+- [Karte OSM-Carto-Abgleich](https://pinea.app.carto.com/map/18d68cf1-e4cf-454d-8fcc-c24b37e2f438)
 #### doppelt gemappt OSM<>Masterliste
 Jede OSM ID darf nur genau einer MunichWays_ID zugeordnet sein. Sonst wird es auf unseren Karten evtl. falsch angezeigt (falsche Farbe, falsche Netzkategorie, etc.).
 ```SQL
@@ -43,8 +44,9 @@ Sollte nahe Null sein. Sonst identifizieren und mit der Masterlisten App korrigi
 Wir werden die alten Karten in Carto 2023 noch eine Weile aktualisieren. Ziel ist es alles über OSM und die Masterliste zu machen. 
 
 Stand 05.2024: Im neuen Carto sind die neuen Daten aus OSM plus Masterliste bereits mit dem Layer "Alle Strecken" vorhanden. Vor allem für die alten Netzansichten (Ist-/Plan-/Zielnetz) werden noch die alten Carto basierten Daten angezeigt. 
-### von Carto 2023 nach Carto neu 2024 
-* für die Karte OSM-Abgleich bei Bedarf die alten Carto Linien und Änderungen der Texte aus der Masterliste für die alten Carto basierten Layer aktualisiert werden.
+### Optional von Carto 2023 nach Carto neu 2024 
+Nur wenn doch noch an den alten Carto Linien geändert würde.
+* für die Karte OSM-Abgleich bei Bedarf die alten Carto Linien und Änderungen der Texte aus der Masterliste für die alten Carto basierten Layer aktualisieren.
 * radlvorrangnetz_visualisieren in Caro alt 1:1 als geojson exportien und im neuen Carto importieren, bestehende Tabelle überschreiben
 
 --> mehr Infos und Anleitungen im Wiki: [BigQuery Update‐Anleitung](https://github.com/MunichWays/Carto/wiki/BigQuery-Update%E2%80%90Anleitung)
@@ -62,7 +64,8 @@ Mehrere Datasets wie "radlvorrangnetz_masterliste" oder "ist_radlvorrangnetz_mun
 -  das gleiche auch für **IST_radlvorrangnetz_munichways_v20** durchführen
 
 
-## 1. Optionale Checks
+## 1. Optionale Checks (nicht mehr nötig)
+Da wir keine Carto Linien mehr ändern, sollten diese Checks überflüssig sein. Grobe Fehler in der Masterliste könnten nach wie vor eine Fehlerquelle sein.
 
 * Im Dataset radlvorrangnetz_masterliste unten mit dem Schalter von “METADATA” auf “SQL” wechseln.
 
@@ -140,9 +143,9 @@ order by rv.cartodb_id desc
 
 ~~**2b Optional: Update dataset radlvorrangnetz (farbe und netztyp_id)**~~
 
-für korrekte Anzeige beim Editieren (falls die Farbe in der Masterliste mal geändert wurde)
+~~für korrekte Anzeige beim Editieren (falls die Farbe in der Masterliste mal geändert wurde)~~
 
-* Dataset radlvorrangnetz öffnen und unten mit dem Schalter von “METADATA” auf “SQL” wechseln.
+~~* Dataset radlvorrangnetz öffnen und unten mit dem Schalter von “METADATA” auf “SQL” wechseln.~~
 
 SQL-Anweisung:
 ```SQL
@@ -150,11 +153,11 @@ update radlvorrangnetz set name=rvm.name, farbe=rvm.farbe , netztyp_plan=rvm.net
 FROM radlvorrangnetz_masterliste rvm
 where radlvorrangnetz.cartodb_id=rvm.cartodbid_in_liste
 ```
-Die SQL-Anweisung kopieren und einfügen. Dann auf "APPLY" unten rechts klicken. Es erscheint keine positiv Bestätigung. Wenn unten links kein Fehler angezeigt wird, wurde der SQl-Befehl ausgeführt.
+~~Die SQL-Anweisung kopieren und einfügen. Dann auf "APPLY" unten rechts klicken. Es erscheint keine positiv Bestätigung. Wenn unten links kein Fehler angezeigt wird, wurde der SQl-Befehl ausgeführt.~~
 
 
 ~~## 3. OSM class:bicycle exportieren~~
-### 3a Köln
+### 3a Köln Optional nur bei Bedarf
 genutzt in der App.
 
 * die unten angegebene Abfrage ist bereits eingestellt in diesem [Link](https://overpass-turbo.eu/s/1J0x). Regierungsbezirk Köln: area[admin_level=5]["name"="Regierungsbezirk Köln"]->.boundaryarea; https://overpass-turbo.eu/s/1J0x
@@ -182,10 +185,11 @@ out skel qt;
 * In Carto alt als Dataset importieren, vorhandene vorher umbenennen.
 
 ~~### 3b Bayern~~
-genutzt in https://t1p.de/Radnetzvergleich und in [IST RadlVorrang-Netz Karte](https://t1p.de/radlvorrangnetz)
+veraltet
+~~genutzt in https://t1p.de/Radnetzvergleich und in [IST RadlVorrang-Netz Karte](https://t1p.de/radlvorrangnetz)~~
 
-* die unten angegebene Abfrage ist bereits eingestellt in diesem [Link](https://overpass-turbo.eu/s/1FVj)
-* oder gehe zu http://overpass-turbo.eu/ und kopiere die folgende Abfrage in das Abfragefeld
+~~* die unten angegebene Abfrage ist bereits eingestellt in diesem [Link](https://overpass-turbo.eu/s/1FVj)~~
+~~* oder gehe zu http://overpass-turbo.eu/ und kopiere die folgende Abfrage in das Abfragefeld~~
 
 ```python
 [out:json][timeout:25];
@@ -202,17 +206,17 @@ out body;
 >;
 out skel qt;
 ```
-* klicke auf "Ausführen". Auf die Frage "zu viele Daten" auf trotzdem ausführen klicken.
+~~* klicke auf "Ausführen". Auf die Frage "zu viele Daten" auf trotzdem ausführen klicken.~~
 
-#### Exportieren als GeoJSON
-* Karte: Menü "Export" > Daten > GeoJSON > Download und lokal speichern als "**osm_class_bicycle_munich_V01**.geojson"
+~~#### Exportieren als GeoJSON~~
+~~* Karte: Menü "Export" > Daten > GeoJSON > Download und lokal speichern als "**osm_class_bicycle_munich_V01**.geojson"~~
 
 
 ## 4. GEO-JSON-Dateien für die App, QGIS usw. exportieren
 * Dataset radlvorrangnetz öffnen und unten mit dem Schalter von “METADATA” auf “SQL” wechseln. 
 
 ~~### 4a: Datei **masterliste_V07** (Hauptdatei ab 06.2023)~~
-- Neu V07 (06.2023): Restriktionen, Restriktionen_Bike_Level, Realisierung (für Winterdienst) sowie Status 2019-2025 (Zeitverlauf Umsetzung)
+~~- Neu V07 (06.2023): Restriktionen, Restriktionen_Bike_Level, Realisierung (für Winterdienst) sowie Status 2019-2025 (Zeitverlauf Umsetzung)~~
 
 ```SQL
 SELECT rv.cartodb_id, rv.the_geom, rvm.strassenansicht_klick_mich , rvm.name, rvm.strecke, rvm.MW_RV_Strecke, rvm.ist_situation, rvm.happy_bike_level, rvm.soll_massnahmen, rvm.massnahmen_kategorie_link, rvm.beschreibung, rvm.munichways_id , rvm.status_umsetzung, rvm.bezirk_link, rvm.links , rvm.netztyp, rvm.plan_netztyp_id, rvm.farbe, rvm.rsv_strecke, rvm.alternative, rvm.viel_Kfz , rvm.bild, rvm.mapillary_link, rvm.Mapillary_Img_ID , rvm.bezirk_region, rvm.bezirk_nummer, rvm.bezirk_name , rvm.massnahmen_kategorie
@@ -226,7 +230,7 @@ where rv.cartodb_id=rvm.cartodbid_in_liste
 order by rv.cartodb_id desc
 ```
 
-* exportieren als GEO-JSON-Datei und lokal speichern als "radlvorrangnetz_**masterliste_V07**.geojson" (V07 ab 01.06.2023)
+~~* exportieren als GEO-JSON-Datei und lokal speichern als "radlvorrangnetz_**masterliste_V07**.geojson" (V07 ab 01.06.2023)~~
 
 ~~### Optional Kopien für ältere Versionen~~
 ~~* exportieren als GEO-JSON-Datei und lokal speichern als "**radlvorrangnetz_masterliste_V06.geojson**" (V06 01.05.2022 bis 30.05.2023)~~
@@ -237,12 +241,10 @@ order by rv.cartodb_id desc
 ~~* exportieren als GEO-JSON-Datei und lokal speichern als "**radlvorrangnetz_masterliste_V04.geojson**" (V04 ab 21.03.2021)~~
 
 ### 4b: App-Datei (**app_V07** abgespeckt)
-Nur die relevanten Felder für die App aus radlvorrangnetz_masterliste plus Geom aus radlvorrangnetz
-
-**App V07** plus neues Feld Strecken_Link
+Nur die relevanten Felder für die App
+* neu mit OSM Daten angereichert ab 05.03.2024 und ab 23.03.2024 plus Regierungsbezirk Köln, ohne alte Carto Daten ab 20.05.2024
 
 ~~2023-12-27 Workaround mapillary_img_id explizit als Text ausgeben bis zum Fix in der App Version 2.0.1(25). Bug in Version 2.0.0(24)~~
-* neu mit OSM Daten angereichert ab 05.03.2024 und ab 23.03.2024 plus Regierungsbezirk Köln, ohne alte Carto Daten ab 20.05.2024
 
 ```SQL
 SELECT 
@@ -395,13 +397,13 @@ order by rv.cartodb_id desc
 
 * Per LFTP-Client (Linux - Windows FileZilla?) am Webspace in hosteurope anmelden. 
   * FTP Webspace Verzeichnis auswählen:  **/munways/2/App**
-  * Die vorhandenen "**radlvorrangnetz_masterliste_V07**.geojson", "**osm_class_bicycle_munich_V01**.geojson" und "**osm_class_bicycle_regierungsb_koeln_V01**.geojson" Dateien werden in *_previous.geojson umbenannt.
-  * Die lokal exportierten Dateien "**radlvorrangnetz_masterliste_V07.geojson**", "**osm_class_bicycle_munich_V01.geojson**" und "**osm_class_bicycle_regierungsb_koeln_V01**.geojson", auswählen (Dateigröße prüfen, sollte ähnlich groß sein) und hochladen.
+  * Die vorhandenen ~~"**radlvorrangnetz_masterliste_V07**.geojson"~~, ~~"**osm_class_bicycle_munich_V01**.geojson"~~ und "**osm_class_bicycle_regierungsb_koeln_V01**.geojson" Dateien werden in *_previous.geojson umbenannt.
+  * Die lokal exportierten Dateien ~~"**radlvorrangnetz_masterliste_V07.geojson**"~~, ~~"**osm_class_bicycle_munich_V01.geojson**"~~ und "**osm_class_bicycle_regierungsb_koeln_V01**.geojson", auswählen (Dateigröße prüfen, sollte ähnlich groß sein) und hochladen.
   * Die "**radlvorrangnetz_app_V07.geojson**" ins Unterverzeichnis "**save**" hochladen und in "*_YYYYMMDD.geojson" umbenennen   
   * Die notwendigen app Dateien müssen vor dem testen der MunichWays App und von GOAT ins übergeordentet Verzeichnis kopiert und dann umbenannt ("_YYYYMMDD") wird gelöscht) werden, sie werden dann automatisch geladen und angezeigt.   
-  * Die Datei "**osm_class_bicycle_munich_V01**.geojson" wird automatisch in Carto alle 24 Stunden syncronisiert
-  * Das Ergebnis ist am nächsten Tag in der Carto-Karte OSM-Abgleich sichtbar in [https://t1p.de/Radnetzvergleich](https://t1p.de/Radnetzvergleich).
-  * Mehr Beschreibungen und Beispiele zu overpass turbo in [github MunichWays OSM Wiki](https://github.com/MunichWays/OSM/wiki/Overpass-turbo). 
+  ~~* Die Datei "**osm_class_bicycle_munich_V01**.geojson" wird automatisch in Carto alle 24 Stunden syncronisiert~~
+  ~~* Das Ergebnis ist am nächsten Tag in der Carto-Karte OSM-Abgleich sichtbar in [https://t1p.de/Radnetzvergleich](https://t1p.de/Radnetzvergleich).~~
+  ~~* Mehr Beschreibungen und Beispiele zu overpass turbo in [github MunichWays OSM Wiki](https://github.com/MunichWays/OSM/wiki/Overpass-turbo).~~ 
 
 * **App testen!**
   * **Hinweis:** Es kann einige Minuten dauern, bis die Anzeige in der App aktualisiert ist. Zum testen App starten und unter Einstellungen im Hauptmenü auf "Karte neu laden" klicken.
@@ -419,8 +421,8 @@ order by rv.cartodb_id desc
 
 ### 5b: Im Google-Drive Download-Verzeichnis ablegen
 
-Zusätzlich die lokal exportierten Dateien, "**radlvorrangnetz_masterliste_V07.geojson**", "**radlvorrangnetz_app_V07.geojson**", "**osm_class_bicycle_regierungsb_koeln_V01.geojson**" und "**osm_class_bicycle_munich_V01.geojson**" in unserem "Google Drive" Download-Verzeichnis unter [\MunichWays_Dateien_geteilt\RadlVorrang-Netz\Download ](https://drive.google.com/drive/folders/1u4Q1dyMuB1n0j2_YgQxiK_xfLVC1VYE9?usp=sharing) ablegen.
-* Die Masterliste verwendet Michael Hälsig für die Aktualisierung in QGIS https://radwegplanung-muenchen.de/.
+Zusätzlich die lokal exportierten Dateien, ~~"**radlvorrangnetz_masterliste_V07.geojson**"~~, "**radlvorrangnetz_app_V07.geojson**", ~"**osm_class_bicycle_regierungsb_koeln_V01.geojson**" und ~~"**osm_class_bicycle_munich_V01.geojson**"~~ in unserem "Google Drive" Download-Verzeichnis unter [\MunichWays_Dateien_geteilt\RadlVorrang-Netz\Download ](https://drive.google.com/drive/folders/1u4Q1dyMuB1n0j2_YgQxiK_xfLVC1VYE9?usp=sharing) ablegen.
+* Die Masterliste verwendet Michael Hälsig für die Aktualisierung in QGIS https://radwegplanung-muenchen.de/. 2024-06-24: Michael muss noch umsteigen auf die 20er Datei. radlvorrangnetz_masterliste_V07.geojson wird ab Juni 2024 nicht mehr von uns aktualisiert.
 * Die App-Dateien sind als Backup gedacht, falls es mit den Dateien im ftp-Verzeichnis ein Problem gibt. 
 
 
