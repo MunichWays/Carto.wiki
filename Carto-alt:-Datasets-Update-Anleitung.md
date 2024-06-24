@@ -1,4 +1,5 @@
 # Carto alt: jeden 1. Sonntag im Monat
+Carto neu jeden Sonntag, siehe https://github.com/MunichWays/Carto/wiki/Datasets-Update-Anleitung
 ## 0. Datasets synchronisieren
 Mehrere Datasets wie "radlvorrangnetz_masterliste" oder "ist_radlvorrangnetz_munichways_v20" werden automatisch alle 24 Stunden vom Google Drive synchronisiert.
 - manuell aktualisieren/syncronisieren: In Carto anmelden
@@ -47,7 +48,7 @@ Falls Wiederholung nötig, Karte schließen und nach 15 Minuten wieder öffnen. 
 
 ## 2. Update datasets
 
-~~**2a Update dataset radlvorrangnetz_visualisieren**~~
+**2a Update dataset radlvorrangnetz_visualisieren**
 
 Für einfachere Visualisierungen in Carto wird dieser Layer in vielen Karten verwendet. Er enthält genau die Felder, die für die Layer und deren Pop-Ups in dieser Reihenfolge benötigt werden.
 
@@ -375,17 +376,6 @@ Im Channel 1-1_karten das erfolgte Update melden. … und feiern!
 [Slack Channel 1-1_karten](https://app.slack.com/client/TEEE4HJ83/CEDR3EVA4)
 
 ---------------------------------------------------------------------------------------------
-## 7. RadlNavi optional
-OSM Daten im Routing von RadlNavi aktualisieren. Die Aktualisierung vom RadlNavi ist automatisiert. Diese kann über GitHub getriggert werden. Dazu muss ein neues Release erstellt werden.
-* gehe zur Release Seite: https://github.com/MunichWays/radlnavi/releases
-* Ausführlich Anleitung unter https://github.com/MunichWays/radlnavi/wiki
-
-In Kurzform:
-* "Draft a new release" klicken
-* Dropdown "Choose a tag" klicken und Tag "Vnn" eingeben
-* Release Titel "vnn: Update OSM data"
-* "Publish release" klicken
-
 
 ## 8. Umap optional
 Für interaktive Karten mit Umaps nur bei Bedarf aktualisieren.
