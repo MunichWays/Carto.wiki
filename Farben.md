@@ -70,6 +70,15 @@ in der Karte https://t1p.de/Radnetzvergleich die beiden Layer an und ausschalten
 * schwarz = sehr stressig #772700 (heller, dunkelbraun)
 -----------------
 
+### MunichWays App
+class AppColors {
+  static const munichWaysBlue = Color(0xff61A1D8);
+  static const mapBlack = Colors.black;
+  static const mapGreen = Color(0xff27f5a5);
+  static const mapYellow = Color(0xfffbba00);
+  static const mapRed = Color(0xfff44336);
+  static const mapGrey = Color(0xff9c9d9f);
+
 ### Straßenfarbe für Visualisierung von Radwegen:
 Radweg grün Holger:
 * #61993b = rgb(97, 153, 59); = RAL 6018
