@@ -100,9 +100,9 @@ where radlvorrangnetz.cartodb_id=rvm.cartodbid_in_liste
 ```
 ~~Die SQL-Anweisung kopieren und einfügen. Dann auf "APPLY" unten rechts klicken. Es erscheint keine positiv Bestätigung. Wenn unten links kein Fehler angezeigt wird, wurde der SQl-Befehl ausgeführt.~~
 
-
 ~~## 3. OSM class:bicycle exportieren~~
-### 3a Köln Optional nur bei Bedarf
+
+### 3a Köln Optional nur auf Anfrage oder bei Bedarf
 genutzt in der App.
 
 * die unten angegebene Abfrage ist bereits eingestellt in diesem [Link](https://overpass-turbo.eu/s/1J0x). Regierungsbezirk Köln: area[admin_level=5]["name"="Regierungsbezirk Köln"]->.boundaryarea; https://overpass-turbo.eu/s/1J0x
