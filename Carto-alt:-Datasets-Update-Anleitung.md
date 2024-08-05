@@ -1,5 +1,6 @@
 # Carto alt: jeden 1. Sonntag im Monat
 Carto neu jeden Sonntag, siehe https://github.com/MunichWays/Carto/wiki/Datasets-Update-Anleitung
+- dran gedacht? einmal im Monat v20 Datei im Workflow vorher Cache löschen, siehe [masterliste/wiki/GeoJSON-Datei-erstellen](https://github.com/MunichWays/masterliste/wiki/GeoJSON-Datei-erstellen)
 ## 0. Datasets synchronisieren
 Mehrere Datasets wie "radlvorrangnetz_masterliste" oder "ist_radlvorrangnetz_munichways_v20" werden automatisch alle 24 Stunden vom Google Drive synchronisiert.
 - manuell aktualisieren/syncronisieren: In Carto anmelden
