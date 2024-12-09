@@ -2,17 +2,27 @@
 Carto neu jeden Sonntag, siehe https://github.com/MunichWays/Carto/wiki/Datasets-Update-Anleitung
 - dran gedacht? einmal im Monat v20 Datei im Workflow vorher Cache löschen, siehe [masterliste/wiki/GeoJSON-Datei-erstellen](https://github.com/MunichWays/masterliste/wiki/GeoJSON-Datei-erstellen)
 ## 0. Datasets synchronisieren
-Mehrere Datasets wie "radlvorrangnetz_masterliste" oder "ist_radlvorrangnetz_munichways_v20" werden automatisch alle 24 Stunden vom Google Drive synchronisiert.
+Mehrere Datasets wie "radlvorrangnetz_masterliste_1" oder "ist_radlvorrangnetz_munichways_v20" werden automatisch alle 24 Stunden vom Google Drive synchronisiert.
 - manuell aktualisieren/syncronisieren: In Carto anmelden
 - im Reiter oben "Data" **ist_radlvorrangnetz_munichways_v20** öffnen
 - synchronisieren klicken: unscheinbarer Link oben über den Spaltennamen in blau "sync now" (kann zwischen wenigen Sekunden und einigen Minuten dauern)
 - danach ist der synchronisieren Link für 15 Minuten deaktivert. Falls Wiederholung nötig, Karte schließen und nach 15 Minuten wieder öffnen.
 
+### Alte radlvorrangnetz_masterliste updaten
+Am 09.12.2024 war der automtische Sync der Tabelle radlvorrangnetz_masterliste kaputt. Seitdem gibt es radlvorrangnetz_masterliste_1.
+```SQL
+truncate radlvorrangnetz_masterliste;
+```
+```SQL
+insert into radlvorrangnetz_masterliste
+select * FROM radlvorrangnetz_masterliste_1
+;
+```
 
 ## 1. Optionale Checks (nicht mehr nötig)
 Da wir keine Carto Linien mehr ändern, sollten diese Checks überflüssig sein. Grobe Fehler in der Masterliste könnten nach wie vor eine Fehlerquelle sein.
 
-* Im Dataset radlvorrangnetz_masterliste unten mit dem Schalter von “METADATA” auf “SQL” wechseln.
+* Im Dataset radlvorrangnetz_masterliste_1 unten mit dem Schalter von “METADATA” auf “SQL” wechseln.
 
 **1.1 Linie (the_geom) in Carto rv, aber nicht in Masterliste (rvm)**
 
@@ -21,7 +31,7 @@ Da wir keine Carto Linien mehr ändern, sollten diese Checks überflüssig sein.
 SQL-Anweisung:
 ```SQL
 select rv.cartodb_id, rv.name, rv.farbe from radlvorrangnetz rv 
-where rv.cartodb_id not in (select cartodbid_in_liste  from radlvorrangnetz_masterliste where cartodbid_in_liste >0)
+where rv.cartodb_id not in (select cartodbid_in_liste  from radlvorrangnetz_masterliste_1 where cartodbid_in_liste >0)
 order by rv.cartodb_id
 ```
 * Die SQL-Anweisung kopieren und einfügen. Dann auf "APPLY" unten rechts klicken. Es erscheint keine positiv Bestätigung. Wenn unten links kein Fehler angezeigt wird, wurde der SQl-Befehl ausgeführt.
@@ -32,7 +42,7 @@ order by rv.cartodb_id
 
 ```SQL
 SELECT cartodbid_in_liste, COUNT(*)
-FROM radlvorrangnetz_masterliste rvm
+FROM radlvorrangnetz_masterliste_1 rvm
 GROUP BY cartodbid_in_liste
 HAVING COUNT(*) > 1
 ORDER BY COUNT(*)
@@ -80,7 +90,7 @@ select
   , rvm.restriktionen, rvm.restriktionen_bike_level, rvm.realisierung
   , rvm.Massnahmen_Blatt, rvm.Massnahmen_Index, rvm.prio_gesamt, rvm.status_netzplanung, rvm.MW_RV_Zusatz
   , rvm.lhm_routen, rvm.Netztyp_Plan, rvm.Netztyp_Plan_ID, rvm.Netztyp_Ziel, rvm.Netztyp_Ziel_ID, rvm.Strecken_Link
-FROM radlvorrangnetz rv, radlvorrangnetz_masterliste rvm 
+FROM radlvorrangnetz rv, radlvorrangnetz_masterliste_1 rvm 
 where rv.cartodb_id=rvm.cartodbid_in_liste
 order by rv.cartodb_id desc
 ;
@@ -95,7 +105,7 @@ order by rv.cartodb_id desc
 ~~SQL-Anweisung:~~
 ~~```SQL~~
 ~~update radlvorrangnetz set name=rvm.name, farbe=rvm.farbe , netztyp_plan=rvm.netztyp_plan~~
-~~FROM radlvorrangnetz_masterliste rvm~~
+~~FROM radlvorrangnetz_masterliste_1 rvm~~
 ~~where radlvorrangnetz.cartodb_id=rvm.cartodbid_in_liste~~
 ~~```~~
 ~~Die SQL-Anweisung kopieren und einfügen. Dann auf "APPLY" unten rechts klicken. Es erscheint keine positiv Bestätigung. Wenn unten links kein Fehler angezeigt wird, wurde der SQl-Befehl ausgeführt.~~
@@ -232,7 +242,7 @@ SELECT
     now() last_updated
 FROM 
     radlvorrangnetz rv
-    INNER JOIN radlvorrangnetz_masterliste rvm ON rv.cartodb_id = rvm.cartodbid_in_liste 
+    INNER JOIN radlvorrangnetz_masterliste_1 rvm ON rv.cartodb_id = rvm.cartodbid_in_liste 
 WHERE 
     rvm.farbe <> 'grau'
     AND NOT EXISTS (
@@ -297,7 +307,7 @@ FROM
 SELECT rv.cartodb_id, rv.the_geom, rvm.name, rvm.strecke, rvm.MW_RV_Strecke, rvm.ist_situation, rvm.happy_bike_level, rvm.soll_massnahmen, rvm.massnahmen_kategorie_link, rvm.beschreibung, rvm.munichways_id, rvm.status_umsetzung, rvm.links, rvm.farbe
 , rvm.mapillary_img_id::text as mapillary_img_id
 , rvm.bezirk_nummer, rvm.bezirk_name, rvm.netztyp_id, rvm.strecken_link, now() last_updated
-FROM radlvorrangnetz rv, radlvorrangnetz_masterliste rvm 
+FROM radlvorrangnetz rv, radlvorrangnetz_masterliste_1 rvm 
 where rv.cartodb_id=rvm.cartodbid_in_liste and rvm.farbe <> 'grau'
 order by rv.cartodb_id desc
 ``` 
@@ -306,7 +316,7 @@ order by rv.cartodb_id desc
 
 ```SQL
 SELECT rv.cartodb_id, rv.the_geom, rvm.name, rvm.strecke, rvm.MW_RV_Strecke, rvm.ist_situation, rvm.happy_bike_level, rvm.soll_massnahmen, rvm.massnahmen_kategorie_link, rvm.beschreibung, rvm.munichways_id, rvm.status_umsetzung, rvm.links, rvm.farbe, rvm.mapillary_img_id, rvm.bezirk_nummer, rvm.bezirk_name, rvm.netztyp_id, now() last_updated
-FROM radlvorrangnetz rv, radlvorrangnetz_masterliste rvm 
+FROM radlvorrangnetz rv, radlvorrangnetz_masterliste_1 rvm 
 where rv.cartodb_id=rvm.cartodbid_in_liste and rvm.farbe <> 'grau'
 order by rv.cartodb_id desc
 ``` 
@@ -328,7 +338,7 @@ order by rv.cartodb_id desc
 , rvm.Status_2019, rvm.Status_2020, rvm.Status_2021, rvm.Status_2022, rvm.Status_2023, rvm.Status_2024, rvm.Status_2025
 , rvm.Restriktionen, rvm.Restriktionen_Bike_Level, rvm.Realisierung
 , now() last_updated 
-FROM radlvorrangnetz rv, radlvorrangnetz_masterliste rvm 
+FROM radlvorrangnetz rv, radlvorrangnetz_masterliste_1 rvm 
 where rv.cartodb_id=rvm.cartodbid_in_liste
 order by rv.cartodb_id desc~~
 ~~```~~
@@ -386,7 +396,7 @@ RadlVorrang-Netz Ist/Plan/Ziel exportieren:
 SQL-Anweisung:
 ```SQL
 SELECT rv.the_geom, rvm.name, rvm.strecke, rvm.ist_situation, rvm.happy_bike_level, rvm.soll_massnahmen, rvm.massnahmen_kategorie, rvm.beschreibung, rvm.munichways_id, rvm.status_umsetzung, rvm.bezirk_nummer, rvm.bezirk_name, now() last_updated
-FROM radlvorrangnetz rv, radlvorrangnetz_masterliste rvm 
+FROM radlvorrangnetz rv, radlvorrangnetz_masterliste_1 rvm 
 where rv.cartodb_id=rvm.cartodbid_in_liste 
 and rvm.mw_rv_strecke<>'-' -- 1. Kriterium IST-Netz
 -- and rvm.netztyp_plan_id in (1,2,3,4) -- 2. Kriterium PLAN-Netz
