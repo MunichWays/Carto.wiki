@@ -48,19 +48,19 @@ Sollte nahe Null sein. Sonst identifizieren und mit der Masterlisten App korrigi
 - gehe zu [BigQuery](https://github.com/MunichWays/Carto/wiki/BigQuery-Update%E2%80%90Anleitung)
 - [direkter Link zur Abfrage](https://console.cloud.google.com/bigquery?sq=672509287015:cb7bb12e932f4d53aa3a00e6f46f2ce2)
 
-## Parallelbetrieb 2024
-Wir werden die alten Karten in Carto 2023 noch eine Weile aktualisieren. Ziel ist es alles über OSM und die Masterliste zu machen. 
+## Parallelbetrieb 2024/25
+Wir werden die alten Karten in Carto 2023 noch eine Weile aktualisieren. Fast alles könne wir schon über OSM und die Masterliste mit der V20-Datei machen. 
 
-Stand 05.2024: Im neuen Carto sind die neuen Daten aus OSM plus Masterliste bereits mit dem Layer "Alle Strecken" vorhanden. Vor allem für die alten Netzansichten (Ist-/Plan-/Zielnetz) werden noch die alten Carto basierten Daten angezeigt. 
+Stand 01.2025: Im neuen Carto nutzen alle wesentlichen Karten bereits die Daten aus der V20-Datei, die per Mastenlisten-App OSM-Daten und Masterliste verknüpft. Doch für Plandaten, vor allem im Layer "Neuralgischer Punkt", und alle Ansichten, die die grauen Strecken (= Plan/Lücke) anzeigen, brachen wir weiterhin die alten Carto basierten Daten mit der Datei radlvorrangnetz_visualisieren. 
 ### Optional von Carto 2023 nach Carto neu 2024 
-Nur wenn doch noch an den alten Carto Linien geändert würde.
-* für die Karte OSM-Abgleich bei Bedarf die alten Carto Linien und Änderungen der Texte aus der Masterliste für die alten Carto basierten Layer aktualisieren.
+Immer wenn grauen Strecken (= Plan/Lücke) geändert wurden oder doch noch an den alten Carto Linien etwas geändert würde.
+* für die Karten Status Radentscheid, Ziel RadlVorrang-Netz und OSM-Abgleich bei Bedarf die alten Carto Linien und Änderungen der Texte aus der Masterliste aktualisieren.
 * radlvorrangnetz_visualisieren in Caro alt 1:1 als geojson exportien und im neuen Carto importieren, bestehende Tabelle überschreiben
 
---> mehr Infos und Anleitungen im Wiki: [BigQuery Update‐Anleitung](https://github.com/MunichWays/Carto/wiki/BigQuery-Update%E2%80%90Anleitung)
+--> mehr zusätzliche Infos und Anleitungen im Wiki: [BigQuery Update‐Anleitung](https://github.com/MunichWays/Carto/wiki/BigQuery-Update%E2%80%90Anleitung)
 
 Was nicht geht:
-BigQuery im neuen Carto kann zwar die Masterliste automatisch syncronisieren aber keine geoJSON Dateien syncronisieren. Das kann nur in Carto neu manuell importiert werden. Export als geoJSON geht auch nicht. 
+BigQuery im neuen Carto kann zwar die Masterliste automatisch syncronisieren aber keine geoJSON Dateien syncronisieren. Das kann nur in Carto neu manuell importiert werden. Linien zeichnen und Export als geoJSON geht im neuen auch nicht. 
 
 # Carto alt: jeden 1. Sonntag im Monat
 siehe https://github.com/MunichWays/Carto/wiki/Carto-alt:-Datasets-Update-Anleitung
