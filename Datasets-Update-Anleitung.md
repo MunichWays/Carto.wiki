@@ -49,7 +49,7 @@ Sollte nahe Null sein. Sonst identifizieren und mit der Masterlisten App korrigi
 - [direkter Link zur Abfrage](https://console.cloud.google.com/bigquery?sq=672509287015:cb7bb12e932f4d53aa3a00e6f46f2ce2)
 
 ## Parallelbetrieb 2024/25
-Wir werden die alten Karten in Carto 2023 noch eine Weile aktualisieren. Fast alles könne wir schon über OSM und die Masterliste mit der V20-Datei machen. 
+Wir werden die alten Karten in Carto 2023 noch eine Weile aktualisieren. Nicht alles können wir über OSM und die Masterliste mit der V20-Datei machen. 
 
 Stand 01.2025: Im neuen Carto nutzen alle wesentlichen Karten bereits die Daten aus der V20-Datei, die per Mastenlisten-App OSM-Daten und Masterliste verknüpft. Doch für Plandaten, vor allem im Layer "Neuralgischer Punkt", und alle Ansichten, die die grauen Strecken (= Plan/Lücke) anzeigen, brachen wir weiterhin die alten Carto basierten Daten mit der Datei radlvorrangnetz_visualisieren. 
 ### Optional von Carto 2023 nach Carto neu 2024 
