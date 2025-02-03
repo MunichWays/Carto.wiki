@@ -345,7 +345,7 @@ order by rv.cartodb_id desc~~
 
 ~~* exportieren als GEO-JSON-Datei und lokal speichern als "radlvorrangnetz_**masterliste_V07**.geojson" (V07 ab 01.06.2023)~~
 
-## 5. Upload auf Webserver und Download-Verzeichnis im Google-Drive
+## 5. Upload auf FTP-Server und Download-Verzeichnis im Google-Drive
 
 ### 5a: FTP-Upload - **ACHTUNG:** 'normaler' ftp funktioniert nicht mehr, da jetzt eine SSL/TLS Verbindung benötigt wird. Unter Linux geht lftp!
 
