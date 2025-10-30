@@ -1,4 +1,4 @@
-## 8. Umap optional
+## Umap Karten aus Carto Daten
 Für interaktive Karten mit Umaps nur bei Bedarf aktualisieren.
 * https://www.munichways.de/umap-radlvorrangnetz
 * https://www.munichways.de/karte-radlogistik/
