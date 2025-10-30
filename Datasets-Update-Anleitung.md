@@ -63,3 +63,6 @@ BigQuery im neuen Carto kann zwar die Masterliste automatisch syncronisieren abe
 
 # Carto alt: jeden 1. Sonntag im Monat
 siehe https://github.com/MunichWays/Carto/wiki/Carto-alt:-Datasets-Update-Anleitung
+
+# uMap Karten (optional)
+https://github.com/MunichWays/Carto/wiki/uMap-Karten
