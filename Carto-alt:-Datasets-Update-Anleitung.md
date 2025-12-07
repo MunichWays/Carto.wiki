@@ -347,9 +347,9 @@ order by rv.cartodb_id desc~~
 
 ## 5. Upload auf FTP-Server und Download-Verzeichnis im Google-Drive
 
-### 5a: FTP-Upload - **ACHTUNG:** 'normaler' ftp funktioniert nicht mehr, da jetzt eine SSL/TLS Verbindung benötigt wird. Unter Linux geht lftp!
+### 5a: FTP-Upload - **ACHTUNG:** --'normaler' ftp funktioniert nicht mehr, da jetzt eine SSL/TLS Verbindung benötigt wird. Unter Linux geht lftp!-- Neuer FTP Server wieder one SSL!
 
-* Per LFTP-Client (Linux - Windows FileZilla?) am Webspace in hosteurope anmelden. 
+* Per FTP-Client (Linux - Windows FileZilla?) an IP 92.205.96.52 --Webspace in hosteurope-- anmelden. 
   * FTP Webspace Verzeichnis auswählen:  **/munways/2/App**
   * Die vorhandenen ~~"**radlvorrangnetz_masterliste_V07**.geojson"~~, ~~"**osm_class_bicycle_munich_V01**.geojson"~~ und "**osm_class_bicycle_regierungsb_koeln_V01**.geojson" Dateien werden in *_previous.geojson umbenannt.
   * Die lokal exportierten Dateien ~~"**radlvorrangnetz_masterliste_V07.geojson**"~~, ~~"**osm_class_bicycle_munich_V01.geojson**"~~ und "**osm_class_bicycle_regierungsb_koeln_V01**.geojson", auswählen (Dateigröße prüfen, sollte ähnlich groß sein) und hochladen.
