@@ -380,7 +380,7 @@ Zusätzlich die lokal exportierten Dateien, ~~"**radlvorrangnetz_masterliste_V07
 * Die App-Dateien sind als Backup gedacht, falls es mit den Dateien im ftp-Verzeichnis ein Problem gibt. 
 
 
-## 6. In Slack veröffentlichen
+## 6. In ~~Slack~~ Signal veröffentlichen
 Im Channel 1-1_karten das erfolgte Update melden. … und feiern!
 [Slack Channel 1-1_karten](https://app.slack.com/client/TEEE4HJ83/CEDR3EVA4)
 
