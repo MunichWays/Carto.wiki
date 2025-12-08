@@ -17,7 +17,7 @@ Vorteile je Farbe per Carto SQL (Option 2) statt einfach komplette Datei aus Dow
 
 * komplettes Backup lokal speichern (Menü links Teilen Symbol)
 * in der uMap Karte neue Ebene importieren
-* gehe zu Download: MunichWays_Dateien_geteilt\RadlVorrang-Netz\Download : **radlvorrangnetz_app_V07.geojson**
+* gehe zu Download: [MunichWays_Dateien_geteilt\RadlVorrang-Netz\Download](https://drive.google.com/drive/folders/1u4Q1dyMuB1n0j2_YgQxiK_xfLVC1VYE9?usp=sharing): **radlvorrangnetz_app_V07.geojson**
 * importieren, Namen vergeben
 * alten Layer löschen
 * komplettes Backup lokal speichern
