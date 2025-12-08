@@ -3,12 +3,7 @@ Für interaktive Karten mit Umaps. Nur bei Bedarf aktualisieren.
 * https://www.munichways.de/umap-radlvorrangnetz
 
 * Alle uMaps Karten: https://umap.openstreetmap.de/de/user/Munichways/
-
-* https://www.munichways.de/karte-radlogistik/
-* https://t1p.de/Karte-ebene-Radwege 
-* https://t1p.de/fahrradparken
-
-Kurzlinks alle Karten: https://t1p.de/kurzlinks-MunichWays
+* Kurzlinks alle Karten: https://t1p.de/kurzlinks-MunichWays
 
 ### RadlVorrang-Netz (IST)
 
