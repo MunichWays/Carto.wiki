@@ -12,15 +12,16 @@ Kurzlinks alle Karten: https://t1p.de/kurzlinks-MunichWays
 
 ### RadlVorrang-Netz (IST)
 
-Vor-/Nachteile kompette Date vs. je Farbe
+Vorteile je Farbe per Carto SQL (Option 2) statt einfach komplette Datei aus Download. 
 
-* Ladezeit?
-* Popup Felder
+* ohne NRW --> nicht mehr, initialer Kartenausschnitt kann eingestellt werden
+* Ladezeit? --> nein
+* Popup Felder? nein, sind gleich
 
 #### Komplette geojson Datei laden (Option 1)
 
 * in der uMap Karte neue Ebene importieren
-* gehe zu Download: MunichWays_Dateien_geteilt\RadlVorrang-Netz\Download
+* gehe zu Download: MunichWays_Dateien_geteilt\RadlVorrang-Netz\Download : **radlvorrangnetz_app_V07.geojson**
 * imprtieren, Namen vergeben
 * alten Layer löschen
 
