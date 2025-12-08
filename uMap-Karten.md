@@ -1,12 +1,33 @@
 ## Umap Karten aus Carto Daten
-Für interaktive Karten mit Umaps nur bei Bedarf aktualisieren.
+Für interaktive Karten mit Umaps. Nur bei Bedarf aktualisieren.
 * https://www.munichways.de/umap-radlvorrangnetz
+
+* Alle uMaps Karten: https://umap.openstreetmap.de/de/user/Munichways/
+
 * https://www.munichways.de/karte-radlogistik/
 * https://t1p.de/Karte-ebene-Radwege 
 * https://t1p.de/fahrradparken
-Alle Karten: https://t1p.de/kurzlinks-MunichWays
+
+Kurzlinks alle Karten: https://t1p.de/kurzlinks-MunichWays
 
 ### RadlVorrang-Netz (IST)
+
+Vor-/Nachteile kompette Date vs. je Farbe
+
+* Ladezeit?
+* Popup Felder
+
+#### Komplette geojson Datei laden (Option 1)
+
+* in der uMap Karte neue Ebene importieren
+* gehe zu Download: MunichWays_Dateien_geteilt\RadlVorrang-Netz\Download
+* imprtieren, Namen vergeben
+* alten Layer löschen
+
+#### Von Carto je Farbe exportieren (Option2)
+
+gehe zu Carto (alt): https://munichways.carto.com/
+* Dataset ist_radlvorrangnetz_munichways_v20 > sql
 
 ```SQL
 SELECT 
