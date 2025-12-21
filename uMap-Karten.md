@@ -4,14 +4,9 @@ Für interaktive Karten mit Umaps. Nur bei Bedarf aktualisieren.
 
 * Alle uMaps Karten: https://umap.openstreetmap.de/de/user/Munichways/
 * Kurzlinks alle Karten: https://t1p.de/kurzlinks-MunichWays
+* Weitere Daten aus OSM per overpassturbo: [MunichWays OSM Wiki](https://github.com/MunichWays/OSM/wiki/OSM-RadlVorrang-Netz-f%C3%BCr-M%C3%BCnchen)  
 
 ### RadlVorrang-Netz (IST)
-
-Vorteile je Farbe per Carto SQL (Option 2) statt einfach komplette Datei aus Download. 
-
-* ohne NRW --> nicht mehr, initialer Kartenausschnitt kann eingestellt werden
-* Ladezeit? --> nein
-* Popup Felder? nein, sind gleich
 
 #### Komplette geojson Datei laden (Option 1)
 
@@ -23,7 +18,11 @@ Vorteile je Farbe per Carto SQL (Option 2) statt einfach komplette Datei aus Dow
 * komplettes Backup lokal speichern
 
 #### Von Carto je Farbe exportieren (Option2)
+Vorteile je Farbe per Carto SQL (Option 2) statt einfach komplette Datei aus Download. 
 
+* ohne NRW --> nicht mehr, initialer Kartenausschnitt kann eingestellt werden
+* Ladezeit? --> nein
+* Popup Felder? nein, sind gleich
 gehe zu Carto (alt): https://munichways.carto.com/
 * Dataset ist_radlvorrangnetz_munichways_v20 > sql
 
