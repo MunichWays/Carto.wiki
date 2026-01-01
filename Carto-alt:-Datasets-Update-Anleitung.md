@@ -167,6 +167,7 @@ out skel qt;
 ~~* Karte: Menü "Export" > Daten > GeoJSON > Download und lokal speichern als "**osm_class_bicycle_munich_V01**.geojson"~~
 
 ## 4. App_V07: GEO-JSON-Dateien exportieren
+Ab 2026 alternative per github workflow: https://github.com/MunichWays/masterliste/wiki/GeoJSON-Datei-erstellen
 * Dataset radlvorrangnetz öffnen und unten mit dem Schalter von “METADATA” auf “SQL” wechseln. 
 
 ~~- Neu V07 (06.2023): Restriktionen, Restriktionen_Bike_Level, Realisierung (für Winterdienst) sowie Status 2019-2025 (Zeitverlauf Umsetzung)~~
