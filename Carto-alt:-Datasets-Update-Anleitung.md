@@ -362,7 +362,7 @@ order by rv.cartodb_id desc~~
 * **App testen!**
   * **Hinweis:** Es kann einige Minuten dauern, bis die Anzeige in der App aktualisiert ist. Zum testen App starten und unter Einstellungen im Hauptmenü auf "Karte neu laden" klicken.
 
-* Ablage Web: https://www.munichways.de/App/ (nur per API, nicht per Browser aufrufbar)
+* Ablage Web: https://www.munichways.de/App/
 * App:
   * [Google/Android](https://play.google.com/store/apps/details?id=com.munichways.app)
   * [iPhone/iOS](https://apps.apple.com/us/app/munichways/id1534934984?ign-itsct=apps_box&ign-itscg=30200)
