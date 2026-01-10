@@ -1,4 +1,6 @@
 ## Umap Karten aus Carto Daten
+Ab 2026 nicht mehr verwendet, siehe https://github.com/MunichWays/masterliste/wiki/GeoJSON-Datei-erstellen
+
 Für interaktive Karten mit Umaps. Nur bei Bedarf aktualisieren.
 * https://www.munichways.de/umap-radlvorrangnetz
 
@@ -8,12 +10,12 @@ Für interaktive Karten mit Umaps. Nur bei Bedarf aktualisieren.
 
 ### RadlVorrang-Netz (IST)
 
-#### Komplette geojson Datei laden (Option 1)
+#### Komplette geojson Datei
 
 * komplettes Backup lokal speichern (Menü links Teilen Symbol)
 * in der uMap Karte neue Ebene importieren
-* gehe zu Download: [MunichWays_Dateien_geteilt\RadlVorrang-Netz\Download](https://drive.google.com/drive/folders/1u4Q1dyMuB1n0j2_YgQxiK_xfLVC1VYE9?usp=sharing): **radlvorrangnetz_app_V07.geojson**
-* importieren, Namen vergeben
+* gehe zu Download: [MunichWays_Dateien_geteilt\RadlVorrang-Netz\Download](https://drive.google.com/drive/folders/1u4Q1dyMuB1n0j2_YgQxiK_xfLVC1VYE9?usp=sharing): **ALL_RadlVorrangNetz_Ist.geojson**
+* importieren, Namen vergeben "Alle Strecken"
 * alten Layer löschen
 * komplettes Backup lokal speichern
 
