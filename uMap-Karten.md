@@ -1,5 +1,7 @@
 ## Umap Karten aus Carto Daten
-Ab 2026 nicht mehr verwendet, siehe https://github.com/MunichWays/masterliste/wiki/GeoJSON-Datei-erstellen
+Ab 2026 nicht mehr verwendet, siehe 
+* https://github.com/MunichWays/masterliste/wiki/uMap-Karten-aktualisieren
+* https://github.com/MunichWays/masterliste/wiki/GeoJSON-Datei-erstellen
 
 Für interaktive Karten mit Umaps. Nur bei Bedarf aktualisieren.
 * https://www.munichways.de/umap-radlvorrangnetz
