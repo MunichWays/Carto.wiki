@@ -1,5 +1,5 @@
 ## Umap Karten aus Carto Daten
-Ab 2026 nicht mehr verwendet, siehe 
+Ab 2026 nicht mehr verwendet, siehe per github Masterlistenapp:
 * https://github.com/MunichWays/masterliste/wiki/uMap-Karten-aktualisieren
 * https://github.com/MunichWays/masterliste/wiki/GeoJSON-Datei-erstellen
 
