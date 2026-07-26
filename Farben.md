@@ -71,6 +71,9 @@ in der Karte https://t1p.de/Radnetzvergleich die beiden Layer an und ausschalten
 -----------------
 
 ### MunichWays App
+2026:
+- gelb: #ffd000
+2022:
 class AppColors {
   static const munichWaysBlue = Color(0xff61A1D8);
   static const mapBlack = Colors.black;
